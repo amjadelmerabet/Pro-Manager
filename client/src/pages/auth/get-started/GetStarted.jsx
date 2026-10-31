@@ -2,6 +2,10 @@ import { useState, useEffect } from "react";
 import "./GetStarted.css";
 import createWorkspaceUtil from "./utils/createWorkspaceUtil";
 import getNewAccessTokenUtil from "./utils/getNewAccessTokenUtil";
+import { useNavigate } from "react-router";
+import logoutUserUtil from "../profile/utils/logoutUserUtil";
+import { IoLogOutOutline } from "react-icons/io5";
+import { IconContext } from "react-icons/lib";
 
 export default function GetStartedPage({
   user,
@@ -23,14 +27,34 @@ export default function GetStartedPage({
   });
   const [tries, setTries] = useState(0);
   const [missingData, setMissingData] = useState(false);
+  const [logoutUser, setLogoutUser] = useState(0);
+  const [successfulLogout, setSuccessfulLogout] = useState(false);
 
-  const { token, sessionId } = JSON.parse(sessionStorage.getItem("authUser"));
+  const { token, sessionId, sessionNumber } = JSON.parse(
+    sessionStorage.getItem("authUser"),
+  );
+
+  let navigate = useNavigate();
 
   useEffect(() => {
     setTimeout(() => {
       setGetStartedFormVisible(true);
     }, 250);
   }, []);
+
+  useEffect(() => {
+    const deleteSessionCookie = async () => {
+      await cookieStore.delete("session-" + userId + "_" + sessionNumber);
+    };
+    if (successfulLogout) {
+      deleteSessionCookie();
+      sessionStorage.setItem("userLoggedOut", true);
+      sessionStorage.removeItem("authUser");
+      setAuthentication(false);
+      setCheckingNewUserDone(false);
+      navigate("/signin");
+    }
+  }, [successfulLogout]);
 
   useEffect(() => {
     if (createWorkspace) {
@@ -53,6 +77,23 @@ export default function GetStartedPage({
   }, [createWorkspace]);
 
   useEffect(() => {
+    if (logoutUser > 0) {
+      logoutUserUtil(
+        sessionId,
+        user,
+        token,
+        tries,
+        setTries,
+        tokenValidated,
+        setTokenValidated,
+        newAccessToken,
+        setNewAccessToken,
+        setSuccessfulLogout,
+      );
+    }
+  }, [logoutUser]);
+
+  useEffect(() => {
     if (newAccessToken.counter > 0) {
       getNewAccessTokenUtil(
         user,
@@ -62,6 +103,8 @@ export default function GetStartedPage({
         setTokenValidated,
         newAccessToken,
         setCreateWorkspace,
+        logoutUser,
+        setLogoutUser,
       );
     }
   }, [newAccessToken]);
@@ -81,10 +124,12 @@ export default function GetStartedPage({
 
   const updateWorkspaceName = (name) => {
     setWorkspace({ ...workspace, name: name });
+    setMissingData(false);
   };
 
   const updateWorkspaceDescription = (description) => {
     setWorkspace({ ...workspace, description: description });
+    setMissingData(false);
   };
 
   const createWorkspaceFn = () => {
@@ -94,6 +139,10 @@ export default function GetStartedPage({
     } else {
       setMissingData(true);
     }
+  };
+
+  const logout = () => {
+    setLogoutUser(logoutUser + 1);
   };
 
   return (
@@ -159,6 +208,15 @@ export default function GetStartedPage({
           onClick={() => createWorkspaceFn()}
         />
       </form>
+      <button
+        className="logout-button poppins-semibold"
+        onClick={() => logout()}
+      >
+        <IconContext.Provider value={{ style: { fontSize: "20px" } }}>
+          <IoLogOutOutline />
+        </IconContext.Provider>
+        Log out
+      </button>
     </div>
   );
 }
