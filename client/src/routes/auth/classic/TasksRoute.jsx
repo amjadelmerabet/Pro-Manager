@@ -9,7 +9,8 @@ export default function TasksRoute({
   setAuthentication,
   setPreviewModernUI,
   newUser,
-  checkingNewUserDone
+  checkingNewUserDone,
+  setCheckingNewUserDone
 }) {
   const [session, setSession] = useState("");
 
@@ -95,6 +96,7 @@ export default function TasksRoute({
               userId={userAuthenticated.userId}
               setAuthentication={setAuthentication}
               setPreviewModernUI={setPreviewModernUI}
+              setCheckingNewUserDone={setCheckingNewUserDone}
             />
           );
         } else {

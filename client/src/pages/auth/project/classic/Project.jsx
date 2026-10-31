@@ -79,6 +79,7 @@ export default function Project({
   setAuthentication,
   setPreviewModernUI,
   project,
+  setCheckingNewUserDone
 }) {
   const [projectObject, setProjectObject] = useState({});
   const [projectUpdates, setProjectUpdates] = useState({});
@@ -637,6 +638,7 @@ export default function Project({
           user={user}
           setAuthentication={setAuthentication}
           setPreviewModernUI={setPreviewModernUI}
+          setCheckingNewUserDone={setCheckingNewUserDone}
         />
       </div>
       <div className="container">

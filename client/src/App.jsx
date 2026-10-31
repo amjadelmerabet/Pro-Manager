@@ -97,6 +97,12 @@ function App() {
   }, [userAuthenticated, checkNewUser]);
 
   useEffect(() => {
+    if (!checkingNewUserDone) {
+      setNewUser(false);
+    }
+  }, [checkingNewUserDone])
+
+  useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
@@ -225,6 +231,7 @@ function App() {
                           setPreviewModernUI={setPreviewModernUI}
                           newUser={newUser}
                           checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
                         />
                       }
                     />
@@ -237,6 +244,7 @@ function App() {
                           setPreviewModernUI={setPreviewModernUI}
                           newUser={newUser}
                           checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
                         />
                       }
                     />
@@ -249,6 +257,7 @@ function App() {
                           setPreviewModernUI={setPreviewModernUI}
                           newUser={newUser}
                           checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
                         />
                       }
                     ></Route>
@@ -262,6 +271,7 @@ function App() {
                             setPreviewModernUI={setPreviewModernUI}
                             newUser={newUser}
                             checkingNewUserDone={checkingNewUserDone}
+                            setCheckingNewUserDone={setCheckingNewUserDone}
                           />
                         }
                       />
@@ -275,6 +285,7 @@ function App() {
                           setPreviewModernUI={setPreviewModernUI}
                           newUser={newUser}
                           checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
                         />
                       }
                     />
@@ -288,6 +299,7 @@ function App() {
                             setPreviewModernUI={setPreviewModernUI}
                             newUser={newUser}
                             checkingNewUserDone={checkingNewUserDone}
+                            setCheckingNewUserDone={setCheckingNewUserDone}
                           />
                         }
                       />

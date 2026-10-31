@@ -96,6 +96,7 @@ export default function Task({
   setAuthentication,
   setPreviewModernUI,
   task,
+  setCheckingNewUserDone
 }) {
   const [taskObject, setTaskObject] = useState({});
   const [taskUpdates, setTaskUpdates] = useState({});
@@ -633,6 +634,7 @@ export default function Task({
           user={user}
           setAuthentication={setAuthentication}
           setPreviewModernUI={setPreviewModernUI}
+          setCheckingNewUserDone={setCheckingNewUserDone}
         />
       </div>
       <div className="container">

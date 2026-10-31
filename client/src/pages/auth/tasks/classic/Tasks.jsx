@@ -31,6 +31,7 @@ export default function TasksPage({
   userId,
   setAuthentication,
   setPreviewModernUI,
+  setCheckingNewUserDone
 }) {
   const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState({});
@@ -396,6 +397,7 @@ export default function TasksPage({
           setGlobalSearch={setGlobalSearch}
           token={token}
           setPreviewModernUI={setPreviewModernUI}
+          setCheckingNewUserDone={setCheckingNewUserDone}
         />
       </div>
       <div className="container">

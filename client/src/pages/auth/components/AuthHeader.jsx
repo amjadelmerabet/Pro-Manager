@@ -33,6 +33,7 @@ export default function AuthHeader({
   tokenValidated,
   setTokenValidated,
   setPreviewModernUI,
+  setCheckingNewUserDone
 }) {
   const [settingsPopup, setSettingsPopup] = useState(false);
   const [tries, setTries] = useState(0);
@@ -62,6 +63,7 @@ export default function AuthHeader({
       sessionStorage.setItem("userLoggedOut", true);
       sessionStorage.removeItem("authUser");
       setAuthentication(false);
+      setCheckingNewUserDone(false);
       navigate("/signin");
     }
   }, [successfulLogout]);

@@ -12,6 +12,7 @@ export default function ProjectsRoute({
   setPreviewModernUI,
   newUser,
   checkingNewUserDone,
+  setCheckingNewUserDone
 }) {
   const [session, setSession] = useState("");
 
@@ -97,6 +98,7 @@ export default function ProjectsRoute({
               userId={userAuthenticated.userId}
               setAuthentication={setAuthentication}
               setPreviewModernUI={setPreviewModernUI}
+              setCheckingNewUserDone={setCheckingNewUserDone}
             />
           );
         } else {

@@ -42,6 +42,7 @@ export default function DashboardPage({
   userId,
   setAuthentication,
   setPreviewModernUI,
+  setCheckingNewUserDone
 }) {
   const [recentPages, setRecentPages] = useState([]);
   const [tries, setTries] = useState(0);
@@ -340,6 +341,7 @@ export default function DashboardPage({
           tokenValidated={tokenValidated}
           setTokenValidated={setTokenValidated}
           setPreviewModernUI={setPreviewModernUI}
+          setCheckingNewUserDone={setCheckingNewUserDone}
         />
       </div>
       <div className="dashboard-container">

@@ -30,6 +30,7 @@ export default function ProfilePage({
   userId,
   setAuthentication,
   setPreviewModernUI,
+  setCheckingNewUserDone
 }) {
   const [userObject, setUserObject] = useState({});
   const [editingProfile, setEditingProfile] = useState(false);
@@ -297,6 +298,7 @@ export default function ProfilePage({
           setAuthentication={setAuthentication}
           theme={selectedTheme}
           setPreviewModernUI={setPreviewModernUI}
+          setCheckingNewUserDone={setCheckingNewUserDone}
         />
       </div>
       <div className="profile-page-container">

@@ -31,6 +31,7 @@ export default function ProjectsPage({
   userId,
   setAuthentication,
   setPreviewModernUI,
+  setCheckingNewUserDone
 }) {
   const [projects, setProjects] = useState([]);
   const [newProject, setNewProject] = useState({});
@@ -359,6 +360,7 @@ export default function ProjectsPage({
           setGlobalSearch={setGlobalSearch}
           token={token}
           setPreviewModernUI={setPreviewModernUI}
+          setCheckingNewUserDone={setCheckingNewUserDone}
         />
       </div>
       <div className="container">

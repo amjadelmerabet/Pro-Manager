@@ -12,6 +12,7 @@ export default function ClassicDashboardRoute({
   setPreviewModernUI,
   newUser,
   checkingNewUserDone,
+  setCheckingNewUserDone
 }) {
   const [session, setSession] = useState("");
   // const [newUser, setNewUser] = useState(false);
@@ -98,6 +99,7 @@ export default function ClassicDashboardRoute({
               userId={userAuthenticated.userId}
               setAuthentication={setAuthentication}
               setPreviewModernUI={setPreviewModernUI}
+              setCheckingNewUserDone={setCheckingNewUserDone}
             />
           );
         } else {
