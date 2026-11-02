@@ -27,6 +27,8 @@ import {
   ModernTasksRoute,
   WrongRoute,
   GetStartedRoute,
+  ClassicWorkspacesRoute,
+  SingleWorkspaceRoute,
 } from "./routes";
 
 // Styles
@@ -46,11 +48,11 @@ function App() {
     action: "",
   });
   const [tries, setTries] = useState(0);
-  
+
   const location = useLocation();
 
   const useModernUI = sessionStorage.getItem("modern-ui");
-  
+
   useEffect(() => {
     if (!useModernUI) {
       sessionStorage.setItem("modern-ui", false);
@@ -100,7 +102,7 @@ function App() {
     if (!checkingNewUserDone) {
       setNewUser(false);
     }
-  }, [checkingNewUserDone])
+  }, [checkingNewUserDone]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -294,6 +296,34 @@ function App() {
                         path=":taskid"
                         element={
                           <ClassicSingleTaskRoute
+                            isAuthenticated={userAuthenticated}
+                            setAuthentication={setUserAuthenticated}
+                            setPreviewModernUI={setPreviewModernUI}
+                            newUser={newUser}
+                            checkingNewUserDone={checkingNewUserDone}
+                            setCheckingNewUserDone={setCheckingNewUserDone}
+                          />
+                        }
+                      />
+                    </Route>
+                    <Route
+                      path="workspaces"
+                      element={
+                        <ClassicWorkspacesRoute
+                          isAuthenticated={userAuthenticated}
+                          setAuthentication={setUserAuthenticated}
+                          setPreviewModernUI={setPreviewModernUI}
+                          newUser={newUser}
+                          checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
+                        />
+                      }
+                    />
+                    <Route path="workspace">
+                      <Route
+                        path=":workspaceId"
+                        element={
+                          <SingleWorkspaceRoute
                             isAuthenticated={userAuthenticated}
                             setAuthentication={setUserAuthenticated}
                             setPreviewModernUI={setPreviewModernUI}

@@ -28,10 +28,8 @@ async function checkNewUserAction(
     if (workspaces.result.length === 0) {
       setNewUser(true);
     } else {
-      console.log("Not a new user");
       setNewUser(false);
     }
-    console.log("New user check is done");
     setCheckingNewUserDone(true);
   }
 }

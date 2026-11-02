@@ -185,7 +185,11 @@ export default function SectionHeader(props) {
           className="search-input poppins-regular"
           placeholder={
             "Search for a " +
-            (props.page === "tasks" ? "task" : "project") +
+            (props.page === "tasks"
+              ? "task"
+              : props.page === "projects"
+                ? "project"
+                : "workspace") +
             " ..."
           }
           onChange={(event) => props.setSearch(event.target.value)}
@@ -197,7 +201,12 @@ export default function SectionHeader(props) {
             className="create-new poppins-regular"
             onClick={() => handleButtonClick()}
           >
-            Create a new {props.page === "projects" ? "project" : "task"}
+            Create a new{" "}
+            {props.page === "projects"
+              ? "project"
+              : props.page === "tasks"
+                ? "task"
+                : "workspace"}
           </button>
         </div>
         <div className="select-view">

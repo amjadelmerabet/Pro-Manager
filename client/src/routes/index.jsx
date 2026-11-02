@@ -22,6 +22,8 @@ import ModernTasksRoute from "./auth/modern/TasksRoute";
 import ModernSingleTaskRoute from "./auth/modern/SingleTaskRoute";
 import ModernSingleProjectRoute from "./auth/modern/SingleProjectRoute";
 import GetStartedRoute from "./auth/classic/GetStartedRoute";
+import ClassicWorkspacesRoute from "./auth/classic/WorkspacesRoute";
+import SingleWorkspaceRoute from "./auth/classic/SingleWorkspaceRoute"
 
 export {
   HomeRoute,
@@ -44,5 +46,7 @@ export {
   ModernSingleTaskRoute,
   ModernSingleProjectRoute,
   WrongRoute,
-  GetStartedRoute
+  GetStartedRoute,
+  ClassicWorkspacesRoute,
+  SingleWorkspaceRoute
 };

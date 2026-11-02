@@ -9,6 +9,8 @@ import canEdit from "../authorization/canEdit.js";
 import getWorkspaceById from "../controllers/workspaces/getWorkspaceById.js";
 import updateWorkspace from "../controllers/workspaces/updateWorkspace.js";
 import getActiveWorkspace from "../controllers/workspaces/getActiveWorkspace.js";
+import deactivateWorkspaceById from "../controllers/workspaces/deactivateWorkspaceById.js";
+import activateWorkspaceById from "../controllers/workspaces/activateWorksapceById.js";
 
 export async function workspacesRoute(req, res) {
   const { method, url } = req;
@@ -139,14 +141,12 @@ export async function workspacesRoute(req, res) {
             const newWorkspacFields = JSON.parse(body);
             if (Object.keys(newWorkspacFields).length === 0) {
               res.writeHead(400, { "Content-Type": "application/json" });
-              res.end(JSON.stringify({ message: "No data" }));
+              res.end(JSON.stringify({ error: "No data" }));
             } else {
               const { name, owner, description } = newWorkspacFields;
               if (!name || !owner) {
                 res.writeHead(400, { "Content-Type": "application/json" });
-                res.end(
-                  JSON.stringify({ message: "Necessary data is missing" }),
-                );
+                res.end(JSON.stringify({ error: "Necessary data is missing" }));
               } else {
                 let allowedToCreate = false;
                 if (createAllRecords) {
@@ -168,8 +168,7 @@ export async function workspacesRoute(req, res) {
                     res.writeHead(400, { "Content-Type": "application/json" });
                     res.end(
                       JSON.stringify({
-                        message:
-                          "There was an error while creating a workspace",
+                        error: "There was an error while creating a workspace",
                       }),
                     );
                   } else {
@@ -185,12 +184,84 @@ export async function workspacesRoute(req, res) {
               }
             }
           });
+        } else if (url.match(/\/api\/workspaces\/activate\/.+/)) {
+          const { editAllowed, editAllRecords } = await canEdit(
+            req.user.user_id,
+            "workspaces",
+          );
+          if (editAllowed) {
+            const workspaceId = url.replace("/api/workspaces/activate/", "");
+            const workspace = await getWorkspaceById(workspaceId);
+            let allowedToEdit = false;
+            if (editAllRecords) {
+              allowedToEdit = true;
+            } else {
+              if (workspace[0].owner === req.user.user_id) {
+                allowedToEdit = true;
+              }
+            }
+            if (allowedToEdit) {
+              if (workspace[0].active) {
+                res.writeHead(400, { "Content-Type": "application/json" });
+                res.end(JSON.stringify({ error: "Workspace is active" }));
+              } else {
+                const activeWorkspace = await getActiveWorkspace(
+                  req.user.user_id,
+                );
+                const deactivateWorkspace = await deactivateWorkspaceById(
+                  activeWorkspace[0].workspace_id,
+                  req.user.user_id,
+                );
+                if (deactivateWorkspace.error) {
+                  res.writeHead(400, { "Content-Type": "application/json" });
+                  res.end(
+                    JSON.stringify({ error: "Activation of workspace failed" }),
+                  );
+                } else {
+                  const activateWorkspace = await activateWorkspaceById(
+                    workspaceId,
+                    req.user.user_id,
+                  );
+                  if (activateWorkspace.error) {
+                    res.writeHead(400, { "Content-Type": "application/json" });
+                    res.end(
+                      JSON.stringify({
+                        error: "Activation of workspace failed",
+                      }),
+                    );
+                  } else {
+                    res.writeHead(200, { "Content-Type": "application/json" });
+                    res.end(
+                      JSON.stringify({
+                        message: "Workspace activated successfully",
+                      }),
+                    );
+                  }
+                }
+              }
+            } else {
+              res.writeHead(403, { "Content-Type": "application/json" });
+              res.end(JSON.stringify({ error: "User not allowed to edit" }));
+            }
+          } else {
+            res.writeHead(403, { "Content-Type": "application/json" });
+            res.end(
+              JSON.stringify({ error: "User not allowed to edit workspaces" }),
+            );
+          }
+        } else {
+          res.writeHead(400, { "Content-Type": "application/json" });
+          res.end(
+            JSON.stringify({
+              error: "The endpoint that you are trying to reach doesn't exist",
+            }),
+          );
         }
       } else {
         res.writeHead(403, { "Content-Type": "application/json" });
         res.end(
           JSON.stringify({
-            message: "User not authorized to create workspaces",
+            error: "User not authorized to create workspaces",
           }),
         );
       }

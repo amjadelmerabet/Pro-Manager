@@ -119,22 +119,27 @@ export default function AuthHeader({
         <Link to="/">Pro Manager</Link>
       </h1>
       <ul className="auth-menu">
-        <li className="auth-menu-item poppins-semibold">
+        <li className="auth-menu-item poppins-medium active">
           <Link to={`/auth/${user}/classic/workspace/${workspaceId}/dashboard`}>
             Dashboard
           </Link>
         </li>
-        <li className="auth-menu-item poppins-semibold">
+        <li className="auth-menu-item poppins-medium">
+          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/workspaces`}>
+            Workspaces
+          </Link>
+        </li>
+        <li className="auth-menu-item poppins-medium">
           <Link to={`/auth/${user}/classic/workspace/${workspaceId}/projects`}>
             Projects
           </Link>
         </li>
-        <li className="auth-menu-item poppins-semibold">
+        <li className="auth-menu-item poppins-medium">
           <Link to={`/auth/${user}/classic/workspace/${workspaceId}/tasks`}>
             Tasks
           </Link>
         </li>
-        <li className="auth-menu-item poppins-semibold feature-disabled">
+        <li className="auth-menu-item poppins-medium feature-disabled">
           <Link to={`/auth/${user}/classic/workspace/${workspaceId}/insights`}>
             Insights
           </Link>

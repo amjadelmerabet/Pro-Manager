@@ -1,6 +1,6 @@
 .auth-header-container {
   background-color: var(--accent-color);
-  padding-inline: 200px;
+  padding-inline: 40px;
 }
 
 .auth-header-container.dark {
@@ -83,7 +83,7 @@
 
 .auth-header .profile-section {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   position: relative;
   gap: 16px;
