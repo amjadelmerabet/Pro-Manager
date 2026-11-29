@@ -8,6 +8,9 @@ export default function SingleProjectRoute({
   isAuthenticated,
   setAuthentication,
   setPreviewModernUI,
+  newUser,
+  checkingNewUserDone,
+  setCheckingNewUserDone,
 }) {
   const [session, setSession] = useState("");
   const navigate = useNavigate();
@@ -20,6 +23,10 @@ export default function SingleProjectRoute({
     sessionStorage.removeItem("authUser");
     setAuthentication(false);
     navigate("/signin");
+  };
+
+  const redirectToGetStartedPage = () => {
+    navigate(`/auth/${authUser.user}/modern/get-started`);
   };
 
   useEffect(() => {
@@ -52,14 +59,27 @@ export default function SingleProjectRoute({
   }, []);
 
   if ((isAuthenticated || authUser) && authUser)
-    return username === authUser.user ? (
-      <ProjectPageModern
-        user={authUser.user}
-        userId={authUser.userId}
-        setAuthentication={setAuthentication}
-        setPreviewModernUI={setPreviewModernUI}
-      />
-    ) : (
-      <WrongRoute />
-    );
+    if (username === authUser.user) {
+      if (!checkingNewUserDone) {
+        return <p>Checking ...</p>;
+      } else {
+        if (!newUser) {
+          return (
+            <ProjectPageModern
+              user={authUser.user}
+              userId={authUser.userId}
+              setAuthentication={setAuthentication}
+              setPreviewModernUI={setPreviewModernUI}
+              setCheckingNewUserDone={setCheckingNewUserDone}
+            />
+          );
+        } else {
+          setTimeout(() => {
+            redirectToGetStartedPage();
+          }, 250);
+        }
+      }
+    } else {
+      return <WrongRoute />;
+    }
 }

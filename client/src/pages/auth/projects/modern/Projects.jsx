@@ -50,6 +50,7 @@ export default function ProjectsPageModern({
   userId,
   setAuthentication,
   setPreviewModernUI,
+  setCheckingNewUserDone,
 }) {
   const navigate = useNavigate();
   const [tries, setTries] = useState(0);
@@ -86,7 +87,9 @@ export default function ProjectsPageModern({
   const [sortedList, setSortedList] = useState([]);
   const [filteredAndSortedList, setFilteredAndSortedList] = useState([]);
 
-  const { token, sessionId } = JSON.parse(sessionStorage.getItem("authUser"));
+  const { token, sessionId, workspaceId } = JSON.parse(
+    sessionStorage.getItem("authUser"),
+  );
   const displayedProjects =
     filtersApplied > 0
       ? sortingApplied > 0
@@ -338,6 +341,7 @@ export default function ProjectsPageModern({
     setNewProject({
       ...newProject,
       owner: userId,
+      workspace: workspaceId,
       updated_by: userId,
       created_by: userId,
     });
@@ -413,6 +417,8 @@ export default function ProjectsPageModern({
           setPreviewModernUI={setPreviewModernUI}
           useLocalRecentWork={true}
           setAuthentication={setAuthentication}
+          setCheckingNewUserDone={setCheckingNewUserDone}
+          workspace={workspaceId}
         />
         <main
           className={
@@ -831,7 +837,7 @@ export default function ProjectsPageModern({
                         key={project.project_id}
                         onClick={() =>
                           navigate(
-                            `/auth/${user}/modern/project/${project.project_id}`,
+                            `/auth/${user}/modern/workspace/${workspaceId}/project/${project.project_id}`,
                           )
                         }
                       >

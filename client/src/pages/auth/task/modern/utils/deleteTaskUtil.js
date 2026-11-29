@@ -23,6 +23,7 @@ async function deleteTaskAction(
   setNewAccessToken,
   navigate,
   user,
+  workspace,
 ) {
   const deletedTask = await deleteTaskByIdAPI(taskId, token);
   if (deletedTask.error === "Invalid access token" && tries < 3) {
@@ -34,7 +35,7 @@ async function deleteTaskAction(
       setNewAccessToken,
     );
   } else if (!deletedTask.error) {
-    navigate(`/auth/${user}/modern/tasks`);
+    navigate(`/auth/${user}/modern/workspace/${workspace}/tasks`);
   }
 }
 
@@ -51,6 +52,7 @@ export default async function deleteTaskUtil(
   setTaskDeleted,
   setTokenValidated,
   navigate,
+  workspace,
 ) {
   try {
     if (!tokenValidated) {
@@ -72,6 +74,7 @@ export default async function deleteTaskUtil(
           setNewAccessToken,
           navigate,
           user,
+          workspace,
         );
       } else {
         tryAgain(
@@ -94,6 +97,7 @@ export default async function deleteTaskUtil(
         setNewAccessToken,
         navigate,
         user,
+        workspace,
       );
     }
   } catch (error) {

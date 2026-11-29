@@ -150,59 +150,78 @@ function App() {
           <Route path=":userId">
             {previewModernUI || useModernUI === "true" ? (
               <Route path="modern">
-                <Route
-                  path="dashboard"
-                  element={
-                    <ModernDashboardRoute
-                      isAuthenticated={userAuthenticated}
-                      setAuthentication={setUserAuthenticated}
-                      setPreviewModernUI={setPreviewModernUI}
+                <Route path="workspace">
+                  <Route path=":workspaceId">
+                    <Route
+                      path="dashboard"
+                      element={
+                        <ModernDashboardRoute
+                          isAuthenticated={userAuthenticated}
+                          setAuthentication={setUserAuthenticated}
+                          setPreviewModernUI={setPreviewModernUI}
+                          newUser={newUser}
+                          checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
+                        />
+                      }
                     />
-                  }
-                />
-                <Route
-                  path="projects"
-                  element={
-                    <ModernProjectsRoute
-                      isAuthenticated={userAuthenticated}
-                      setAuthentication={setUserAuthenticated}
-                      setPreviewModernUI={setPreviewModernUI}
+                    <Route
+                      path="projects"
+                      element={
+                        <ModernProjectsRoute
+                          isAuthenticated={userAuthenticated}
+                          setAuthentication={setUserAuthenticated}
+                          setPreviewModernUI={setPreviewModernUI}
+                          newUser={newUser}
+                          checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
+                        />
+                      }
                     />
-                  }
-                />
-                <Route path="project">
-                  <Route
-                    path=":projectId"
-                    element={
-                      <ModernSingleProjectRoute
-                        isAuthenticated={userAuthenticated}
-                        setAuthentication={setUserAuthenticated}
-                        setPreviewModernUI={setPreviewModernUI}
+                    <Route path="project">
+                      <Route
+                        path=":projectId"
+                        element={
+                          <ModernSingleProjectRoute
+                            isAuthenticated={userAuthenticated}
+                            setAuthentication={setUserAuthenticated}
+                            setPreviewModernUI={setPreviewModernUI}
+                            newUser={newUser}
+                            checkingNewUserDone={checkingNewUserDone}
+                            setCheckingNewUserDone={setCheckingNewUserDone}
+                          />
+                        }
                       />
-                    }
-                  />
-                </Route>
-                <Route
-                  path="tasks"
-                  element={
-                    <ModernTasksRoute
-                      isAuthenticated={userAuthenticated}
-                      setAuthentication={setUserAuthenticated}
-                      setPreviewModernUI={setPreviewModernUI}
+                    </Route>
+                    <Route
+                      path="tasks"
+                      element={
+                        <ModernTasksRoute
+                          isAuthenticated={userAuthenticated}
+                          setAuthentication={setUserAuthenticated}
+                          setPreviewModernUI={setPreviewModernUI}
+                          newUser={newUser}
+                          checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
+                        />
+                      }
                     />
-                  }
-                />
-                <Route path="task">
-                  <Route
-                    path=":taskId"
-                    element={
-                      <ModernSingleTaskRoute
-                        isAuthenticated={userAuthenticated}
-                        setAuthentication={setUserAuthenticated}
-                        setPreviewModernUI={setPreviewModernUI}
+                    <Route path="task">
+                      <Route
+                        path=":taskId"
+                        element={
+                          <ModernSingleTaskRoute
+                            isAuthenticated={userAuthenticated}
+                            setAuthentication={setUserAuthenticated}
+                            setPreviewModernUI={setPreviewModernUI}
+                            newUser={newUser}
+                            checkingNewUserDone={checkingNewUserDone}
+                            setCheckingNewUserDone={setCheckingNewUserDone}
+                          />
+                        }
                       />
-                    }
-                  />
+                    </Route>
+                  </Route>
                 </Route>
                 <Route path="" element={<WrongRoute />} />
               </Route>

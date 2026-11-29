@@ -47,6 +47,7 @@ export default function TasksPageModern({
   userId,
   setAuthentication,
   setPreviewModernUI,
+  setCheckingNewUserDone,
 }) {
   const navigate = useNavigate();
   const [tries, setTries] = useState(0);
@@ -92,7 +93,9 @@ export default function TasksPageModern({
   const [sortedList, setSortedList] = useState([]);
   const [filteredAndSortedList, setFilteredAndSortedList] = useState([]);
 
-  const { token, sessionId } = JSON.parse(sessionStorage.getItem("authUser"));
+  const { token, sessionId, workspaceId } = JSON.parse(
+    sessionStorage.getItem("authUser"),
+  );
   const displayedTasks =
     filtersApplied > 0
       ? sortingApplied > 0
@@ -139,6 +142,7 @@ export default function TasksPageModern({
       newAccessToken,
       setNewAccessToken,
       setUserProjects,
+      userProjectsFetched,
       setUserProjectsFetched,
     );
   }, []);
@@ -381,6 +385,7 @@ export default function TasksPageModern({
     setNewTask({
       ...newTask,
       assigned_to: userId,
+      workspace: workspaceId,
       updated_by: userId,
       created_by: userId,
     });
@@ -481,6 +486,8 @@ export default function TasksPageModern({
           setPreviewModernUI={setPreviewModernUI}
           useLocalRecentWork={true}
           setAuthentication={setAuthentication}
+          setCheckingNewUserDone={setCheckingNewUserDone}
+          workspace={workspaceId}
         />
         <main
           className={
@@ -973,7 +980,9 @@ export default function TasksPageModern({
                       <tr
                         key={task.task_id}
                         onClick={() =>
-                          navigate(`/auth/${user}/modern/task/${task.task_id}`)
+                          navigate(
+                            `/auth/${user}/modern/workspace/${workspaceId}/task/${task.task_id}`,
+                          )
                         }
                       >
                         <td className="select-column">

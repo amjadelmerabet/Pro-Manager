@@ -16,6 +16,8 @@ export default function SideMenu({
   recentWork,
   useLocalRecentWork,
   setAuthentication,
+  setCheckingNewUserDone,
+  workspace,
 }) {
   const [tries, setTries] = useState(0);
   const [tokenValidated, setTokenValidated] = useState(false);
@@ -60,6 +62,7 @@ export default function SideMenu({
       sessionStorage.setItem("userLoggedOut", true);
       sessionStorage.removeItem("authUser");
       setAuthentication(false);
+      setCheckingNewUserDone(false);
       navigate("/signin");
     }
   }, [successfulLogout]);
@@ -171,13 +174,21 @@ export default function SideMenu({
           <ul className="section-menu">
             <li className="section-menu-item">Team</li>
             <li className="section-menu-item">
-              <Link to={`/auth/${user}/modern/dashboard`}>Dashbaord</Link>
+              <Link
+                to={`/auth/${user}/modern/workspace/${workspace}/dashboard`}
+              >
+                Dashbaord
+              </Link>
             </li>
             <li className="section-menu-item">
-              <Link to={`/auth/${user}/modern/projects`}>Projects</Link>
+              <Link to={`/auth/${user}/modern/workspace/${workspace}/projects`}>
+                Projects
+              </Link>
             </li>
             <li className="section-menu-item">
-              <Link to={`/auth/${user}/modern/tasks`}>Tasks</Link>
+              <Link to={`/auth/${user}/modern/workspace/${workspace}/tasks`}>
+                Tasks
+              </Link>
             </li>
           </ul>
         </div>
@@ -201,8 +212,8 @@ export default function SideMenu({
                         <Link
                           to={
                             item.owner
-                              ? `/auth/${user}/modern/project/${item.project_id}`
-                              : `/auth/${user}/modern/task/${item.task_id}`
+                              ? `/auth/${user}/modern/workspace/${workspace}/project/${item.project_id}`
+                              : `/auth/${user}/modern/workspace/${workspace}/task/${item.task_id}`
                           }
                         >
                           {recentPage}

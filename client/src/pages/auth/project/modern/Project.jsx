@@ -16,6 +16,7 @@ import postNewCommentUtil from "../utils/postNewCommentUtil";
 import fetchUserCommentsUtil from "../../utils/fetchUserCommentsUtil";
 import { IconContext } from "react-icons/lib";
 import { FaRegCommentAlt } from "react-icons/fa";
+import fetchProjectWorkspaceUtil from "./utils/fetchProjectWorkspaceUtil";
 
 const states = {
   1: ["Not started", "not-started"],
@@ -51,6 +52,9 @@ const fieldDiplayValues = {
   deadline: {
     display: "Deadline",
   },
+  workspace: {
+    display: "Workspace",
+  },
 };
 
 const ProjectStates = {
@@ -73,6 +77,7 @@ export default function ProjectPageModern({
   userId,
   setAuthentication,
   setPreviewModernUI,
+  setCheckingNewUserDone,
 }) {
   const { projectId } = useParams();
   const navigate = useNavigate();
@@ -112,10 +117,13 @@ export default function ProjectPageModern({
   const [fetchUserComments, setFetchUserComments] = useState(false);
   const [userCommentsFetched, setUserCommentsFetched] = useState(false);
   const [activitiesAndComments, setActivitiesAndComments] = useState([]);
+  const [projectWorkspace, setProjectWorkspace] = useState({});
+  const [fetchProjectWorkspace, setFetchProjectWorkspace] = useState(false);
 
   const authUser = JSON.parse(sessionStorage.getItem("authUser"));
   const token = authUser?.token;
   const sessionId = authUser?.sessionId;
+  const workspace = authUser?.workspaceId;
 
   const location = useLocation();
   const prevPageIsTask = location.search.indexOf("task") !== -1;
@@ -161,6 +169,20 @@ export default function ProjectPageModern({
 
   useEffect(() => {
     if (projectLoaded) {
+      fetchProjectWorkspaceUtil(
+        user,
+        sessionId,
+        token,
+        project.workspace,
+        tries,
+        setTries,
+        newAccessToken,
+        setNewAccessToken,
+        tokenValidated,
+        setTokenValidated,
+        setProjectWorkspace,
+        setFetchProjectWorkspace,
+      );
       fetchUserCommentsUtil(
         "project",
         projectId,
@@ -364,6 +386,7 @@ export default function ProjectPageModern({
         setProjectUpdated,
         setProjectDeleted,
         setFetchUserActivities,
+        setFetchProjectWorkspace,
       );
   }, [newAccessToken]);
 
@@ -392,7 +415,7 @@ export default function ProjectPageModern({
 
   const openTask = (taskId) => {
     navigate(
-      `/auth/${user}/modern/task/${taskId}?backUrl=project&id=${project.project_id}`,
+      `/auth/${user}/modern/workspace/${workspace}/task/${taskId}?backUrl=project&id=${project.project_id}`,
     );
   };
 
@@ -418,6 +441,8 @@ export default function ProjectPageModern({
             setPreviewModernUI={setPreviewModernUI}
             useLocalRecentWork={true}
             setAuthentication={setAuthentication}
+            setCheckingNewUserDone={setCheckingNewUserDone}
+            workspace={workspace}
           />
           <main className="project-loading poppins-regular">
             Loading project…
@@ -434,19 +459,21 @@ export default function ProjectPageModern({
           setPreviewModernUI={setPreviewModernUI}
           useLocalRecentWork={true}
           setAuthentication={setAuthentication}
+          setCheckingNewUserDone={setCheckingNewUserDone}
+          workspace={workspace}
         />
         <main>
           <div className="project-topbar">
             {!prevPageIsTask ? (
               <Link
-                to={`/auth/${user}/modern/projects`}
+                to={`/auth/${user}/modern/workspace/${workspace}/projects`}
                 className="back-link poppins-medium"
               >
                 <IoArrowBack /> All projects
               </Link>
             ) : (
               <Link
-                to={`/auth/${user}/modern/task/${taskId}`}
+                to={`/auth/${user}/modern/workspace/${workspace}/task/${taskId}`}
                 className="back-link poppins-medium"
               >
                 <IoArrowBack />{" "}
@@ -689,13 +716,15 @@ export default function ProjectPageModern({
                               audit.old_value !== "[No audit]" ? (
                                 <div className="changes">
                                   <span className="new-value">
-                                    {audit.field !== "owner"
-                                      ? audit.field !== "state"
-                                        ? audit.new_value
-                                        : ProjectStates[audit.new_value].value
-                                      : audit.new_value === userId
-                                        ? "Me"
-                                        : ""}
+                                    {audit.field !== "workspace"
+                                      ? audit.field !== "owner"
+                                        ? audit.field !== "state"
+                                          ? audit.new_value
+                                          : ProjectStates[audit.new_value].value
+                                        : audit.new_value === userId
+                                          ? "Me"
+                                          : ""
+                                      : projectWorkspace.name}
                                   </span>{" "}
                                   was{" "}
                                   <span className="old-value">
@@ -712,24 +741,28 @@ export default function ProjectPageModern({
                                 audit.old_value === "[No audit]" ? (
                                 <div className="changes">
                                   <span className="new-value">
-                                    {audit.field !== "owner"
+                                    {audit.field !== "workspace"
+                                      ? audit.field !== "owner"
+                                        ? audit.field !== "state"
+                                          ? audit.new_value
+                                          : ProjectStates[audit.new_value].value
+                                        : audit.new_value === userId
+                                          ? "Me"
+                                          : ""
+                                      : projectWorkspace.name}
+                                  </span>
+                                </div>
+                              ) : (
+                                <div className="insert">
+                                  {audit.field !== "workspace"
+                                    ? audit.field !== "owner"
                                       ? audit.field !== "state"
                                         ? audit.new_value
                                         : ProjectStates[audit.new_value].value
                                       : audit.new_value === userId
                                         ? "Me"
-                                        : ""}
-                                  </span>
-                                </div>
-                              ) : (
-                                <div className="insert">
-                                  {audit.field !== "owner"
-                                    ? audit.field !== "state"
-                                      ? audit.new_value
-                                      : ProjectStates[audit.new_value].value
-                                    : audit.new_value === userId
-                                      ? "Me"
-                                      : ""}
+                                        : ""
+                                    : projectWorkspace.name}
                                 </div>
                               )}
                             </div>
