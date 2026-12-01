@@ -423,6 +423,7 @@
   padding: 5px 8px;
   border: 1px solid var(--primary-color);
   border-radius: 6px;
+  width: 100%;
 }
 
 .task-page .user-comments-section .actions {

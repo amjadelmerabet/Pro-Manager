@@ -84,7 +84,7 @@
   align-items: center;
 }
 
-.workspace-icon {
+.workspaces-page-modern .workspace-icon {
   display: grid;
   place-items: center;
   width: 42px;

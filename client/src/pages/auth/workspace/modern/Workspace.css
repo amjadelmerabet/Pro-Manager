@@ -73,7 +73,7 @@
   gap: 14px;
 }
 
-.workspace-icon {
+.workspace-page-modern .workspace-icon {
   display: grid;
   place-items: center;
   width: 48px;
@@ -111,7 +111,7 @@
   color: #16845e;
 }
 
-.workspace-info {
+.workspace-page-modern .workspace-info {
   display: flex;
   justify-content: space-between;
   gap: 16px;

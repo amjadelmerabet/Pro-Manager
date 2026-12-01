@@ -247,6 +247,7 @@
   border: 1px solid var(--default-light-theme-primary-color);
   border-radius: 6px;
   box-shadow: 2px 2px 8px rgba(0, 0, 0, .25);
+  max-width: 1000px;
 }
 
 .task-page-modern .user-comments-section .actions {
