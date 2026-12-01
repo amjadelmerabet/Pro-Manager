@@ -124,8 +124,8 @@ export async function projectsRoute(req, res) {
               res.writeHead(400, { "Content-Type": "application/json" });
               res.end(JSON.stringify({ message: "No data" }));
             } else {
-              const { name, owner } = newProjectFields;
-              if (!name || !owner) {
+              const { name, owner, workspace } = newProjectFields;
+              if (!name || !owner || !workspace) {
                 res.writeHead(400, { "Content-Type": "application/json" });
                 res.end(
                   JSON.stringify({

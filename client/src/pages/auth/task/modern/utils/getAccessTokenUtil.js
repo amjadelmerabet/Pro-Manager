@@ -11,6 +11,7 @@ function nextAction(
   setLoadProjects,
   setFetchUserActivities,
   setFetchProjectsHistory,
+  setFetchTaskWorkspace
 ) {
   if (newAccessToken.type === "load") setLoadTask(loadTask + 1);
   if (newAccessToken.type === "update")
@@ -32,6 +33,11 @@ function nextAction(
     setTimeout(() => {
       setFetchProjectsHistory(false);
     }, 250);
+  } else if (newAccessToken.type === "fetch-task-workspace") {
+    setFetchTaskWorkspace(true);
+    setTimeout(() => {
+      setFetchTaskWorkspace(false);
+    }, 250);
   }
 }
 
@@ -51,6 +57,7 @@ export default async function getAccessTokenUtil(
   setLoadProjects,
   setFetchUserActivities,
   setFetchProjectsHistory,
+  setFetchTaskWorkspace
 ) {
   try {
     const refreshToken = await cookieStore.get(user);
@@ -77,6 +84,7 @@ export default async function getAccessTokenUtil(
         setLoadProjects,
         setFetchUserActivities,
         setFetchProjectsHistory,
+        setFetchTaskWorkspace
       );
     }
   } catch (error) {

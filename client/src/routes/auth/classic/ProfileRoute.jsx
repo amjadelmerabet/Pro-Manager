@@ -9,6 +9,9 @@ export default function ProfileRoute({
   isAuthenticated,
   setAuthentication,
   setPreviewModernUI,
+  newUser,
+  checkingNewUserDone,
+  setCheckingNewUserDone
 }) {
   const [session, setSession] = useState("");
 
@@ -29,6 +32,10 @@ export default function ProfileRoute({
     sessionStorage.removeItem("authUser");
     setAuthentication(false);
     navigate("/signin");
+  };
+
+  const redirectToGetStartedPage = () => {
+    navigate(`/auth/${userAuthenticated.user}/classic/get-started`);
   };
 
   useEffect(() => {
@@ -78,14 +85,25 @@ export default function ProfileRoute({
 
   if (isAuthenticated || userAuthenticated) {
     if (username === userAuthenticated.user) {
-      return (
-        <ProfilePage
-          user={userAuthenticated.user}
-          userId={userAuthenticated.userId}
-          setAuthentication={setAuthentication}
-          setPreviewModernUI={setPreviewModernUI}
-        />
-      );
+      if (!checkingNewUserDone) {
+        return <p>Checking ...</p>
+      } else {
+        if (!newUser) {
+          return (
+            <ProfilePage
+              user={userAuthenticated.user}
+              userId={userAuthenticated.userId}
+              setAuthentication={setAuthentication}
+              setPreviewModernUI={setPreviewModernUI}
+              setCheckingNewUserDone={setCheckingNewUserDone}
+            />
+          );
+        } else {
+          setTimeout(() => {
+            redirectToGetStartedPage();
+          }, 250);
+        }
+      }
     } else {
       return <WrongRoute />;
     }

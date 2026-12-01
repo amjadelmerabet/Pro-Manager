@@ -22,7 +22,7 @@ export default async function createNewAccessToken(
     let expiresIn = new Date();
     expiresIn.setMinutes(now.getMinutes() + 15);
     // For testing purposes only
-    // expiresIn.setSeconds(expiresIn.getSeconds() + 30);
+    // expiresIn.setSeconds(expiresIn.getSeconds() + 120);
     // const hashToken = async (plainToken) => {
     //   const saltRounds = 10;
     //   const hashedToken = await bcrypt.hash(plainToken, saltRounds);

@@ -33,6 +33,7 @@ export default function AuthHeader({
   tokenValidated,
   setTokenValidated,
   setPreviewModernUI,
+  setCheckingNewUserDone
 }) {
   const [settingsPopup, setSettingsPopup] = useState(false);
   const [tries, setTries] = useState(0);
@@ -45,7 +46,7 @@ export default function AuthHeader({
 
   let navigate = useNavigate();
 
-  const { userId, sessionId, token, sessionNumber } = JSON.parse(
+  const { userId, sessionId, token, sessionNumber, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
   );
 
@@ -62,6 +63,7 @@ export default function AuthHeader({
       sessionStorage.setItem("userLoggedOut", true);
       sessionStorage.removeItem("authUser");
       setAuthentication(false);
+      setCheckingNewUserDone(false);
       navigate("/signin");
     }
   }, [successfulLogout]);
@@ -117,17 +119,30 @@ export default function AuthHeader({
         <Link to="/">Pro Manager</Link>
       </h1>
       <ul className="auth-menu">
-        <li className="auth-menu-item poppins-semibold">
-          <Link to={"/auth/" + user + "/classic/dashboard"}>Dashboard</Link>
+        <li className="auth-menu-item poppins-medium active">
+          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/dashboard`}>
+            Dashboard
+          </Link>
         </li>
-        <li className="auth-menu-item poppins-semibold">
-          <Link to={"/auth/" + user + "/classic/projects"}>Projects</Link>
+        <li className="auth-menu-item poppins-medium">
+          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/workspaces`}>
+            Workspaces
+          </Link>
         </li>
-        <li className="auth-menu-item poppins-semibold">
-          <Link to={"/auth/" + user + "/classic/tasks"}>Tasks</Link>
+        <li className="auth-menu-item poppins-medium">
+          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/projects`}>
+            Projects
+          </Link>
         </li>
-        <li className="auth-menu-item poppins-semibold feature-disabled">
-          <Link to={"/auth/" + user + "/classic/insights"}>Insights</Link>
+        <li className="auth-menu-item poppins-medium">
+          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/tasks`}>
+            Tasks
+          </Link>
+        </li>
+        <li className="auth-menu-item poppins-medium feature-disabled">
+          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/insights`}>
+            Insights
+          </Link>
         </li>
       </ul>
       <div className="search">
@@ -180,7 +195,9 @@ export default function AuthHeader({
             </IconContext.Provider>
             <ul className="settings-list poppins-regular">
               <li className="setting-item">
-                <Link to={"/auth/" + user + "/classic/profile"}>
+                <Link
+                  to={`/auth/${user}/classic/workspace/${workspaceId}/profile`}
+                >
                   <CgProfile />
                   <span>Profile</span>
                 </Link>

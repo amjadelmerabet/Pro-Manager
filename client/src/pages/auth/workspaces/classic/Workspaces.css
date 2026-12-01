@@ -1,0 +1,260 @@
+.workspaces-page .workspaces.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.workspaces-page .workspaces.grid .workspace {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 2px solid var(--primary-color);
+  border-radius: 10px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+  height: 160px;
+  position: relative;
+  transition:
+    transform 250ms ease-in-out,
+    box-shadow 250ms ease-in-out;
+}
+
+.workspaces-page .workspaces.grid > .workspace:hover {
+  transform: scale(1.05) rotate(-0.5deg);
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.workspaces-page .workspaces.grid .workspace > .workspace-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workspaces-page .workspaces.grid .workspace > .workspace-header > .workspace-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.workspaces-page .workspaces.grid .workspace > .workspace-body {
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.workspaces-page .workspaces.grid .workspace > .workspace-body tr {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding-block: 2px;
+}
+
+.workspaces-page .workspaces.grid .workspace > .workspace-body .value {
+  display: flex;
+  align-items: center;
+}
+
+.workspaces-page .workspaces.grid .workspace > .workspace-body td:nth-child(2) {
+  width: fit-content;
+}
+
+.workspaces-page .workspaces.grid .workspace > .workspace-body td > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  background-color: rgb(225, 225, 225);
+  padding: 0 12px;
+  border-radius: 12px;
+}
+
+.workspaces-page .workspaces.grid .workspace > .workspace-body .active > div {
+  background-color: rgb(180, 245, 200);
+}
+
+.workspaces-page .workspaces.grid .workspace > .workspace-body td > div > .dot {
+  width: 8px;
+  height: 8px;
+  background-color: rgb(180, 180, 180);
+  border-radius: 4px;
+}
+
+.workspaces-page .workspaces.grid .workspace > .workspace-body .active > div > .dot {
+  background-color: rgb(85, 200, 165);
+}
+
+
+.workspaces-page .workspaces .workspace > .updated {
+  position: absolute;
+  font-size: 12px;
+  align-self: flex-end;
+}
+
+.workspaces-page .workspaces.grid > .workspace .updated {
+  bottom: 4px;
+  right: 16px;
+}
+
+.workspaces-page .workspaces .workspace > .open-workspace {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  /* justify-content: center;
+  align-items: center; */
+  border-radius: 8px;
+  background-color: rgba(45, 45, 45, 0.1);
+}
+
+.workspaces-page .workspaces .workspace:hover > .open-workspace {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.workspaces-page .workspaces .workspace > .open-workspace > button {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0);
+  border: none;
+  padding: 4px 16px;
+  border-radius: 4px;
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+  transition:
+    opacity 250ms ease-in-out,
+    visibility 250ms ease-in-out,
+    transform 250ms ease-in-out,
+    background 250ms ease-in-out;
+  cursor: pointer;
+}
+
+.workspaces-page .workspaces .workspace:hover > .open-workspace > .visible {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1) rotate(0.5deg);
+}
+
+.workspaces-page .workspaces .workspace:hover > .open-workspace > button:hover {
+  background-color: var(--primary-color-hover);
+  transform: scale(0.98) rotate(0.5deg);
+}
+
+.workspaces-page .workspace .workspace-actions {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  top: -12px;
+  right: -12px;
+}
+
+.workspaces-page .workspace .workspace-actions > button:not(.open) {
+  /* border: 2px solid var(--primary-color); */
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    opacity 250ms ease-in-out,
+    visibility 250ms ease-in-out,
+    transform 250ms ease-in-out,
+    background 250ms ease-in-out;
+  cursor: pointer;
+  box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.workspaces-page .workspaces .workspace:hover button:not(.open) {
+  visibility: visible;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.workspaces-page .new-workspace-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(45, 45, 45, 0.25);
+}
+
+.workspaces-page .new-workspace-popup .new-workspace-form {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0);
+  background-color: white;
+  padding: 64px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  transition:
+    opacity 250ms ease-in-out,
+    visibility 250ms ease-in-out,
+    transform 250ms ease-in-out;
+}
+
+.workspaces-page .new-workspace-popup .open {
+  visibility: visible;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.workspaces-page .new-workspace-popup .new-workspace-form > .close-popup {
+  width: fit-content;
+  border: none;
+  background: none;
+  font-size: 24px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  cursor: pointer;
+}
+
+.workspaces-page .new-workspace-popup .new-workspace-form > .title {
+  text-align: center;
+}
+
+.workspaces-page .new-workspace-popup .new-workspace-form > div {
+  display: grid;
+}
+
+.workspaces-page .new-workspace-popup .new-workspace-form > div > label {
+  font-size: 15px;
+}
+
+.workspaces-page .new-workspace-popup .new-workspace-form > div > input {
+  padding: 8px;
+  border: 1px solid black;
+  border-radius: 4px;
+}
+
+.workspaces-page .new-workspace-popup .new-workspace-form > div > textarea {
+  padding: 8px;
+  border: 1px solid black;
+  border-radius: 4px;
+}
+
+.workspaces-page .new-workspace-popup .new-workspace-form > .create-workspace {
+  margin: 8px auto;
+  background-color: var(--primary-color);
+  padding: 4px 24px;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 250ms ease-in-out;
+}
+
+.workspaces-page .new-workspace-popup .new-workspace-form > .create-workspace:hover {
+  background-color: var(--primary-color-hover);
+}

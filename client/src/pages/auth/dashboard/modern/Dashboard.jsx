@@ -71,6 +71,7 @@ export default function DashboardPageModern({
   userId,
   setAuthentication,
   setPreviewModernUI,
+  setCheckingNewUserDone
 }) {
   const [selectedTable, setSelectedTable] = useState("projects");
   const [tokenValidated, setTokenValidated] = useState(false);
@@ -145,7 +146,7 @@ export default function DashboardPageModern({
   });
   const [taskDeleted, setTaskDeleted] = useState(false);
 
-  const { token, sessionId } = JSON.parse(sessionStorage.getItem("authUser"));
+  const { token, sessionId, workspaceId } = JSON.parse(sessionStorage.getItem("authUser"));
 
   useEffect(() => {
     fetchUserProjectsUtil(
@@ -562,6 +563,7 @@ export default function DashboardPageModern({
     setNewProject({
       ...newProject,
       owner: userId,
+      workspace: workspaceId,
       updated_by: userId,
       created_by: userId,
     });
@@ -587,6 +589,7 @@ export default function DashboardPageModern({
     setNewTask({
       ...newTask,
       assigned_to: userId,
+      workspace: workspaceId,
       updated_by: userId,
       created_by: userId,
     });
@@ -636,6 +639,8 @@ export default function DashboardPageModern({
           recentWork={recentWork}
           useLocalRecentWork={false}
           setAuthentication={setAuthentication}
+          setCheckingNewUserDone={setCheckingNewUserDone}
+          workspace={workspaceId}
         />
         <main
           className={

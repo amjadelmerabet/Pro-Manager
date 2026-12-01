@@ -18,6 +18,7 @@ import fetchTaskProjectsHistoryUtil from "../classic/utils/fetchTaskProjectsHist
 import postNewCommentUtil from "../utils/postNewCommentUtil";
 import fetchUserCommentsUtil from "../../utils/fetchUserCommentsUtil";
 import { IconContext } from "react-icons/lib";
+import fetchTaskWorkspaceUtil from "./utils/fetchTaskWorkspaceUtil";
 
 const states = {
   1: ["To do", "to-do"],
@@ -30,7 +31,7 @@ const priorities = {
   3: ["Low", FaRegSnowflake, "low"],
 };
 
-const fieldDiplayValues = {
+const fieldDisplayValues = {
   name: {
     display: "Name",
   },
@@ -51,6 +52,9 @@ const fieldDiplayValues = {
   },
   project: {
     display: "Project",
+  },
+  workspace: {
+    display: "Workspace",
   },
 };
 
@@ -83,6 +87,7 @@ export default function TaskPageModern({
   userId,
   setAuthentication,
   setPreviewModernUI,
+  setCheckingNewUserDone,
 }) {
   const { taskId } = useParams();
   const navigate = useNavigate();
@@ -120,10 +125,13 @@ export default function TaskPageModern({
   const [fetchUserComments, setFetchUserComments] = useState(false);
   const [userCommentsFetched, setUserCommentsFetched] = useState(false);
   const [activitiesAndComments, setActivitiesAndComments] = useState([]);
+  const [taskWorkspace, setTaskWorkspace] = useState({});
+  const [fetchTaskWorkspace, setFetchTaskWorkspace] = useState(false);
 
   const authUser = JSON.parse(sessionStorage.getItem("authUser"));
   const token = authUser?.token;
   const sessionId = authUser?.sessionId;
+  const workspace = authUser?.workspaceId;
 
   const location = useLocation();
   const prevPageIsProject = location.search.indexOf("project") !== -1;
@@ -167,6 +175,20 @@ export default function TaskPageModern({
         setProject,
       );
     if (taskFetched) {
+      fetchTaskWorkspaceUtil(
+        user,
+        sessionId,
+        token,
+        task.workspace,
+        tries,
+        setTries,
+        newAccessToken,
+        setNewAccessToken,
+        tokenValidated,
+        setTokenValidated,
+        setTaskWorkspace,
+        setFetchTaskWorkspace,
+      );
       fetchUserCommentsUtil(
         "task",
         taskId,
@@ -200,6 +222,25 @@ export default function TaskPageModern({
       );
     }
   }, [taskFetched, loadProject, task.project]);
+
+  useEffect(() => {
+    if (fetchTaskWorkspace) {
+      fetchTaskWorkspaceUtil(
+        user,
+        sessionId,
+        token,
+        task.workspace,
+        tries,
+        setTries,
+        newAccessToken,
+        setNewAccessToken,
+        tokenValidated,
+        setTokenValidated,
+        setTaskWorkspace,
+        setFetchTaskWorkspace,
+      );
+    }
+  }, [fetchTaskWorkspace]);
 
   useEffect(() => {
     if (taskUpdated.update)
@@ -377,6 +418,7 @@ export default function TaskPageModern({
         setTaskDeleted,
         setTokenValidated,
         navigate,
+        workspace,
       );
   }, [taskDeleted]);
 
@@ -447,6 +489,8 @@ export default function TaskPageModern({
             setPreviewModernUI={setPreviewModernUI}
             useLocalRecentWork={true}
             setAuthentication={setAuthentication}
+            setCheckingNewUserDone={setCheckingNewUserDone}
+            workspace={workspace}
           />
           <main className="task-loading poppins-regular">Loading task…</main>
         </div>
@@ -463,19 +507,21 @@ export default function TaskPageModern({
           setPreviewModernUI={setPreviewModernUI}
           useLocalRecentWork={true}
           setAuthentication={setAuthentication}
+          setCheckingNewUserDone={setCheckingNewUserDone}
+          workspace={workspace}
         />
         <main>
           <div className="task-topbar">
             {!prevPageIsProject ? (
               <Link
-                to={`/auth/${user}/modern/tasks`}
+                to={`/auth/${user}/modern/workspace/${workspace}/tasks`}
                 className="back-link poppins-medium"
               >
                 <IoArrowBack /> All tasks
               </Link>
             ) : (
               <Link
-                to={`/auth/${user}/modern/project/${projectId}`}
+                to={`/auth/${user}/modern/workspace/${workspace}/project/${projectId}`}
                 className="back-link poppins-medium"
               >
                 <IoArrowBack />
@@ -538,7 +584,7 @@ export default function TaskPageModern({
                 <span>Project</span>
                 {task.project ? (
                   <Link
-                    to={`/auth/${user}/modern/project/${project.project_id}?backUrl=task&id=${taskId}`}
+                    to={`/auth/${user}/modern/workspace/${workspace}/project/${project.project_id}?backUrl=task&id=${taskId}`}
                     className="parent-project"
                   >
                     <MdOutlineFolder />{" "}
@@ -649,29 +695,31 @@ export default function TaskPageModern({
                           return (
                             <div key={index} className="update">
                               <div className="field">
-                                {fieldDiplayValues[audit.field].display}
+                                {fieldDisplayValues[audit.field].display}
                               </div>
                               {audit.type === "update" &&
                               audit.old_value !== "[No audit]" ? (
                                 <div className="changes">
                                   <span className="new-value">
-                                    {audit.field !== "assigned_to"
-                                      ? audit.field !== "state"
-                                        ? audit.field !== "priority"
-                                          ? audit.field !== "project"
-                                            ? audit.new_value === null ||
-                                              audit.new_value === ""
-                                              ? "Empty"
-                                              : audit.new_value
-                                            : audit.new_value !== null
-                                              ? project.name
-                                              : "Empty"
-                                          : TaskPriorities[audit.new_value]
-                                              .value
-                                        : TaskStates[audit.new_value].value
-                                      : audit.new_value === userId
-                                        ? "Me"
-                                        : "Other user"}
+                                    {audit.field !== "workspace"
+                                      ? audit.field !== "assigned_to"
+                                        ? audit.field !== "state"
+                                          ? audit.field !== "priority"
+                                            ? audit.field !== "project"
+                                              ? audit.new_value === null ||
+                                                audit.new_value === ""
+                                                ? "Empty"
+                                                : audit.new_value
+                                              : audit.new_value !== null
+                                                ? project.name
+                                                : "Empty"
+                                            : TaskPriorities[audit.new_value]
+                                                .value
+                                          : TaskStates[audit.new_value].value
+                                        : audit.new_value === userId
+                                          ? "Me"
+                                          : "Other user"
+                                      : taskWorkspace.name}
                                   </span>{" "}
                                   was{" "}
                                   <span className="old-value">
@@ -698,41 +746,46 @@ export default function TaskPageModern({
                                 audit.old_value === "[No audit]" ? (
                                 <div className="changes">
                                   <span className="new-value">
-                                    {audit.field !== "assigned_to"
+                                    {audit.field !== "workspace"
+                                      ? audit.field !== "assigned_to"
+                                        ? audit.field !== "state"
+                                          ? audit.field !== "priority"
+                                            ? audit.field !== "project"
+                                              ? audit.new_value === null ||
+                                                audit.new_value === ""
+                                                ? "Empty"
+                                                : audit.new_value
+                                              : audit.new_value !== null
+                                                ? project.name
+                                                : "Empty"
+                                            : TaskPriorities[audit.new_value]
+                                                .value
+                                          : TaskStates[audit.new_value].value
+                                        : audit.new_value === userId
+                                          ? "Me"
+                                          : "Other user"
+                                      : taskWorkspace.name}
+                                  </span>
+                                </div>
+                              ) : (
+                                <div className="insert">
+                                  {audit.field !== "workspace"
+                                    ? audit.field !== "assigned_to"
                                       ? audit.field !== "state"
                                         ? audit.field !== "priority"
                                           ? audit.field !== "project"
-                                            ? audit.new_value === null ||
-                                              audit.new_value === ""
-                                              ? "Empty"
-                                              : audit.new_value
-                                            : audit.new_value !== null
+                                            ? audit.new_value
+                                            : project.project_id ===
+                                                audit.new_value
                                               ? project.name
-                                              : "Empty"
+                                              : projectsHistory[audit.new_value]
                                           : TaskPriorities[audit.new_value]
                                               .value
                                         : TaskStates[audit.new_value].value
                                       : audit.new_value === userId
                                         ? "Me"
-                                        : "Other user"}
-                                  </span>
-                                </div>
-                              ) : (
-                                <div className="insert">
-                                  {audit.field !== "assigned_to"
-                                    ? audit.field !== "state"
-                                      ? audit.field !== "priority"
-                                        ? audit.field !== "project"
-                                          ? audit.new_value
-                                          : project.project_id ===
-                                              audit.new_value
-                                            ? project.name
-                                            : projectsHistory[audit.new_value]
-                                        : TaskPriorities[audit.new_value].value
-                                      : TaskStates[audit.new_value].value
-                                    : audit.new_value === userId
-                                      ? "Me"
-                                      : "Other user"}
+                                        : "Other user"
+                                    : taskWorkspace.name}
                                 </div>
                               )}
                             </div>

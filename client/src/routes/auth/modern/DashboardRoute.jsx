@@ -8,6 +8,9 @@ export default function ModernDashboardRoute({
   isAuthenticated,
   setAuthentication,
   setPreviewModernUI,
+  newUser,
+  checkingNewUserDone,
+  setCheckingNewUserDone,
 }) {
   const [session, setSession] = useState("");
 
@@ -29,6 +32,10 @@ export default function ModernDashboardRoute({
     setAuthentication(false);
     navigate("/signin");
   };
+
+  const redirectToGetStartedPage = () => {
+    navigate(`/auth/${userAuthenticated.user}/modern/get-started`);
+  }
 
   useEffect(() => {
     const getUserSession = async () => {
@@ -79,14 +86,25 @@ export default function ModernDashboardRoute({
 
   if ((isAuthenticated || userAuthenticated) && !userLoggedOut) {
     if (username === userAuthenticated.user) {
-      return (
-        <DashboardPageModern
-          user={userAuthenticated.user}
-          userId={userAuthenticated.userId}
-          setAuthentication={setAuthentication}
-          setPreviewModernUI={setPreviewModernUI}
-        />
-      );
+      if (!checkingNewUserDone) {
+        return <p>Checking ...</p>
+      } else {
+        if (!newUser) {
+          return (
+            <DashboardPageModern
+              user={userAuthenticated.user}
+              userId={userAuthenticated.userId}
+              setAuthentication={setAuthentication}
+              setPreviewModernUI={setPreviewModernUI}
+              setCheckingNewUserDone={setCheckingNewUserDone}
+            />
+          );
+        } else {
+          setTimeout(() => {
+            redirectToGetStartedPage();
+          }, 250);
+        }
+      }
     } else {
       <WrongRoute />;
     }

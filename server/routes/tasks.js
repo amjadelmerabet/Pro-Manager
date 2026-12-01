@@ -161,8 +161,9 @@ export async function tasksRoute(req, res) {
                 res.writeHead(400, { "Content-Type": "application/json" });
                 res.end(JSON.stringify({ message: "No data" }));
               } else {
-                const { name, short_description, assigned_to } = newTaskFields;
-                if (!name || !short_description || !assigned_to) {
+                const { name, short_description, assigned_to, workspace } =
+                  newTaskFields;
+                if (!name || !short_description || !assigned_to || !workspace) {
                   res.writeHead(400, { "Content-Type": "application/json" });
                   res.end(
                     JSON.stringify({ message: "Necessary data is missing" }),
