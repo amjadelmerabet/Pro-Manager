@@ -48,7 +48,7 @@ export default async function getNewAccessTokenUtil(
         refreshToken,
       );
       if (!newAccessObject.error) {
-        updateToken();
+        updateToken(newAccessObject);
         setTokenValidated(true);
         setTries(0);
         nextAction(

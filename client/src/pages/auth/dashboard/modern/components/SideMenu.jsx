@@ -165,7 +165,13 @@ export default function SideMenu({
         <div className="section">
           <ul className="section-menu">
             <li className="section-menu-item">Organization</li>
-            <li className="section-menu-item">Workspaces</li>
+            <li className="section-menu-item">
+              <Link
+                to={`/auth/${user}/modern/workspace/${workspace}/workspaces`}
+              >
+                Workspaces
+              </Link>
+            </li>
             <li className="section-menu-item">Settings</li>
           </ul>
         </div>

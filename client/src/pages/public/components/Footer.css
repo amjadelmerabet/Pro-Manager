@@ -1,4 +1,4 @@
-footer {
+.public footer {
   background-color: #0077b6;
   display: grid;
   grid-template-columns: repeat(4, 1fr);

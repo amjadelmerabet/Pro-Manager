@@ -29,6 +29,8 @@ import {
   GetStartedRoute,
   ClassicWorkspacesRoute,
   SingleWorkspaceRoute,
+  ModernWorkspacesRoute,
+  ModernSingleWorkspaceRoute,
 } from "./routes";
 
 // Styles
@@ -221,6 +223,32 @@ function App() {
                         }
                       />
                     </Route>
+                    <Route
+                      path="workspaces"
+                      element={
+                        <ModernWorkspacesRoute
+                          isAuthenticated={userAuthenticated}
+                          setAuthentication={setUserAuthenticated}
+                          setPreviewModernUI={setPreviewModernUI}
+                          newUser={newUser}
+                          checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
+                        />
+                      }
+                    />
+                    <Route
+                      path="workspace/:id"
+                      element={
+                        <ModernSingleWorkspaceRoute
+                          isAuthenticated={userAuthenticated}
+                          setAuthentication={setUserAuthenticated}
+                          setPreviewModernUI={setPreviewModernUI}
+                          newUser={newUser}
+                          checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
+                        />
+                      }
+                    />
                   </Route>
                 </Route>
                 <Route path="" element={<WrongRoute />} />

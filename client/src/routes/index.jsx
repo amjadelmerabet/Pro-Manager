@@ -24,6 +24,8 @@ import ModernSingleProjectRoute from "./auth/modern/SingleProjectRoute";
 import GetStartedRoute from "./auth/classic/GetStartedRoute";
 import ClassicWorkspacesRoute from "./auth/classic/WorkspacesRoute";
 import SingleWorkspaceRoute from "./auth/classic/SingleWorkspaceRoute"
+import ModernWorkspacesRoute from "./auth/modern/WorkspacesRoute";
+import ModernSingleWorkspaceRoute from "./auth/modern/SingleWorkspaceRoute";
 
 export {
   HomeRoute,
@@ -48,5 +50,7 @@ export {
   WrongRoute,
   GetStartedRoute,
   ClassicWorkspacesRoute,
-  SingleWorkspaceRoute
+  SingleWorkspaceRoute,
+  ModernWorkspacesRoute,
+  ModernSingleWorkspaceRoute,
 };

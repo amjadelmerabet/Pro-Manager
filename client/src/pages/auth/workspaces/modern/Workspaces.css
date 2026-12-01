@@ -1,0 +1,273 @@
+.workspaces-page-modern .page-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fdfd;
+}
+
+.workspaces-page-modern main {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  margin-left: 15%;
+  padding: 32px 40px;
+  overflow: auto;
+}
+
+.workspaces-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin: 0 auto 30px;
+  max-width: 1180px;
+}
+
+.workspaces-heading h1 {
+  margin: 2px 0 6px;
+  color: var(--default-light-theme-primary-color);
+  font-size: 30px;
+}
+
+.workspaces-heading p {
+  margin: 0;
+  color: #72818a;
+}
+
+.workspaces-heading .eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6c9b96;
+}
+
+.workspaces-page-modern button {
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+}
+
+.primary-button {
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 16px;
+  color: white;
+  background: var(--default-light-theme-primary-color);
+  box-shadow: 0 3px 10px #174e4a20;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1180px;
+  margin: auto;
+}
+
+.workspace-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  padding: 22px;
+  border: 1px solid #e3eded;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 5px 20px #164a4610;
+}
+
+.workspace-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.workspace-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  color: var(--default-light-theme-primary-color);
+  background: #e9f5f3;
+  font-size: 24px;
+}
+
+.workspace-status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #f0f2f3;
+  color: #718087;
+  font-size: 12px;
+}
+
+.workspace-status.active {
+  background: #e2f6ed;
+  color: #16845e;
+}
+
+.workspace-card h2 {
+  margin: 18px 0 6px;
+  color: #243b43;
+  font-size: 19px;
+}
+
+.workspace-description {
+  min-height: 42px;
+  margin: 0;
+  color: #718087;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.workspace-card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f1;
+  color: #829096;
+  font-size: 11px;
+}
+
+.workspace-card-meta span {
+  display: grid;
+  gap: 3px;
+}
+
+.workspace-card-meta strong {
+  color: #40545b;
+  font-weight: 500;
+}
+
+.workspace-card footer {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.secondary-button,
+.activate-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #dce8e7;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: white;
+  color: #38545a;
+}
+
+.activate-button {
+  border-color: #d4eee4;
+  color: #18815d;
+  background: #f4fbf8;
+}
+
+.workspace-loading,
+.workspace-empty {
+  max-width: 1180px;
+  margin: 60px auto;
+  text-align: center;
+  color: #78878d;
+}
+
+.workspace-empty {
+  padding: 56px 20px;
+  border: 1px dashed #ccdedd;
+  border-radius: 12px;
+  background: #ffffff80;
+}
+
+.workspace-empty > svg {
+  font-size: 36px;
+  color: #77a9a0;
+}
+
+.workspace-empty h2 {
+  margin: 10px 0 4px;
+  color: #344d53;
+}
+
+.workspace-empty p {
+  margin: 0 0 18px;
+}
+
+.workspace-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #102f2d70;
+}
+
+.workspace-modal {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: min(480px, 100%);
+  padding: 30px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 16px 50px #102f2d35;
+}
+
+.workspace-modal h2 {
+  margin: 0;
+  color: #2c464b;
+}
+
+.workspace-modal label {
+  display: grid;
+  gap: 6px;
+  color: #53666b;
+  font-size: 13px;
+}
+
+.workspace-modal input,
+.workspace-modal textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d5e0df;
+  border-radius: 6px;
+  font:
+    14px "Poppins",
+    sans-serif;
+  resize: vertical;
+}
+
+.workspace-modal .primary-button {
+  justify-self: end;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: 0;
+  background: none;
+  color: #77878b;
+  font-size: 24px;
+}
+
+@media (max-width: 800px) {
+  .workspaces-page-modern main {
+    margin-left: 0;
+    padding: 24px 18px;
+  }
+  .workspaces-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
