@@ -361,6 +361,7 @@ export default function ProjectsPage({
           token={token}
           setPreviewModernUI={setPreviewModernUI}
           setCheckingNewUserDone={setCheckingNewUserDone}
+          theme={theme}
         />
       </div>
       <div className="container">

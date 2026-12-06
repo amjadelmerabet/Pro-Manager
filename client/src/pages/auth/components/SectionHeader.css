@@ -32,6 +32,7 @@
 
 .section-header .search > .search-input:focus {
   outline: none;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
 }
 
 .dark .section-header .search > .search-input {
