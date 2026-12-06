@@ -33,7 +33,7 @@ export default function AuthHeader({
   tokenValidated,
   setTokenValidated,
   setPreviewModernUI,
-  setCheckingNewUserDone
+  setCheckingNewUserDone,
 }) {
   const [settingsPopup, setSettingsPopup] = useState(false);
   const [tries, setTries] = useState(0);
@@ -125,7 +125,9 @@ export default function AuthHeader({
           </Link>
         </li>
         <li className="auth-menu-item poppins-medium">
-          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/workspaces`}>
+          <Link
+            to={`/auth/${user}/classic/workspace/${workspaceId}/workspaces`}
+          >
             Workspaces
           </Link>
         </li>
@@ -167,7 +169,13 @@ export default function AuthHeader({
         <div className="notification-container">
           <IconContext.Provider
             value={{
-              style: { color: "var(--primary-color)", fontSize: "32px" },
+              style: {
+                color:
+                  theme === "light"
+                    ? "var(--primary-color)"
+                    : "var(--secondary-color-dark)",
+                fontSize: "32px",
+              },
             }}
           >
             <TbBell className="notification-bell" />

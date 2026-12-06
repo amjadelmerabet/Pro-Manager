@@ -1,16 +1,16 @@
 .projects-page.dark {
-  background-color: rgb(35, 35, 35);
+  background-color: rgb(25, 25, 25);
 }
 
 .projects-page.dark .container {
-  height: 88vh;
+  min-height: 88vh;
 }
 
 .projects-page .projects.grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 32px;
-  margin-bottom: 32px;
+  padding-bottom: 32px;
 }
 
 .projects-page .projects.list {
@@ -41,7 +41,7 @@
 }
 
 .projects-page.dark .projects.grid > .project {
-  background-color: rgb(45, 45, 45);
+  background-color: rgb(35, 35, 35);
   color: rgb(225, 225, 225);
   box-shadow: 2px 2px 4px rgba(245, 245, 245, 0.25);
   border: 2px solid var(--secondary-color-dark);
@@ -275,7 +275,7 @@
 }
 
 .projects-page.dark .projects .project > .open-project {
-  background-color: rgba(245, 245, 245, 0.1);
+  background-color: rgba(120, 120, 120, 0.1);
 }
 
 .projects .project:hover > .open-project {

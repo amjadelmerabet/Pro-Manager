@@ -229,3 +229,7 @@
   gap: 4px;
   line-height: 1.2;
 }
+
+.dark .auth-header .switch-to-modern-ui {
+  color: var(--secondary-color-dark);
+}

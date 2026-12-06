@@ -3,7 +3,7 @@
 }
 
 .tasks-page.dark .container {
-  height: 88vh;
+  min-height: 88vh;
 }
 
 .tasks-page .tasks.list > .task {
@@ -38,7 +38,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
-  margin-bottom: 24px;
+  padding-bottom: 32px;
 }
 
 .tasks-page .tasks.grid > .task,

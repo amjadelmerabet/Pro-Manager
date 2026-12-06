@@ -1,3 +1,11 @@
+.workspaces-page.dark {
+  background-color: rgb(25, 25, 25);
+}
+
+.workspaces-page .container {
+  min-height: 88vh;
+}
+
 .workspaces-page .workspaces.grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -18,9 +26,20 @@
     box-shadow 250ms ease-in-out;
 }
 
+.workspaces-page.dark .workspaces.grid .workspace {
+  color: rgb(200, 200, 200);
+  background-color: rgb(35, 35, 35);
+  box-shadow: 2px 2px 4px rgba(225, 225, 225, 0.25);
+  border-color: var(--primary-color-dark);
+}
+
 .workspaces-page .workspaces.grid > .workspace:hover {
   transform: scale(1.05) rotate(-0.5deg);
   box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.workspaces-page.dark .workspaces.grid > .workspace:hover {
+  box-shadow: 4px 4px 8px rgba(225, 225, 225, 0.25);
 }
 
 .workspaces-page .workspaces.grid .workspace > .workspace-header {
@@ -65,8 +84,17 @@
   border-radius: 12px;
 }
 
+.workspaces-page.dark .workspaces.grid .workspace > .workspace-body td > div {
+  background-color: rgb(120, 120, 120);
+  color: white;
+}
+
 .workspaces-page .workspaces.grid .workspace > .workspace-body .active > div {
   background-color: rgb(180, 245, 200);
+}
+
+.workspaces-page.dark .workspaces.grid .workspace > .workspace-body .active > div {
+  background-color: rgba(0, 200, 120, 0.5);
 }
 
 .workspaces-page .workspaces.grid .workspace > .workspace-body td > div > .dot {
@@ -76,8 +104,16 @@
   border-radius: 4px;
 }
 
+.workspaces-page.dark .workspaces.grid .workspace > .workspace-body td > div > .dot {
+  background-color: rgb(200, 200, 200);
+}
+
 .workspaces-page .workspaces.grid .workspace > .workspace-body .active > div > .dot {
   background-color: rgb(85, 200, 165);
+}
+
+.workspaces-page.dark .workspaces.grid .workspace > .workspace-body .active > div > .dot {
+  background-color: rgb(0, 200, 120);
 }
 
 
@@ -105,6 +141,10 @@
   background-color: rgba(45, 45, 45, 0.1);
 }
 
+.workspaces-page.dark .workspaces .workspace > .open-workspace {
+  background-color: rgba(120, 120, 120, 0.1);
+}
+
 .workspaces-page .workspaces .workspace:hover > .open-workspace {
   display: flex;
   justify-content: center;
@@ -129,6 +169,11 @@
   cursor: pointer;
 }
 
+.workspaces-page.dark .workspaces .workspace > .open-workspace > button {
+  background-color: var(--primary-color-dark);
+  color: rgb(225, 225, 225);
+}
+
 .workspaces-page .workspaces .workspace:hover > .open-workspace > .visible {
   opacity: 1;
   visibility: visible;
@@ -138,6 +183,10 @@
 .workspaces-page .workspaces .workspace:hover > .open-workspace > button:hover {
   background-color: var(--primary-color-hover);
   transform: scale(0.98) rotate(0.5deg);
+}
+
+.workspaces-page.dark .workspaces .workspace:hover > .open-workspace > button:hover {
+  background-color: var(--primary-color-dark-hover);
 }
 
 .workspaces-page .workspace .workspace-actions {
@@ -166,6 +215,11 @@
     background 250ms ease-in-out;
   cursor: pointer;
   box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+  padding: 2px;
+}
+
+.workspaces-page.dark .workspace .workspace-actions > button:not(.open) {
+  background-color: rgb(35, 35, 35);
 }
 
 .workspaces-page .workspaces .workspace:hover button:not(.open) {
@@ -203,6 +257,12 @@
     transform 250ms ease-in-out;
 }
 
+.workspaces-page.dark .new-workspace-popup .new-workspace-form {
+  background-color: rgb(35, 35, 35);
+  color: rgb(225, 225, 225);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
 .workspaces-page .new-workspace-popup .open {
   visibility: visible;
   opacity: 1;
@@ -238,10 +298,20 @@
   border-radius: 4px;
 }
 
+.workspaces-page.dark .new-workspace-popup .new-workspace-form > div > input {
+  border-color: rgb(225, 225, 225);
+  background-color: rgb(45, 45, 45);
+}
+
 .workspaces-page .new-workspace-popup .new-workspace-form > div > textarea {
   padding: 8px;
   border: 1px solid black;
   border-radius: 4px;
+}
+
+.workspaces-page.dark .new-workspace-popup .new-workspace-form > div > textarea {
+  border-color: rgb(225, 225, 225);
+  background-color: rgb(45, 45, 45);
 }
 
 .workspaces-page .new-workspace-popup .new-workspace-form > .create-workspace {
@@ -255,6 +325,15 @@
   transition: background-color 250ms ease-in-out;
 }
 
+.workspaces-page.dark .new-workspace-popup .new-workspace-form > .create-workspace {
+  background-color: var(--primary-color-dark);
+  color: rgb(225, 225, 225);
+}
+
 .workspaces-page .new-workspace-popup .new-workspace-form > .create-workspace:hover {
   background-color: var(--primary-color-hover);
+}
+
+.workspaces-page.dark .new-workspace-popup .new-workspace-form > .create-workspace:hover {
+  background-color: var(--primary-color-dark-hover);
 }

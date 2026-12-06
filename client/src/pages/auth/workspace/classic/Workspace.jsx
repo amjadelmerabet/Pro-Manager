@@ -34,12 +34,23 @@ export default function Workspace({
   const [workspaceUpdated, setWorkspaceUpdated] = useState(0);
   const [activateWorkspace, setActivateWorkspace] = useState(false);
   const [workspaceActivated, setWorkspaceActivated] = useState(false);
+  const [theme, setTheme] = useState("");
 
   const { sessionId, token, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
   );
 
   let navigate = useNavigate();
+
+  useEffect(() => {
+    const getUserTheme = async () => {
+      const userTheme = await cookieStore.get("userTheme-" + userId);
+      if (userTheme) {
+        setTheme(userTheme.value);
+      }
+    };
+    getUserTheme();
+  }, []);
 
   useEffect(() => {
     if (workspaceActivated) {
@@ -130,13 +141,20 @@ export default function Workspace({
   };
 
   return (
-    <div className="workspace-page">
-      <div className="auth-header-container">
+    <div
+      className={"workspace-page" + (theme === "light" ? " light" : " dark")}
+    >
+      <div
+        className={
+          "auth-header-container" + (theme === "light" ? " light" : " dark")
+        }
+      >
         <AuthHeader
           user={user}
           setAuthentication={setAuthentication}
           setPreviewModernUI={setPreviewModernUI}
           setCheckingNewUserDone={setCheckingNewUserDone}
+          theme={theme}
         />
       </div>
       <div className="container">
@@ -145,7 +163,13 @@ export default function Workspace({
             <div className="workspace-icon">
               <IconContext.Provider
                 value={{
-                  style: { color: "var(--primary-color)", fontSize: "28px" },
+                  style: {
+                    color:
+                      theme === "light"
+                        ? "var(--primary-color)"
+                        : "var(--primary-color-dark)",
+                    fontSize: "28px",
+                  },
                 }}
               >
                 <TbCube />
@@ -212,7 +236,10 @@ export default function Workspace({
             <IconContext.Provider
               value={{
                 style: {
-                  color: "var(--primary-color)",
+                  color:
+                    theme === "light"
+                      ? "var(--primary-primary)"
+                      : "var(--secondary-color-dark)",
                 },
               }}
             >
