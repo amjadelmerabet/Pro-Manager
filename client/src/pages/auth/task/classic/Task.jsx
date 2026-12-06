@@ -1258,7 +1258,7 @@ export default function Task({
                       color:
                         theme === "light" || theme === ""
                           ? "var(--primary-color)"
-                          : "var(--primary-color-dark)",
+                          : "var(--secondary-color-dark)",
                     },
                   }}
                 >

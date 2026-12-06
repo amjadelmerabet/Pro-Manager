@@ -1,8 +1,17 @@
+.workspace-page.dark {
+  background-color: rgb(25, 25, 25);
+  color: rgb(200, 200, 200);
+}
+
+.workspace-page .container {
+  min-height: 88vh;
+}
+
 .workspace-page .workspace-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-block: 24px;
+  padding-block: 32px;
 }
 
 .workspace-page .workspace-header > div {
@@ -28,6 +37,11 @@
   margin-left: 8px;
 }
 
+.workspace-page.dark .workspace-header > .left > .state {
+  background-color: rgb(120, 120, 120);
+  color: white;
+}
+
 .workspace-page .workspace-header > .left > .active {
   background-color: rgb(180, 245, 200);
 }
@@ -37,6 +51,10 @@
   height: 8px;
   border-radius: 4px;
   background-color: rgb(180, 180, 180);
+}
+
+.workspace-page.dark .workspace-header > .left > .state > .dot {
+  background-color: rgb(200, 200, 200);
 }
 
 .workspace-page .workspace-header > .left > .active > .dot {
@@ -58,9 +76,19 @@
     transform 250ms ease-in-out;
 }
 
+.workspace-page.dark .workspace-header > .right > button {
+  background-color: rgb(35, 35, 35);
+  color: rgb(200, 200, 200);
+  border-color: var(--primary-color-dark);
+}
+
 .workspace-page .workspace-header > .right button:hover {
   background-color: rgb(235, 235, 235);
   transform: scale(0.98);
+}
+
+.workspace-page.dark .workspace-header > .right > button:hover {
+  background-color: rgb(45, 45, 45);
 }
 
 .workspace-page .workspace-header > .right button > span {
@@ -85,6 +113,11 @@
   border-radius: 4px;
 }
 
+.workspace-page.dark .workspace-body > .workspace-content > .description {
+  background-color: var(--accent-color-dark);
+  color: black;
+}
+
 .workspace-page .links a {
   display: flex;
   align-items: center;
@@ -94,6 +127,10 @@
   color: var(--primary-color);
   transition: transform 250ms ease-in-out;
   margin-left: 8px;
+}
+
+.workspace-page.dark .links a {
+  color: var(--secondary-color-dark);
 }
 
 .workspace-page .links a:hover {

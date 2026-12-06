@@ -31,7 +31,7 @@ export default function ProjectsPage({
   userId,
   setAuthentication,
   setPreviewModernUI,
-  setCheckingNewUserDone
+  setCheckingNewUserDone,
 }) {
   const [projects, setProjects] = useState([]);
   const [newProject, setNewProject] = useState({});

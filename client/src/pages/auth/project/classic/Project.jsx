@@ -909,7 +909,7 @@ export default function Project({
                         color:
                           theme === "light" || theme === ""
                             ? "var(--primary-color)"
-                            : "var(--primary-color-dark)",
+                            : "var(--secondary-color-dark)",
                       },
                     }}
                   >
@@ -927,7 +927,7 @@ export default function Project({
                         color:
                           theme === "light" || theme === ""
                             ? "var(--primary-color)"
-                            : "var(--primary-color-dark)",
+                            : "var(--secondary-color-dark)",
                       },
                     }}
                   >
@@ -1207,7 +1207,7 @@ export default function Project({
                       color:
                         theme === "light" || theme === ""
                           ? "var(--primary-color)"
-                          : "var(--primary-color-dark)",
+                          : "var(--secondary-color-dark)",
                     },
                   }}
                 >
