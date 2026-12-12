@@ -142,11 +142,14 @@ export default function Workspace({
 
   return (
     <div
-      className={"workspace-page" + (theme === "light" ? " light" : " dark")}
+      className={
+        "workspace-page" + (theme === "light" || !theme ? " light" : " dark")
+      }
     >
       <div
         className={
-          "auth-header-container" + (theme === "light" ? " light" : " dark")
+          "auth-header-container" +
+          (theme === "light" || !theme ? " light" : " dark")
         }
       >
         <AuthHeader
