@@ -48,6 +48,7 @@ export default function WorkspacesPage({
   const [activateWorkspace, setActivateWorkspace] = useState(0);
   const [workspaceActivated, setWorkspaceActivated] = useState(0);
   const [theme, setTheme] = useState("");
+  const [activateNewWorkspace, setActivateNewWorkspace] = useState(false);
 
   const { token, sessionId, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
@@ -123,6 +124,11 @@ export default function WorkspacesPage({
         setNewWorkspaceCreated,
         newWorkspacePopupDisplay,
         setNewWorkspacePopupDisplay,
+        activateNewWorkspace,
+        setActivateNewWorkspace,
+        setActiveWorkspace,
+        activateWorkspace,
+        setActivateWorkspace
       );
     }
   }, [createWorkspace]);
@@ -198,6 +204,17 @@ export default function WorkspacesPage({
   const activateWorkspaceFn = (id) => {
     setActiveWorkspace(id);
     setActivateWorkspace(activateWorkspace + 1);
+  };
+
+  const activateNewWorkspaceFn = () => {
+    setActivateNewWorkspace(true);
+    setNewWorkspace({
+      ...newWorkspace,
+      owner: userId,
+      updated_by: userId,
+      created_by: userId,
+    })
+    setCreateWorkspace(createWorkspace + 1);
   };
 
   return (
@@ -389,12 +406,20 @@ export default function WorkspacesPage({
                   }
                 ></textarea>
               </div>
-              <button
-                className="create-workspace poppins-semibold"
-                onClick={() => createWorkspaceFn()}
-              >
-                Create
-              </button>
+              <div className="actions">
+                <button
+                  className="create-workspace poppins-semibold"
+                  onClick={() => createWorkspaceFn()}
+                >
+                  Create
+                </button>
+                <button
+                  className="activate-new-workspace poppins-semibold"
+                  onClick={() => activateNewWorkspaceFn()}
+                >
+                  Activate
+                </button>
+              </div>
             </div>
           </div>
         ) : (

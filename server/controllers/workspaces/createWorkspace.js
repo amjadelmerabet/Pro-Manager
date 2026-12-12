@@ -2,7 +2,7 @@ import pool from "../../db/connection.js";
 
 export default async function createWorkspace(
   name,
-  active,
+  active = false,
   owner,
   description,
   updated_by,
