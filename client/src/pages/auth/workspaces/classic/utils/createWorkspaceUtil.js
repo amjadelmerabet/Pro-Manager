@@ -19,17 +19,31 @@ async function createWorkspaceAction(
   newWorkspaceCreated,
   setNewWorkspaceCreated,
   newWorkspacePopupDisplay,
-  setNewWorkspacePopupDisplay
+  setNewWorkspacePopupDisplay,
+  activateNewWorkspace,
+  setActivateNewWorkspace,
+  setActiveWorkspace,
+  activateWorkspace,
+  setActivateWorkspace,
 ) {
   const newWorkspace = await createWorkspaceAPI(workspace, token);
   if (newWorkspace.error === "Invalid access token" && tries < 3) {
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
   } else {
-    setNewWorkspaceCreated(newWorkspaceCreated + 1);
     setNewWorkspacePopupDisplay({
       ...newWorkspacePopupDisplay,
-      active: false
-    })
+      active: false,
+    });
+    console.log(newWorkspace.workspace_id);
+    if (!activateNewWorkspace) {
+      setNewWorkspaceCreated(newWorkspaceCreated + 1);
+    } else {
+      setActiveWorkspace(newWorkspace.workspace_id);
+      setActivateWorkspace(activateWorkspace + 1);
+      setTimeout(() => {
+        setActivateNewWorkspace(false);
+      }, 2500);
+    }
   }
 }
 
@@ -47,7 +61,12 @@ export default async function createWorkspaceUtil(
   newWorkspaceCreated,
   setNewWorkspaceCreated,
   newWorkspacePopupDisplay,
-  setNewWorkspacePopupDisplay
+  setNewWorkspacePopupDisplay,
+  activateNewWorkspace,
+  setActivateNewWorkspace,
+  setActiveWorkspace,
+  activateWorkspace,
+  setActivateWorkspace,
 ) {
   if (!tokenValidated) {
     const refreshToken = await cookieStore.get(user);
@@ -70,7 +89,12 @@ export default async function createWorkspaceUtil(
           newWorkspaceCreated,
           setNewWorkspaceCreated,
           newWorkspacePopupDisplay,
-          setNewWorkspacePopupDisplay
+          setNewWorkspacePopupDisplay,
+          activateNewWorkspace,
+          setActivateNewWorkspace,
+          setActiveWorkspace,
+          activateWorkspace,
+          setActivateWorkspace,
         );
       }
     } else {
@@ -90,7 +114,12 @@ export default async function createWorkspaceUtil(
       newWorkspaceCreated,
       setNewWorkspaceCreated,
       newWorkspacePopupDisplay,
-      setNewWorkspacePopupDisplay
+      setNewWorkspacePopupDisplay,
+      activateNewWorkspace,
+      setActivateNewWorkspace,
+      setActiveWorkspace,
+      activateWorkspace,
+      setActivateWorkspace,
     );
   }
 }
