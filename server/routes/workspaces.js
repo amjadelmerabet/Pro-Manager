@@ -143,7 +143,7 @@ export async function workspacesRoute(req, res) {
               res.writeHead(400, { "Content-Type": "application/json" });
               res.end(JSON.stringify({ error: "No data" }));
             } else {
-              const { name, owner, description } = newWorkspacFields;
+              const { name, active, owner, description } = newWorkspacFields;
               if (!name || !owner) {
                 res.writeHead(400, { "Content-Type": "application/json" });
                 res.end(JSON.stringify({ error: "Necessary data is missing" }));
@@ -159,6 +159,7 @@ export async function workspacesRoute(req, res) {
                 if (allowedToCreate) {
                   const newWorkspace = await createWorkspace(
                     name,
+                    active,
                     owner,
                     description,
                     req.user.user_id,
