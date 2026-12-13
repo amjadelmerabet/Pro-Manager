@@ -185,10 +185,16 @@ export async function tasksRoute(req, res) {
                   if (allowedToCreate) {
                     const newTask = await createTask(newTaskFields);
                     if (!newTask.error) {
+                      const taskId = newTask?.rows[0].task_id;
                       res.writeHead(201, {
                         "Content-Type": "application/json",
                       });
-                      const taskId = newTask?.rows[0].task_id;
+                      res.end(
+                        JSON.stringify({
+                          message: "Task created successfully",
+                          task_id: taskId,
+                        }),
+                      );
                       const newActivity = await createActivity(
                         "insert",
                         req.user.user_id,
@@ -219,12 +225,6 @@ export async function tasksRoute(req, res) {
                           ),
                         );
                       }
-                      res.end(
-                        JSON.stringify({
-                          message: "Task created successfully",
-                          task_id: taskId,
-                        }),
-                      );
                     } else {
                       if (newTask.errorMessage === "Bad Request") {
                         res.writeHead(400, {
