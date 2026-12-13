@@ -5,7 +5,8 @@ import updateProject from "../controllers/projects/updateProject.js";
 import deleteProject from "../controllers/projects/deleteProject.js";
 import getProjectsByOwner from "../controllers/projects/getProjectsByOwner.js";
 
-import { parse } from "url";
+import { URL } from "url";
+import dotenv from "dotenv";
 import canRead from "../authorization/canRead.js";
 import canCreate from "../authorization/canCreate.js";
 import canEdit from "../authorization/canEdit.js";
@@ -13,11 +14,15 @@ import canDelete from "../authorization/canDelete.js";
 import createActivity from "../controllers/activities/createActivity.js";
 import createAudit from "../controllers/audits/createAudit.js";
 
+dotenv.config();
+
 export async function projectsRoute(req, res) {
   const { method, url } = req;
 
-  const parsedUrl = parse(url, true);
-  const pathname = parsedUrl.pathname;
+  const requestURL = new URL(
+    `${process.env.SERVER_IP}:${process.env.SERVER_PORT}${url}`,
+  );
+  const pathname = requestURL.pathname;
 
   if (req.user) {
     if (method === "GET") {

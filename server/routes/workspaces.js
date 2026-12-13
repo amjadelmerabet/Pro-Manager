@@ -1,7 +1,6 @@
 import getWorkspaces from "../controllers/workspaces/getWorkspaces.js";
 import getWorkspacesByOwner from "../controllers/workspaces/getWorkspacesByOwner.js";
 
-import { parse } from "url";
 import canRead from "../authorization/canRead.js";
 import canCreate from "../authorization/canCreate.js";
 import createWorkspace from "../controllers/workspaces/createWorkspace.js";
@@ -14,9 +13,6 @@ import activateWorkspaceById from "../controllers/workspaces/activateWorksapceBy
 
 export async function workspacesRoute(req, res) {
   const { method, url } = req;
-
-  const parsedUrl = parse(url, true);
-  const pathname = parsedUrl.pathname;
 
   if (req.user) {
     if (method === "GET") {
