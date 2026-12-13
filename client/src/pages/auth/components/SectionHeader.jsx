@@ -177,7 +177,11 @@ export default function SectionHeader(props) {
   return (
     <div className="section-header">
       <h2 className="title poppins-bold">{props.title}</h2>
-      <div className="search">
+      <div
+        className={
+          "search" + (props.page === "workspaces" ? " feature-disabled" : "")
+        }
+      >
         <input
           type="text"
           name="search"
@@ -209,7 +213,12 @@ export default function SectionHeader(props) {
                 : "workspace"}
           </button>
         </div>
-        <div className="select-view">
+        <div
+          className={
+            "select-view" +
+            (props.page === "workspaces" ? " feature-disabled" : "")
+          }
+        >
           <button
             className={
               "list-view" + (props.selectedView == "list" ? " selected" : "")
@@ -300,7 +309,8 @@ export default function SectionHeader(props) {
             (Number(props.sort.sort_by) === 0 ? " no-sort" : "") +
             (props.applySort === 0 && Number(props.sort.sort_by) !== 0
               ? " draft-sort"
-              : "")
+              : "") +
+            (props.page === "workspaces" ? " feature-disabled" : "")
           }
           onClick={() => openSortPopup()}
         >
@@ -453,7 +463,8 @@ export default function SectionHeader(props) {
               ? " no-filters"
               : "") +
             (filterOpen ? " open" : "") +
-            (props.applyFilters === 0 ? " draft-filters" : "")
+            (props.applyFilters === 0 ? " draft-filters" : "") +
+            (props.page === "workspaces" ? " feature-disabled" : "")
           }
           data-filter-number-popup={
             Object.values(props.filter).filter((property) =>
