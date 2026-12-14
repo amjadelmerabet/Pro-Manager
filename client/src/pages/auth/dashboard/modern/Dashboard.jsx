@@ -150,6 +150,7 @@ export default function DashboardPageModern({
 
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       user,
       userId,
       token,
@@ -178,6 +179,7 @@ export default function DashboardPageModern({
       closeProjectPopup();
       setTimeout(() => {
         fetchUserProjectsUtil(
+          workspaceId,
           user,
           userId,
           token,

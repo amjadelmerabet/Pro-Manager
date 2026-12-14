@@ -12,6 +12,7 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 async function fetchUserCommentsAction(
   record,
   recordId,
+  workspace,
   token,
   tries,
   setTries,
@@ -20,7 +21,7 @@ async function fetchUserCommentsAction(
   setUserComments,
   setUserCommentsFetched,
 ) {
-  const comments = await getUserCommentsAPI(record, recordId, token);
+  const comments = await getUserCommentsAPI(record, recordId, workspace, token);
   if (comments.error === "Invalid access token" && tries < 3) {
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
   } else {
@@ -35,6 +36,7 @@ async function fetchUserCommentsAction(
 export default async function fetchUserCommentsUtil(
   record,
   recordId,
+  workspace,
   user,
   session,
   token,
@@ -59,6 +61,7 @@ export default async function fetchUserCommentsUtil(
         fetchUserCommentsAction(
           record,
           recordId,
+          workspace,
           token,
           tries,
           setTries,
@@ -80,6 +83,7 @@ export default async function fetchUserCommentsUtil(
     fetchUserCommentsAction(
       record,
       recordId,
+      workspace,
       token,
       tries,
       setTries,

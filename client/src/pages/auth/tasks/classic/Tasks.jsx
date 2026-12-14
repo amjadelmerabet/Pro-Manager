@@ -129,6 +129,7 @@ export default function TasksPage({
   useEffect(() => {
     if (tasksFetched) {
       fetchUserProjectsUtil(
+        workspaceId,
         tokenValidated,
         user,
         userId,
@@ -731,6 +732,7 @@ export default function TasksPage({
             user={user}
             userId={userId}
             theme={theme}
+            workspace={workspaceId}
           />
         ) : (
           ""

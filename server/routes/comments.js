@@ -17,19 +17,21 @@ export async function commentsRoute(req, res) {
 
   if (req.user) {
     if (method === "GET") {
-      if (url.match(/^\/api\/comments\/project\/.+/)) {
+      if (url.match(/^\/api\/comments\/project\/.+\/workspace\/.+/)) {
         const { readAllowed, readAllRecords } = await canRead(
           req.user.user_id,
           "comments",
         );
-        const projectId = pathname.replace("/api/comments/project/", "");
+        const pathnameArr = pathname.split("/workspace/");
+        const projectId = pathnameArr[0].replace("/api/comments/project/", "");
+        const workspaceId = pathnameArr[1];
         if (readAllowed) {
           if (readAllRecords) {
             const comments = await getUserComments("project", projectId);
             res.writeHead(200, { "Content-Type": "application/json" });
             res.end(JSON.stringify({ result: comments }));
           } else {
-            const project = await getProjectById(projectId);
+            const project = await getProjectById(projectId, workspaceId);
             if (project[0].owner === req.user.user_id) {
               const comments = await getUserComments("project", projectId);
               res.writeHead(200, { "Content-Type": "application/json" });

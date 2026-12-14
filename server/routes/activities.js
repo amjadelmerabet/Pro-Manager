@@ -15,12 +15,14 @@ export async function activitiesRoute(req, res) {
 
   if (req.user) {
     if (method === "GET") {
-      if (url.match(/^\/api\/activities\/project\/.+/)) {
+      if (url.match(/^\/api\/activities\/project\/.+\/workspace\/.+/)) {
         const { readAllowed, readAllRecords } = await canRead(
           req.user.user_id,
           "activities",
         );
-        const projectId = pathname.replace("/api/activities/project/", "");
+        const pathnameArr = pathname.split("/workspace/");
+        const projectId = pathnameArr[0].replace("/api/activities/project/", "");
+        const workspaceId = pathnameArr[1];
         if (readAllowed) {
           if (readAllRecords) {
             const userActivities = await getUserActivities(
@@ -37,7 +39,7 @@ export async function activitiesRoute(req, res) {
             res.writeHead(200, { "Content-Type": "application/json" });
             res.end(JSON.stringify({ result: activities }));
           } else {
-            const project = await getProjectById(projectId);
+            const project = await getProjectById(projectId, workspaceId);
             if (project[0].owner === req.user.user_id) {
               const userActivities = await getUserActivities(
                 "project",

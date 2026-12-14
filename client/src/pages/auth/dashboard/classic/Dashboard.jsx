@@ -161,6 +161,7 @@ export default function DashboardPage({
 
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       tokenValidated,
       user,
       userId,
@@ -541,6 +542,7 @@ export default function DashboardPage({
             user={user}
             userId={userId}
             theme={theme}
+            workspace={workspaceId}
           />
         ) : (
           ""

@@ -94,9 +94,11 @@ export async function tasksRoute(req, res) {
                 }),
               );
             }
-          } else if (url.match(/^\/api\/tasks\/project\/.+/)) {
-            const project = pathname.replace("/api/tasks/project/", "");
-            const projectData = await getProjectById(project);
+          } else if (url.match(/^\/api\/tasks\/project\/.+\/workspace\//)) {
+            const pathnameArr = pathname.split("/workspace/");
+            const project = pathnameArr[0].replace("/api/tasks/project/", "");
+            const workspace = pathnameArr[1];
+            const projectData = await getProjectById(project, workspace);
             let allowedToRead = false;
             if (projectData.length > 0) {
               if (readAllRecords) {

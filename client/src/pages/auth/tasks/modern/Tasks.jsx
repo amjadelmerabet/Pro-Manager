@@ -131,6 +131,7 @@ export default function TasksPageModern({
   // fetchUserProjectsUtil the Projects page already relies on.
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       user,
       userId,
       token,

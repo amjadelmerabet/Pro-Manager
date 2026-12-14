@@ -13,6 +13,7 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken, record) {
 async function fetchUserActivitiesAction(
   record,
   recordId,
+  workspace,
   user,
   session,
   token,
@@ -24,7 +25,7 @@ async function fetchUserActivitiesAction(
   setFetchUserActivities,
   setUserActivitiesFetched,
 ) {
-  const userActivities = await getUserActivitiesAPI(record, recordId, token);
+  const userActivities = await getUserActivitiesAPI(record, recordId, workspace, token);
   if (userActivities.error === "Invalid access token") {
     setFetchUserActivities(false);
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken, record);
@@ -40,6 +41,7 @@ async function fetchUserActivitiesAction(
 export default async function fetchUserActivitiesUtil(
   record,
   recordId,
+  workspace,
   user,
   session,
   token,
@@ -66,6 +68,7 @@ export default async function fetchUserActivitiesUtil(
         fetchUserActivitiesAction(
           record,
           recordId,
+          workspace,
           user,
           session,
           token,
@@ -90,6 +93,7 @@ export default async function fetchUserActivitiesUtil(
     fetchUserActivitiesAction(
       record,
       recordId,
+      workspace,
       user,
       session,
       token,

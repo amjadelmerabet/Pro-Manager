@@ -109,6 +109,7 @@ export default function ProjectsPage({
 
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       tokenValidated,
       user,
       userId,
@@ -233,6 +234,7 @@ export default function ProjectsPage({
   useEffect(() => {
     if (updatedProjectId.update) {
       updateProjectUtil(
+        workspaceId,
         tokenValidated,
         user,
         sessionId,
@@ -276,6 +278,7 @@ export default function ProjectsPage({
         token,
         tries,
         setTries,
+        workspaceId,
         deletedProjectId,
         setDeletedProjectId,
         newAccessToken,

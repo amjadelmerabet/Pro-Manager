@@ -107,6 +107,7 @@ export default function ProjectsPageModern({
 
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       user,
       userId,
       token,

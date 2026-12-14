@@ -1,8 +1,8 @@
 import apiConfig from "../config";
 
-export default async function getTasksByProjectAPI(project, token) {
+export default async function getTasksByProjectAPI(project, workspace, token) {
   const response = await fetch(
-    `${apiConfig.url}:${apiConfig.port}/api/tasks/project/${project}`,
+    `${apiConfig.url}:${apiConfig.port}/api/tasks/project/${project}/workspace/${workspace}`,
     {
       method: "GET",
       headers: {
