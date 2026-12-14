@@ -4,7 +4,8 @@ import getTaskById from "../controllers/tasks/getTaskById.js";
 import updateTask from "../controllers/tasks/updateTask.js";
 import deleteTask from "../controllers/tasks/deleteTask.js";
 
-import { parse } from "url";
+import { URL } from "url";
+import dotenv from "dotenv";
 import getTasksByAssignedTo from "../controllers/tasks/getTasksByAssignedTo.js";
 import getTasksByProject from "../controllers/tasks/getTasksByProject.js";
 import canRead from "../authorization/canRead.js";
@@ -15,11 +16,15 @@ import canDelete from "../authorization/canDelete.js";
 import createActivity from "../controllers/activities/createActivity.js";
 import createAudit from "../controllers/audits/createAudit.js";
 
+dotenv.config();
+
 export async function tasksRoute(req, res) {
   const { method, url } = req;
 
-  const parsedUrl = parse(url, true);
-  const pathname = parsedUrl.pathname;
+  const requestURL = new URL(
+    `${process.env.SERVER_IP}:${process.env.SERVER_PORT}${url}`,
+  );
+  const pathname = requestURL.pathname;
 
   if (req.user) {
     if (method === "GET") {
@@ -180,10 +185,16 @@ export async function tasksRoute(req, res) {
                   if (allowedToCreate) {
                     const newTask = await createTask(newTaskFields);
                     if (!newTask.error) {
+                      const taskId = newTask?.rows[0].task_id;
                       res.writeHead(201, {
                         "Content-Type": "application/json",
                       });
-                      const taskId = newTask?.rows[0].task_id;
+                      res.end(
+                        JSON.stringify({
+                          message: "Task created successfully",
+                          task_id: taskId,
+                        }),
+                      );
                       const newActivity = await createActivity(
                         "insert",
                         req.user.user_id,
@@ -214,12 +225,6 @@ export async function tasksRoute(req, res) {
                           ),
                         );
                       }
-                      res.end(
-                        JSON.stringify({
-                          message: "Task created successfully",
-                          task_id: taskId,
-                        }),
-                      );
                     } else {
                       if (newTask.errorMessage === "Bad Request") {
                         res.writeHead(400, {

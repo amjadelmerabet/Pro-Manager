@@ -1,4 +1,4 @@
-import { parse } from "url";
+import { URL } from "url";
 import canRead from "../authorization/canRead.js";
 import getUserComments from "../controllers/comments/getUserComments.js";
 import getProjectById from "../controllers/projects/getProjectById.js";
@@ -10,8 +10,11 @@ import createAudit from "../controllers/audits/createAudit.js";
 export async function commentsRoute(req, res) {
   const { method, url } = req;
 
-  const parsedUrl = parse(url, true);
-  const pathname = parsedUrl.pathname;
+  const requestURL = new URL(
+    `${process.env.SERVER_IP}:${process.env.SERVER_PORT}${url}`,
+  );
+  const pathname = requestURL.pathname;
+
   if (req.user) {
     if (method === "GET") {
       if (url.match(/^\/api\/comments\/project\/.+/)) {

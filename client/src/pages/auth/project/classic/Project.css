@@ -3,7 +3,7 @@
 }
 
 .project-page.dark {
-  background-color: rgb(35, 35, 35);
+  background-color: rgb(25, 25, 25);
   color: rgb(225, 225, 225);
 }
 
@@ -16,10 +16,6 @@
   align-items: center;
   margin-block: 24px;
   justify-content: space-between;
-}
-
-.project-page.dark .project-header {
-  background-color: rgb(35, 35, 35);
 }
 
 .project-page .project .project-header > div {
@@ -110,13 +106,17 @@
 
 .project-page.dark .project > .project-header > .right button {
   border: 1px solid var(--primary-color-dark);
-  background-color: rgb(45, 45, 45);
+  background-color: rgb(35, 35, 35);
   color: rgb(225, 225, 225);
 }
 
 .project-page .project > .project-header > .right button:hover {
   background-color: rgb(235, 235, 235);
   transform: scale(0.98);
+}
+
+.project-page.dark .project > .project-header > .right button:hover {
+  background-color: rgb(45, 45, 45);
 }
 
 .project-page .project > .project-header > .right button > span {
@@ -141,6 +141,10 @@
   color: rgb(25, 25, 25);
 }
 
+.project-page .project .links {
+  margin-block: 24px;
+}
+
 .project-page .project .links a {
   display: flex;
   align-items: center;
@@ -153,7 +157,7 @@
 }
 
 .project-page.dark .project .links a {
-  color: var(--primary-color-dark);
+  color: var(--secondary-color-dark);
 }
 
 .project-page .project .links a:hover {
@@ -303,7 +307,7 @@
   align-items: center;
 }
 
-.project-page.dark .project .project-tasks-header .create-new-task {
+.project-page.dark .project .project-tasks-header button {
   color: rgb(225, 225, 225);
 }
 
@@ -330,7 +334,7 @@
 }
 
 .project-page.dark .project .project-tasks-section .task {
-  background-color: rgb(45, 45, 45);
+  background-color: rgb(35, 35, 35);
   border: 1px solid var(--primary-color-dark);
 }
 
@@ -465,9 +469,18 @@
   z-index: 5;
 }
 
+.project-page.dark .project .task .open-task .open-button {
+  background-color: var(--primary-color-dark);
+  color: rgb(225, 225, 225);
+}
+
 .project-page .project .task .open-task .open-button:hover {
   transform: scale(0.98);
   box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.project-page.dark .project .task .open-task .open-button:hover {
+  background-color: var(--primary-color-dark-hover);
 }
 
 .project-page .project .task .visible .open-button {
@@ -538,7 +551,9 @@
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
   border-radius: 4px;
   cursor: pointer;
-  transition: background 250ms ease-in-out, transform 250ms ease-in-out;
+  transition:
+    background 250ms ease-in-out,
+    transform 250ms ease-in-out;
   font-size: 14px;
 }
 
@@ -547,7 +562,11 @@
   transform: scale(0.99);
 }
 
-.project-page .link-tasks-popup > div .available-tasks > .available-task.selected {
+.project-page
+  .link-tasks-popup
+  > div
+  .available-tasks
+  > .available-task.selected {
   border: 1px solid var(--primary-color);
 }
 
@@ -616,6 +635,12 @@
   width: 100%;
 }
 
+.project-page.dark .user-comments-section .user-comments > .comment-input {
+  background-color: rgb(35, 35, 35);
+  color: rgb(225, 225, 225);
+  border-color: var(--primary-color-dark);
+}
+
 .project-page .user-comments-section .actions {
   display: flex;
   justify-content: flex-end;
@@ -634,9 +659,17 @@
     transform 250ms ease-in-out;
 }
 
+.project-page.dark .user-comments-section .actions .post-comment {
+  background-color: var(--primary-color-dark);
+}
+
 .project-page .user-comments-section .actions .post-comment:hover {
   transform: scale(0.98);
-  background-color: var(--primary-color-hover)
+  background-color: var(--primary-color-hover);
+}
+
+.project-page.dark .user-comments-section .actions .post-comment:hover {
+  background-color: var(--primary-color-dark-hover);
 }
 
 .project-page .activity-log-title {
@@ -656,15 +689,23 @@
   padding: 24px 8px;
   margin-inline: auto;
   border-radius: 4px;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, .05);
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.project-page.dark .user-activities > div {
+  background-color: rgb(35, 35, 35);
 }
 
 .project-page .user-activities > .activity {
   border: 1px solid var(--secondary-color);
 }
 
+.project-page.dark .user-activities > .activity {
+  border-color: var(--secondary-color-dark);
+}
+
 .project-page .user-activities > .comment {
-  background-color: rgba(245, 200, 45, .5);
+  background-color: rgba(245, 200, 45, 0.5);
 }
 
 .project-page .user-activities > .comment > .comment-content {
@@ -696,7 +737,7 @@
   aspect-ratio: 1 / 1;
   background-color: var(--primary-color);
   border-radius: 2px;
-  margin-inline: auto
+  margin-inline: auto;
 }
 
 .project-page .user-activities > div > .activity-header > .at {
@@ -723,11 +764,15 @@
 }
 
 .project-page .user-activities > div > .updates > .update span {
-  color: rgba(0, 0, 0, .65);
+  color: rgba(0, 0, 0, 0.65);
   /* color: black; */
 }
 
 .project-page .user-activities > div > .updates > .update > .insert {
   grid-column: 2 / -1;
-  color: rgba(0, 0, 0, .65);
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.project-page.dark .user-activities > div > .updates > .update > .insert {
+  color: rgb(200, 200, 200);
 }

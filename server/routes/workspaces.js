@@ -1,7 +1,6 @@
 import getWorkspaces from "../controllers/workspaces/getWorkspaces.js";
 import getWorkspacesByOwner from "../controllers/workspaces/getWorkspacesByOwner.js";
 
-import { parse } from "url";
 import canRead from "../authorization/canRead.js";
 import canCreate from "../authorization/canCreate.js";
 import createWorkspace from "../controllers/workspaces/createWorkspace.js";
@@ -14,9 +13,6 @@ import activateWorkspaceById from "../controllers/workspaces/activateWorksapceBy
 
 export async function workspacesRoute(req, res) {
   const { method, url } = req;
-
-  const parsedUrl = parse(url, true);
-  const pathname = parsedUrl.pathname;
 
   if (req.user) {
     if (method === "GET") {
@@ -143,7 +139,7 @@ export async function workspacesRoute(req, res) {
               res.writeHead(400, { "Content-Type": "application/json" });
               res.end(JSON.stringify({ error: "No data" }));
             } else {
-              const { name, owner, description } = newWorkspacFields;
+              const { name, active, owner, description } = newWorkspacFields;
               if (!name || !owner) {
                 res.writeHead(400, { "Content-Type": "application/json" });
                 res.end(JSON.stringify({ error: "Necessary data is missing" }));
@@ -159,6 +155,7 @@ export async function workspacesRoute(req, res) {
                 if (allowedToCreate) {
                   const newWorkspace = await createWorkspace(
                     name,
+                    active,
                     owner,
                     description,
                     req.user.user_id,

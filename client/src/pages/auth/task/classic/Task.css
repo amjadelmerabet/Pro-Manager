@@ -266,6 +266,10 @@
   justify-content: space-around;
 }
 
+.task-page .task .links {
+  margin-block: 24px;
+}
+
 .task-page .task .links a {
   display: flex;
   align-items: center;
@@ -278,7 +282,7 @@
 }
 
 .task-page.dark .task .links a {
-  color: var(--primary-color-dark);
+  color: var(--secondary-color-dark);
 }
 
 .task-page .task .links a:hover {

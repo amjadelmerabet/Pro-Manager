@@ -133,7 +133,7 @@ export default function GetStartedPage({
   };
 
   const createWorkspaceFn = () => {
-    setWorkspace({ ...workspace, updated_by: userId, created_by: userId });
+    setWorkspace({ ...workspace, updated_by: userId, created_by: userId, active: true });
     if (workspace.name && workspace.description) {
       setCreateWorkspace(true);
     } else {

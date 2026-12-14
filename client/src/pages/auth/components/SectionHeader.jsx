@@ -177,7 +177,11 @@ export default function SectionHeader(props) {
   return (
     <div className="section-header">
       <h2 className="title poppins-bold">{props.title}</h2>
-      <div className="search">
+      <div
+        className={
+          "search" + (props.page === "workspaces" ? " feature-disabled" : "")
+        }
+      >
         <input
           type="text"
           name="search"
@@ -193,6 +197,7 @@ export default function SectionHeader(props) {
             " ..."
           }
           onChange={(event) => props.setSearch(event.target.value)}
+          disabled={props.page === "workspaces"}
         />
       </div>
       <div className="page-buttons">
@@ -209,12 +214,18 @@ export default function SectionHeader(props) {
                 : "workspace"}
           </button>
         </div>
-        <div className="select-view">
+        <div
+          className={
+            "select-view" +
+            (props.page === "workspaces" ? " feature-disabled" : "")
+          }
+        >
           <button
             className={
               "list-view" + (props.selectedView == "list" ? " selected" : "")
             }
             onClick={() => setListView()}
+            disabled={props.page === "workspaces"}
           >
             <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
               <PiListBold />
@@ -225,6 +236,7 @@ export default function SectionHeader(props) {
               "grid-view" + (props.selectedView == "grid" ? " selected" : "")
             }
             onClick={() => setGridView()}
+            disabled={props.page === "workspaces"}
           >
             <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
               <HiViewGrid />
@@ -264,6 +276,7 @@ export default function SectionHeader(props) {
                 (props.selectedView === "kanban" ? " selected" : "")
               }
               onClick={() => setKanbanView()}
+              disabled={props.page === "workspaces"}
             >
               <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
                 <LuKanban />
@@ -300,9 +313,11 @@ export default function SectionHeader(props) {
             (Number(props.sort.sort_by) === 0 ? " no-sort" : "") +
             (props.applySort === 0 && Number(props.sort.sort_by) !== 0
               ? " draft-sort"
-              : "")
+              : "") +
+            (props.page === "workspaces" ? " feature-disabled" : "")
           }
           onClick={() => openSortPopup()}
+          disabled={props.page === "workspaces"}
         >
           <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
             <TbArrowsSort />
@@ -453,7 +468,8 @@ export default function SectionHeader(props) {
               ? " no-filters"
               : "") +
             (filterOpen ? " open" : "") +
-            (props.applyFilters === 0 ? " draft-filters" : "")
+            (props.applyFilters === 0 ? " draft-filters" : "") +
+            (props.page === "workspaces" ? " feature-disabled" : "")
           }
           data-filter-number-popup={
             Object.values(props.filter).filter((property) =>
@@ -461,6 +477,7 @@ export default function SectionHeader(props) {
             ).length
           }
           onClick={() => openFilter()}
+          disabled={props.page === "workspaces"}
         >
           <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
             <FiFilter />

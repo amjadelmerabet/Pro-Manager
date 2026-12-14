@@ -7,7 +7,7 @@ import checkAccessToken from "../controllers/tokens/checkAccessToken.js";
 import getValidRefreshTokenByUser from "../controllers/tokens/getValidRefreshTokenByUser.js";
 import dotenv from "dotenv";
 import jwt from "jsonwebtoken";
-import { parse } from "url";
+import { URL } from "url";
 import updateToken from "../controllers/tokens/updateToken.js";
 import canRead from "../authorization/canRead.js";
 import canCreate from "../authorization/canCreate.js";
@@ -26,8 +26,10 @@ const isTokenValid = async (plainToken, hashedToken) => {
 export async function tokensRoute(req, res) {
   const { method, url } = req;
 
-  const parsedUrl = parse(url, true);
-  const pathname = parsedUrl.pathname;
+  const requestURL = new URL(
+    `${process.env.SERVER_IP}:${process.env.SERVER_PORT}${url}`,
+  );
+  const pathname = requestURL.pathname;
 
   if (req.user) {
     if (method === "GET") {

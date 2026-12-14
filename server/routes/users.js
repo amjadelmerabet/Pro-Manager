@@ -10,7 +10,7 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-import { parse } from "url";
+import { URL } from "url";
 import canRead from "../authorization/canRead.js";
 import getRoleByName from "../controllers/roles/getRoleByName.js";
 import createUserRole from "../controllers/userRoles/createUserRole.js";
@@ -20,8 +20,10 @@ import deleteSession from "../controllers/sessions/deleteSession.js";
 export async function usersRoute(req, res) {
   const { method, url } = req;
 
-  const parsedUrl = parse(url, true);
-  const pathname = parsedUrl.pathname;
+  const requestURL = new URL(
+    `${process.env.SERVER_IP}:${process.env.SERVER_PORT}${url}`,
+  );
+  const pathname = requestURL.pathname;
 
   if (req.user) {
     if (method === "GET") {

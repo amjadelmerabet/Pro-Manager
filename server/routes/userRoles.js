@@ -3,13 +3,15 @@ import canRead from "../authorization/canRead.js";
 import getUserRoles from "../controllers/userRoles/getUserRoles.js";
 import getUserRolesByUser from "../controllers/userRoles/getUserRolesByUser.js";
 
-import { parse } from "url";
+import { URL } from "url";
 
 export async function userRolesRoute(req, res) {
   const { method, url } = req;
 
-  const parsedUrl = parse(url, true);
-  const pathname = parsedUrl.pathname;
+  const requestURL = new URL(
+    `${process.env.SERVER_IP}:${process.env.SERVER_PORT}${url}`,
+  );
+  const pathname = requestURL.pathname;
 
   if (req.user) {
     if (method === "GET") {

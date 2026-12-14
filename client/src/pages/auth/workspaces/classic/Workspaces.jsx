@@ -47,12 +47,24 @@ export default function WorkspacesPage({
   const [activeWorkspace, setActiveWorkspace] = useState("");
   const [activateWorkspace, setActivateWorkspace] = useState(0);
   const [workspaceActivated, setWorkspaceActivated] = useState(0);
+  const [theme, setTheme] = useState("");
+  const [activateNewWorkspace, setActivateNewWorkspace] = useState(false);
 
   const { token, sessionId, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
   );
 
   let navigate = useNavigate();
+
+  useEffect(() => {
+    const getUserTheme = async () => {
+      const userTheme = await cookieStore.get("userTheme-" + userId);
+      if (userTheme) {
+        setTheme(userTheme.value);
+      }
+    };
+    getUserTheme();
+  }, []);
 
   useEffect(() => {
     if (newWorkspacePopupDisplay.active) {
@@ -112,6 +124,11 @@ export default function WorkspacesPage({
         setNewWorkspaceCreated,
         newWorkspacePopupDisplay,
         setNewWorkspacePopupDisplay,
+        activateNewWorkspace,
+        setActivateNewWorkspace,
+        setActiveWorkspace,
+        activateWorkspace,
+        setActivateWorkspace
       );
     }
   }, [createWorkspace]);
@@ -189,9 +206,29 @@ export default function WorkspacesPage({
     setActivateWorkspace(activateWorkspace + 1);
   };
 
+  const activateNewWorkspaceFn = () => {
+    setActivateNewWorkspace(true);
+    setNewWorkspace({
+      ...newWorkspace,
+      owner: userId,
+      updated_by: userId,
+      created_by: userId,
+    })
+    setCreateWorkspace(createWorkspace + 1);
+  };
+
   return (
-    <div className="workspaces-page">
-      <div className="auth-header-container">
+    <div
+      className={
+        "workspaces-page" + (theme === "light" || !theme ? " light" : " dark")
+      }
+    >
+      <div
+        className={
+          "auth-header-container" +
+          (theme === "light" || !theme ? " light" : " dark")
+        }
+      >
         <AuthHeader
           user={user}
           setAuthentication={setAuthentication}
@@ -199,6 +236,7 @@ export default function WorkspacesPage({
           setTokenValidated={setTokenValidated}
           setPreviewModernUI={setPreviewModernUI}
           setCheckingNewUserDone={setCheckingNewUserDone}
+          theme={theme}
         />
       </div>
       <div className="container">
@@ -251,27 +289,38 @@ export default function WorkspacesPage({
                     </button>
                   </div>
                   <div className="workspace-actions">
-                    <button
-                      onClick={() =>
-                        activateWorkspaceFn(workspace.workspace_id)
-                      }
-                    >
-                      <IconContext.Provider
-                        value={{
-                          style: {
-                            color: "rgb(85, 200, 165)",
-                            fontSize: "24px",
-                          },
-                        }}
+                    {!workspace.active ? (
+                      <button
+                        onClick={() =>
+                          activateWorkspaceFn(workspace.workspace_id)
+                        }
                       >
-                        <TbCube3dSphere />
-                      </IconContext.Provider>
-                    </button>
+                        <IconContext.Provider
+                          value={{
+                            style: {
+                              color: "rgb(85, 200, 165)",
+                              fontSize: "20px",
+                            },
+                          }}
+                        >
+                          <TbCube3dSphere />
+                        </IconContext.Provider>
+                      </button>
+                    ) : (
+                      ""
+                    )}
                   </div>
                   <div className="workspace-header">
                     <div className="workspace-icon">
                       <IconContext.Provider
-                        value={{ style: { color: "var(--primary-color)" } }}
+                        value={{
+                          style: {
+                            color:
+                              theme === "light"
+                                ? "var(--primary-color)"
+                                : "var(--primary-color-dark)",
+                          },
+                        }}
                       >
                         <TbCube />
                       </IconContext.Provider>
@@ -289,7 +338,7 @@ export default function WorkspacesPage({
                         </td>
                       </tr>
                       <tr>
-                        <td className="property poppins-bold">Active</td>
+                        <td className="property poppins-bold">State</td>
                         <td
                           className={
                             "value" + (workspace.active ? " active" : "")
@@ -297,7 +346,7 @@ export default function WorkspacesPage({
                         >
                           <div>
                             <span className="dot"></span>
-                            {workspace.active ? "True" : "False"}
+                            {workspace.active ? "Active" : "Inactive"}
                           </div>
                         </td>
                       </tr>
@@ -357,12 +406,20 @@ export default function WorkspacesPage({
                   }
                 ></textarea>
               </div>
-              <button
-                className="create-workspace poppins-semibold"
-                onClick={() => createWorkspaceFn()}
-              >
-                Create
-              </button>
+              <div className="actions">
+                <button
+                  className="create-workspace poppins-semibold"
+                  onClick={() => createWorkspaceFn()}
+                >
+                  Create
+                </button>
+                <button
+                  className="activate-new-workspace poppins-semibold"
+                  onClick={() => activateNewWorkspaceFn()}
+                >
+                  Activate
+                </button>
+              </div>
             </div>
           </div>
         ) : (

@@ -5,7 +5,8 @@ import updateProject from "../controllers/projects/updateProject.js";
 import deleteProject from "../controllers/projects/deleteProject.js";
 import getProjectsByOwner from "../controllers/projects/getProjectsByOwner.js";
 
-import { parse } from "url";
+import { URL } from "url";
+import dotenv from "dotenv";
 import canRead from "../authorization/canRead.js";
 import canCreate from "../authorization/canCreate.js";
 import canEdit from "../authorization/canEdit.js";
@@ -13,11 +14,15 @@ import canDelete from "../authorization/canDelete.js";
 import createActivity from "../controllers/activities/createActivity.js";
 import createAudit from "../controllers/audits/createAudit.js";
 
+dotenv.config();
+
 export async function projectsRoute(req, res) {
   const { method, url } = req;
 
-  const parsedUrl = parse(url, true);
-  const pathname = parsedUrl.pathname;
+  const requestURL = new URL(
+    `${process.env.SERVER_IP}:${process.env.SERVER_PORT}${url}`,
+  );
+  const pathname = requestURL.pathname;
 
   if (req.user) {
     if (method === "GET") {
@@ -142,7 +147,6 @@ export async function projectsRoute(req, res) {
                   }
                 }
                 if (allowedToCreate) {
-                  res.writeHead(201, { "Content-Type": "application/json" });
                   const newProject = await createProject(newProjectFields);
                   if (newProject.error) {
                     res.writeHead(400, { "Content-Type": "application/json" });
@@ -152,44 +156,46 @@ export async function projectsRoute(req, res) {
                           "There was an error while creating a new project",
                       }),
                     );
-                  }
-                  const projectId = newProject.rows[0].project_id;
-                  const newActivity = await createActivity(
-                    "insert",
-                    req.user.user_id,
-                    "project",
-                    projectId,
-                  );
-                  if (!newActivity.error) {
-                    const activityId = newActivity?.rows[0].activity_id;
-                    await Promise.all(
-                      Object.entries({ ...newProjectFields, state: 1 }).map(
-                        async (field) => {
-                          if (
-                            field[0] !== "updated_by" &&
-                            field[0] !== "created_by"
-                          ) {
-                            const newAudit = await createAudit(
-                              "insert",
-                              activityId,
-                              "",
-                              req.user.user_id,
-                              "project",
-                              projectId,
-                              field[0],
-                              field[1],
-                            );
-                          }
-                        },
-                      ),
+                  } else {
+                    const projectId = newProject.rows[0].project_id;
+                    res.writeHead(201, { "Content-Type": "application/json" });
+                    res.end(
+                      JSON.stringify({
+                        message: "Project created successfully",
+                        project_id: projectId,
+                      }),
                     );
+                    const newActivity = await createActivity(
+                      "insert",
+                      req.user.user_id,
+                      "project",
+                      projectId,
+                    );
+                    if (!newActivity.error) {
+                      const activityId = newActivity?.rows[0].activity_id;
+                      await Promise.all(
+                        Object.entries({ ...newProjectFields, state: 1 }).map(
+                          async (field) => {
+                            if (
+                              field[0] !== "updated_by" &&
+                              field[0] !== "created_by"
+                            ) {
+                              const newAudit = await createAudit(
+                                "insert",
+                                activityId,
+                                "",
+                                req.user.user_id,
+                                "project",
+                                projectId,
+                                field[0],
+                                field[1],
+                              );
+                            }
+                          },
+                        ),
+                      );
+                    }
                   }
-                  res.end(
-                    JSON.stringify({
-                      message: "Project created successfully",
-                      project_id: projectId,
-                    }),
-                  );
                 } else {
                   res.writeHead(403, { "Content-Type": "application/json" });
                   res.end(
