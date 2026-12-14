@@ -33,7 +33,7 @@ export async function projectsRoute(req, res) {
       if (readAllowed) {
         if (url.match(/\/api\/projects\/workspace\/.+/)) {
           res.writeHead(200, { "Content-Type": "application/json" });
-          const workspaceId = pathname.replace("/api/projects/workspace/");
+          const workspaceId = pathname.replace("/api/projects/workspace/", "");
           let projects = [];
           if (readAllRecords) {
             projects = await getProjects();

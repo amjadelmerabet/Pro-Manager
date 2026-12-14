@@ -1246,6 +1246,7 @@ export default function Project({
           userId={userId}
           parentProjectId={projectObject.project_id}
           theme={theme}
+          workspace={workspaceId}
         />
       ) : (
         ""

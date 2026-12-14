@@ -104,7 +104,7 @@ export async function tasksRoute(req, res) {
                 }),
               );
             }
-          } else if (url.match(/^\/api\/tasks\/project\/.+\/workspace\//)) {
+          } else if (url.match(/^\/api\/tasks\/project\/.+\/workspace\/.+/)) {
             const pathnameArr = pathname.split("/workspace/");
             const project = pathnameArr[0].replace("/api/tasks/project/", "");
             const workspace = pathnameArr[1];
