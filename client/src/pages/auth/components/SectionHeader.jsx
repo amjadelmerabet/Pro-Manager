@@ -197,6 +197,7 @@ export default function SectionHeader(props) {
             " ..."
           }
           onChange={(event) => props.setSearch(event.target.value)}
+          disabled={props.page === "workspaces"}
         />
       </div>
       <div className="page-buttons">
@@ -224,6 +225,7 @@ export default function SectionHeader(props) {
               "list-view" + (props.selectedView == "list" ? " selected" : "")
             }
             onClick={() => setListView()}
+            disabled={props.page === "workspaces"}
           >
             <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
               <PiListBold />
@@ -234,6 +236,7 @@ export default function SectionHeader(props) {
               "grid-view" + (props.selectedView == "grid" ? " selected" : "")
             }
             onClick={() => setGridView()}
+            disabled={props.page === "workspaces"}
           >
             <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
               <HiViewGrid />
@@ -273,6 +276,7 @@ export default function SectionHeader(props) {
                 (props.selectedView === "kanban" ? " selected" : "")
               }
               onClick={() => setKanbanView()}
+              disabled={props.page === "workspaces"}
             >
               <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
                 <LuKanban />
@@ -313,6 +317,7 @@ export default function SectionHeader(props) {
             (props.page === "workspaces" ? " feature-disabled" : "")
           }
           onClick={() => openSortPopup()}
+          disabled={props.page === "workspaces"}
         >
           <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
             <TbArrowsSort />
@@ -472,6 +477,7 @@ export default function SectionHeader(props) {
             ).length
           }
           onClick={() => openFilter()}
+          disabled={props.page === "workspaces"}
         >
           <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
             <FiFilter />

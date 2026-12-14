@@ -46,6 +46,10 @@
   background-color: rgb(180, 245, 200);
 }
 
+.workspace-page.dark .workspace-header > .left > .active {
+  background-color: rgba(0, 200, 120, 0.5);
+} 
+
 .workspace-page .workspace-header > .left > .state > .dot {
   width: 8px;
   height: 8px;
@@ -59,6 +63,10 @@
 
 .workspace-page .workspace-header > .left > .active > .dot {
   background-color: rgb(85, 200, 165);
+}
+
+.workspace-page.dark .workspace-header > .left > .active > .dot {
+  background-color: rgb(0, 200, 120);
 }
 
 .workspace-page .workspace-header > .right > button {

@@ -301,6 +301,7 @@
 .workspaces-page.dark .new-workspace-popup .new-workspace-form > div > input {
   border-color: rgb(225, 225, 225);
   background-color: rgb(45, 45, 45);
+  color: rgb(225, 225, 225);
 }
 
 .workspaces-page .new-workspace-popup .new-workspace-form > div > textarea {
@@ -312,6 +313,7 @@
 .workspaces-page.dark .new-workspace-popup .new-workspace-form > div > textarea {
   border-color: rgb(225, 225, 225);
   background-color: rgb(45, 45, 45);
+  color: rgb(225, 225, 225);
 }
 
 .workspaces-page .new-workspace-popup .new-workspace-form > .actions {
@@ -336,7 +338,11 @@
   background-color:rgb(0, 180, 145);
 }
 
-.workspaces-page.dark .new-workspace-popup .new-workspace-form > .create-workspace {
+.workspaces-page.dark .new-workspace-popup .new-workspace-form > .actions .activate-new-workspace {
+  background-color:rgb(0, 155, 120);
+}
+
+.workspaces-page.dark .new-workspace-popup .new-workspace-form > .actions > .create-workspace {
   background-color: var(--primary-color-dark);
   color: rgb(225, 225, 225);
 }

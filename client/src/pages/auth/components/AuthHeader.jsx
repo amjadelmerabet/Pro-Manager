@@ -171,7 +171,7 @@ export default function AuthHeader({
             value={{
               style: {
                 color:
-                  theme === "light"
+                  theme === "light" || !theme
                     ? "var(--primary-color)"
                     : "var(--secondary-color-dark)",
                 fontSize: "32px",

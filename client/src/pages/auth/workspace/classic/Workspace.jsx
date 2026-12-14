@@ -168,7 +168,7 @@ export default function Workspace({
                 value={{
                   style: {
                     color:
-                      theme === "light"
+                      theme === "light" || !theme
                         ? "var(--primary-color)"
                         : "var(--primary-color-dark)",
                     fontSize: "28px",
