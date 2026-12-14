@@ -204,6 +204,7 @@ export default function DashboardPageModern({
       closeTaskPopup();
       setTimeout(() => {
         fetchUserTasksUtil(
+          workspaceId,
           user,
           userId,
           token,
@@ -234,6 +235,7 @@ export default function DashboardPageModern({
         setPopupProject(project[0]);
       }
       fetchUserTasksUtil(
+        workspaceId,
         user,
         userId,
         token,

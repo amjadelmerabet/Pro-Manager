@@ -183,6 +183,7 @@ export default function DashboardPage({
   useEffect(() => {
     if (projectsFetched || loadTasks > 0) {
       fetchUserTasksUtil(
+        workspaceId,
         tokenValidated,
         user,
         userId,

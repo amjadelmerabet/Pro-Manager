@@ -87,6 +87,7 @@ export default function SideMenu({
   useEffect(() => {
     if (useLocalRecentWork) {
       fetchUserProjectsUtil(
+        workspace,
         user,
         userId,
         token,
@@ -102,11 +103,12 @@ export default function SideMenu({
         setUserProjectsFetched,
       );
     }
-  }, []);
+  }, [workspace]);
 
   useEffect(() => {
     if (userProjectsFetched) {
       fetchUserTasksUtil(
+        workspace,
         user,
         userId,
         token,

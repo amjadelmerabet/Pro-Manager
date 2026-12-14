@@ -53,19 +53,21 @@ export async function commentsRoute(req, res) {
             }),
           );
         }
-      } else if (url.match(/^\/api\/comments\/task\/.+/)) {
+      } else if (url.match(/^\/api\/comments\/task\/.+\/workspace\/.+/)) {
         const { readAllowed, readAllRecords } = await canRead(
           req.user.user_id,
           "comments",
         );
-        const taskId = pathname.replace("/api/comments/task/", "");
+        const pathnameArr = pathname.split("/workspace/");
+        const taskId = pathnameArr[0].replace("/api/comments/task/", "");
+        const workspace = pathnameArr[1];
         if (readAllowed) {
           if (readAllRecords) {
             const comments = await getUserComments("task", taskId);
             res.writeHead(200, { "Content-Type": "application/json" });
             res.end(JSON.stringify({ result: comments }));
           } else {
-            const task = await getTaskById(taskId);
+            const task = await getTaskById(taskId, workspace);
             if (task[0].assigned_to === req.user.user_id) {
               const comments = await getUserComments("task", taskId);
               res.writeHead(200, { "Content-Type": "application/json" });

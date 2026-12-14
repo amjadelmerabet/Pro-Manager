@@ -33,19 +33,22 @@ export async function tasksRoute(req, res) {
         "tasks",
       );
       if (readAllowed) {
-        if (url === "/api/tasks") {
+        if (url.match(/\/api\/tasks\/workspace\/.+/)) {
+          const workspaceId = pathname.replace("/api/tasks/workspace/", "");
           res.writeHead(200, { "Content-Type": "application/json" });
           let tasks = [];
           if (readAllRecords) {
             tasks = await getTasks();
           } else {
-            tasks = await getTasksByAssignedTo(req.user.user_id);
+            tasks = await getTasksByAssignedTo(req.user.user_id, workspaceId);
           }
           res.end(JSON.stringify({ result: tasks }));
         } else {
-          if (url.match(/^\/api\/tasks\/id\/.+/)) {
-            const taskId = url.replace("/api/tasks/id/", "");
-            const task = await getTaskById(taskId);
+          if (url.match(/^\/api\/tasks\/id\/.+\/workspace\/.+/)) {
+            const pathnameArr = pathname.split("/workspace/");
+            const taskId = pathnameArr[0].replace("/api/tasks/id/", "");
+            const workspace = pathnameArr[1];
+            const task = await getTaskById(taskId, workspace);
             let allowedToRead = false;
             let taskNodeFound = false;
             if (readAllRecords) {
@@ -74,8 +77,15 @@ export async function tasksRoute(req, res) {
                 }),
               );
             }
-          } else if (url.match(/^\/api\/tasks\/assigned-to\/.+/)) {
-            const assignedTo = pathname.replace("/api/tasks/assigned-to/", "");
+          } else if (
+            url.match(/^\/api\/tasks\/assigned-to\/.+\/workspace\/.+/)
+          ) {
+            const pathnameArr = pathname.split("/workspace/");
+            const assignedTo = pathnameArr[0].replace(
+              "/api/tasks/assigned-to/",
+              "",
+            );
+            const workspace = pathnameArr[1];
             let allowedToRead = false;
             if (readAllRecords) {
               allowedToRead = true;
@@ -84,7 +94,7 @@ export async function tasksRoute(req, res) {
             }
             if (allowedToRead) {
               res.writeHead(200, { "Content-Type": "application/json" });
-              const tasks = await getTasksByAssignedTo(assignedTo);
+              const tasks = await getTasksByAssignedTo(assignedTo, workspace);
               res.end(JSON.stringify({ result: tasks }));
             } else {
               res.writeHead(403, { "Content-Type": "application/json" });
@@ -279,9 +289,11 @@ export async function tasksRoute(req, res) {
         "tasks",
       );
       if (editAllowed) {
-        if (url.match(/^\/api\/tasks\/update\/.+/)) {
-          const taskId = pathname.replace("/api/tasks/update/", "");
-          const task = await getTaskById(taskId);
+        if (url.match(/^\/api\/tasks\/update\/.+\/workspace\/.+/)) {
+          const pathnameArr = pathname.split("/workspace/");
+          const taskId = pathnameArr[0].replace("/api/tasks/update/", "");
+          const workspace = pathnameArr[1];
+          const task = await getTaskById(taskId, workspace);
           if (task.length > 0) {
             let allowedToEdit = false;
             if (editAllRecords) {
@@ -410,9 +422,11 @@ export async function tasksRoute(req, res) {
         "tasks",
       );
       if (deleteAllowed) {
-        if (url.match(/^\/api\/tasks\/delete\/.+/)) {
-          const taskId = pathname.replace("/api/tasks/delete/", "");
-          const task = await getTaskById(taskId);
+        if (url.match(/^\/api\/tasks\/delete\/.+\/workspace\/.+/)) {
+          const pathnameArr = pathname.split("/workspace/");
+          const taskId = pathnameArr[0].replace("/api/tasks/delete/", "");
+          const workspace = pathnameArr[1];
+          const task = await getTaskById(taskId, workspace);
           if (task.length > 0) {
             let allowedToDelete = false;
             if (deleteAllRecords) {

@@ -111,6 +111,7 @@ export default function TasksPageModern({
 
   useEffect(() => {
     fetchUserTasksUtil(
+      workspaceId,
       user,
       userId,
       token,

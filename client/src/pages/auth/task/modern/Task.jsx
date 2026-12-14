@@ -14,7 +14,7 @@ import getAccessTokenUtil from "./utils/getAccessTokenUtil";
 import deleteTaskUtil from "./utils/deleteTaskUtil";
 import fetchUserActivitiesUtil from "../../utils/fetchUserActivitiesUtil";
 import "./Task.css";
-import fetchTaskProjectsHistoryUtil from "../classic/utils/fetchTaskProjectsHistory";
+import fetchTaskProjectsHistoryUtil from "../classic/utils/fetchTaskProjectsHistoryUtil";
 import postNewCommentUtil from "../utils/postNewCommentUtil";
 import fetchUserCommentsUtil from "../../utils/fetchUserCommentsUtil";
 import { IconContext } from "react-icons/lib";
