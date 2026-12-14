@@ -245,6 +245,7 @@
   justify-content: center;
   align-items: center;
   margin: 200px auto;
+  font-size: 14px;
 }
 
 .tasks-page.dark .no-tasks {

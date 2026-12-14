@@ -757,8 +757,8 @@ export default function ProjectsPage({
         </div>
         {myProjects === 0 ? (
           <div className="no-projects">
-            <h3 className="no-projects-message poppins-semibold">
-              You have no projects
+            <h3 className="no-projects-message poppins-regular">
+              You have no projects in this workspace
             </h3>
           </div>
         ) : (

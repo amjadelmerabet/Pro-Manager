@@ -718,8 +718,8 @@ export default function TasksPage({
         </ul>
         {myTasks === 0 ? (
           <div className="no-tasks">
-            <h3 className="no-tasks-message poppins-semibold">
-              You have no tasks
+            <h3 className="no-tasks-message poppins-regular">
+              You have no tasks in this workspace
             </h3>
           </div>
         ) : (
