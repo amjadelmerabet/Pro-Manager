@@ -288,6 +288,7 @@ export default function ProjectPageModern({
         sessionId,
         token,
         projectId,
+        workspace,
         tries,
         setTries,
         newAccessToken,

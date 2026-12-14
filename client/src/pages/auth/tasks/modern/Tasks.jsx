@@ -170,6 +170,7 @@ export default function TasksPageModern({
     if (deleteTask.delete) {
       deleteTaskUtil(
         deleteTask.taskId,
+        workspaceId,
         user,
         sessionId,
         token,

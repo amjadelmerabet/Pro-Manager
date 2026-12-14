@@ -311,6 +311,7 @@ export default function Project({
         sessionId,
         token,
         project,
+        workspaceId,
         projectUpdates,
         tries,
         setTries,
@@ -333,6 +334,7 @@ export default function Project({
         sessionId,
         token,
         project,
+        workspaceId,
         tries,
         setTries,
         newAccessToken,
@@ -409,6 +411,7 @@ export default function Project({
   useEffect(() => {
     if (fetchUserTasksWithNoProject) {
       fetchUserTasksWithNoProjectUtil(
+        workspaceId,
         user,
         userId,
         token,
@@ -428,6 +431,7 @@ export default function Project({
   useEffect(() => {
     if (linkTasksToProject) {
       linkTasksToProjectUtil(
+        workspaceId,
         tasksToLink,
         projectObject.project_id,
         user,

@@ -250,6 +250,7 @@ export default function TaskPageModern({
         sessionId,
         token,
         taskId,
+        workspace,
         taskUpdated.updates,
         tries,
         setTries,
@@ -411,6 +412,7 @@ export default function TaskPageModern({
         sessionId,
         token,
         taskId,
+        workspace,
         tries,
         setTries,
         newAccessToken,
@@ -418,7 +420,6 @@ export default function TaskPageModern({
         setTaskDeleted,
         setTokenValidated,
         navigate,
-        workspace,
       );
   }, [taskDeleted]);
 

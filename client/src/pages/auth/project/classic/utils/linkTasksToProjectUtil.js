@@ -10,6 +10,7 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 }
 
 async function linkTasksToProjectAction(
+  workspace,
   tasks,
   project,
   userId,
@@ -26,7 +27,7 @@ async function linkTasksToProjectAction(
 ) {
   await Promise.all(
     tasks.map(async (task) => {
-      const update = await updateTaskByIdAPI(task, token, {
+      const update = await updateTaskByIdAPI(task, workspace, token, {
         project: project,
         updated_by: userId,
       });
@@ -42,6 +43,7 @@ async function linkTasksToProjectAction(
 }
 
 export default async function linkTasksToProjectUtil(
+  workspace,
   tasks,
   project,
   user,
@@ -72,6 +74,7 @@ export default async function linkTasksToProjectUtil(
         tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
       } else {
         linkTasksToProjectAction(
+          workspace,
           tasks,
           project,
           userId,
@@ -95,6 +98,7 @@ export default async function linkTasksToProjectUtil(
       setTokenValidated(false);
     }, 500);
     linkTasksToProjectAction(
+      workspace,
       tasks,
       project,
       userId,
