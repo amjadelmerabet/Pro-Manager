@@ -136,6 +136,7 @@ export default function ProjectPageModern({
   useEffect(() => {
     fetchProjectTasksUtil(
       projectId,
+      workspace,
       sessionId,
       token,
       setProjectTasks,
@@ -157,6 +158,7 @@ export default function ProjectPageModern({
         sessionId,
         token,
         projectId,
+        workspace,
         tries,
         setTries,
         newAccessToken,
@@ -186,6 +188,7 @@ export default function ProjectPageModern({
       fetchUserCommentsUtil(
         "project",
         projectId,
+        workspace,
         user,
         sessionId,
         token,
@@ -201,6 +204,7 @@ export default function ProjectPageModern({
       fetchUserActivitiesUtil(
         "project",
         projectId,
+        workspace,
         user,
         sessionId,
         token,
@@ -243,6 +247,7 @@ export default function ProjectPageModern({
       fetchUserCommentsUtil(
         "project",
         projectId,
+        workspace,
         user,
         sessionId,
         token,
@@ -258,6 +263,7 @@ export default function ProjectPageModern({
       fetchUserActivitiesUtil(
         "project",
         projectId,
+        workspace,
         user,
         sessionId,
         token,
@@ -282,6 +288,7 @@ export default function ProjectPageModern({
         sessionId,
         token,
         projectId,
+        workspace,
         tries,
         setTries,
         newAccessToken,
@@ -296,6 +303,7 @@ export default function ProjectPageModern({
     if (fetchProjectTasks > 0) {
       fetchProjectTasksUtil(
         projectId,
+        workspace,
         sessionId,
         token,
         setProjectTasks,
@@ -347,6 +355,7 @@ export default function ProjectPageModern({
       fetchUserCommentsUtil(
         "project",
         projectId,
+        workspace,
         user,
         sessionId,
         token,

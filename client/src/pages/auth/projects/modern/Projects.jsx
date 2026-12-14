@@ -107,6 +107,7 @@ export default function ProjectsPageModern({
 
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       user,
       userId,
       token,
@@ -144,6 +145,7 @@ export default function ProjectsPageModern({
     if (deleteProject.delete) {
       deleteProjectUtil(
         deleteProject.projectId,
+        workspaceId,
         user,
         sessionId,
         token,

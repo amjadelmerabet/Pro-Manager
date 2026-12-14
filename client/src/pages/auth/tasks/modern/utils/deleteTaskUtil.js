@@ -11,6 +11,7 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 
 async function deleteTaskAction(
   taskId,
+  workspace,
   token,
   tries,
   setTries,
@@ -21,7 +22,7 @@ async function deleteTaskAction(
   deleteTask,
   setDeleteTask,
 ) {
-  const deleteAction = await deleteTaskByIdAPI(taskId, token);
+  const deleteAction = await deleteTaskByIdAPI(taskId, workspace, token);
   if (deleteAction.error === "Invalid access token" && tries < 3) {
     setDeleteTask({ ...deleteTask, delete: false });
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
@@ -33,6 +34,7 @@ async function deleteTaskAction(
 
 export default async function deleteTaskUtil(
   taskId,
+  workspace,
   user,
   session,
   token,
@@ -60,6 +62,7 @@ export default async function deleteTaskUtil(
       } else {
         deleteTaskAction(
           taskId,
+          workspace,
           token,
           tries,
           setTries,
@@ -80,6 +83,7 @@ export default async function deleteTaskUtil(
     }, 500);
     deleteTaskAction(
       taskId,
+      workspace,
       token,
       tries,
       setTries,

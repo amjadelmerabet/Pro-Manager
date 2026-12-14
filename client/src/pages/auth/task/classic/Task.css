@@ -251,7 +251,7 @@
   transform: scale(0.98);
 }
 
-.task-page .task > .task-header .task-actions > button:hover {
+.task-page.dark .task > .task-header .task-actions > button:hover {
   background-color: rgb(65, 65, 65);
 }
 

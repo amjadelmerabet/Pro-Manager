@@ -11,6 +11,7 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 
 async function updateTaskAction(
   taskId,
+  workspace,
   taskUpdates,
   token,
   tries,
@@ -22,7 +23,7 @@ async function updateTaskAction(
   updateTask,
   setUpdateTask,
 ) {
-  const update = await updateTaskByIdAPI(taskId, token, taskUpdates);
+  const update = await updateTaskByIdAPI(taskId, workspace, token, taskUpdates);
   if (update.error === "Invalid access token" && tries < 3) {
     setUpdateTask({ ...updateTask, update: false });
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
@@ -38,6 +39,7 @@ export default async function updateTaskUtil(
   session,
   token,
   taskId,
+  workspace,
   tries,
   setTries,
   tokenValidated,
@@ -62,6 +64,7 @@ export default async function updateTaskUtil(
       } else {
         updateTaskAction(
           taskId,
+          workspace,
           taskUpdates,
           token,
           tries,
@@ -83,6 +86,7 @@ export default async function updateTaskUtil(
     }, 500);
     updateTaskAction(
       taskId,
+      workspace,
       taskUpdates,
       token,
       tries,

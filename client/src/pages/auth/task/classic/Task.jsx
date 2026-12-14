@@ -34,7 +34,7 @@ import fetchUserActivitiesUtil from "../../utils/fetchUserActivitiesUtil";
 
 // Styles
 import "./Task.css";
-import fetchTaskProjectsHistoryUtil from "./utils/fetchTaskProjectsHistory";
+import fetchTaskProjectsHistoryUtil from "./utils/fetchTaskProjectsHistoryUtil";
 import postNewCommentUtil from "../utils/postNewCommentUtil";
 import fetchUserCommentsUtil from "../../utils/fetchUserCommentsUtil";
 import fetchTaskWorkspaceUtil from "./utils/fetchTaskWorkspaceUtil";
@@ -165,6 +165,7 @@ export default function Task({
 
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       tokenValidated,
       setTokenValidated,
       user,
@@ -188,6 +189,7 @@ export default function Task({
         sessionId,
         token,
         task,
+        workspaceId,
         tries,
         setTries,
         newAccessToken,
@@ -203,6 +205,7 @@ export default function Task({
     if (projectId) {
       fetchLinkedProjectUtil(
         projectId,
+        workspaceId,
         sessionId,
         token,
         user,
@@ -217,6 +220,7 @@ export default function Task({
     } else if (Object.keys(taskObject).indexOf("project") !== -1) {
       fetchLinkedProjectUtil(
         taskObject.project,
+        workspaceId,
         sessionId,
         token,
         user,
@@ -247,6 +251,7 @@ export default function Task({
       fetchUserCommentsUtil(
         "task",
         task,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -262,6 +267,7 @@ export default function Task({
       fetchUserActivitiesUtil(
         "task",
         task,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -306,6 +312,7 @@ export default function Task({
         sessionId,
         token,
         task,
+        workspaceId,
         taskUpdates,
         tries,
         setTries,
@@ -327,6 +334,7 @@ export default function Task({
       fetchUserCommentsUtil(
         "task",
         task,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -342,6 +350,7 @@ export default function Task({
       fetchUserActivitiesUtil(
         "task",
         task,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -384,6 +393,7 @@ export default function Task({
     ) {
       fetchTaskProjectsHistoryUtil(
         projects,
+        workspaceId,
         user,
         userId,
         sessionId,
@@ -410,6 +420,7 @@ export default function Task({
         sessionId,
         token,
         task,
+        workspaceId,
         tries,
         setTries,
         newAccessToken,
@@ -458,6 +469,7 @@ export default function Task({
       fetchUserCommentsUtil(
         "task",
         task,
+        workspaceId,
         user,
         sessionId,
         token,

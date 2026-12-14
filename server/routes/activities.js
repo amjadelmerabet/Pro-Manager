@@ -15,12 +15,17 @@ export async function activitiesRoute(req, res) {
 
   if (req.user) {
     if (method === "GET") {
-      if (url.match(/^\/api\/activities\/project\/.+/)) {
+      if (url.match(/^\/api\/activities\/project\/.+\/workspace\/.+/)) {
         const { readAllowed, readAllRecords } = await canRead(
           req.user.user_id,
           "activities",
         );
-        const projectId = pathname.replace("/api/activities/project/", "");
+        const pathnameArr = pathname.split("/workspace/");
+        const projectId = pathnameArr[0].replace(
+          "/api/activities/project/",
+          "",
+        );
+        const workspaceId = pathnameArr[1];
         if (readAllowed) {
           if (readAllRecords) {
             const userActivities = await getUserActivities(
@@ -37,7 +42,7 @@ export async function activitiesRoute(req, res) {
             res.writeHead(200, { "Content-Type": "application/json" });
             res.end(JSON.stringify({ result: activities }));
           } else {
-            const project = await getProjectById(projectId);
+            const project = await getProjectById(projectId, workspaceId);
             if (project[0].owner === req.user.user_id) {
               const userActivities = await getUserActivities(
                 "project",
@@ -69,12 +74,14 @@ export async function activitiesRoute(req, res) {
             }),
           );
         }
-      } else if (url.match(/^\/api\/activities\/task\/.+/)) {
+      } else if (url.match(/^\/api\/activities\/task\/.+\/workspace\/.+/)) {
         const { readAllowed, readAllRecords } = await canRead(
           req.user.user_id,
           "activities",
         );
-        const taskId = pathname.replace("/api/activities/task/", "");
+        const pathnameArr = pathname.split("/workspace/");
+        const taskId = pathnameArr[0].replace("/api/activities/task/", "");
+        const workspace = pathnameArr[1];
         if (readAllowed) {
           if (readAllRecords) {
             const userActivities = await getUserActivities("task", taskId);
@@ -88,7 +95,7 @@ export async function activitiesRoute(req, res) {
             res.writeHead(200, { "Content-Type": "application/json" });
             res.end(JSON.stringify({ result: activities }));
           } else {
-            const task = await getTaskById(taskId);
+            const task = await getTaskById(taskId, workspace);
             if (task[0].assigned_to === req.user.user_id) {
               const userActivities = await getUserActivities("task", taskId);
               const activities = await Promise.all(

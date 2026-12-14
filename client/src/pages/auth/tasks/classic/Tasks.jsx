@@ -109,6 +109,7 @@ export default function TasksPage({
   useEffect(() => {
     // fetchTasks();
     fetchUserTasksUtil(
+      workspaceId,
       tokenValidated,
       user,
       userId,
@@ -129,6 +130,7 @@ export default function TasksPage({
   useEffect(() => {
     if (tasksFetched) {
       fetchUserProjectsUtil(
+        workspaceId,
         tokenValidated,
         user,
         userId,
@@ -255,6 +257,7 @@ export default function TasksPage({
         sessionId,
         token,
         deletedTaskId,
+        workspaceId,
         tries,
         setTries,
         setDeletedTaskId,
@@ -280,6 +283,7 @@ export default function TasksPage({
         sessionId,
         token,
         updatedTaskId,
+        workspaceId,
         taskUpdates,
         tries,
         setTries,
@@ -731,6 +735,7 @@ export default function TasksPage({
             user={user}
             userId={userId}
             theme={theme}
+            workspace={workspaceId}
           />
         ) : (
           ""

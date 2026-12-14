@@ -10,6 +10,7 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 }
 
 async function getProjectsAction(
+  workspace,
   userId,
   token,
   tries,
@@ -18,7 +19,7 @@ async function getProjectsAction(
   setNewAccessToken,
   setProjects,
 ) {
-  const projects = await getProjectsByOwnerAPI(userId, token);
+  const projects = await getProjectsByOwnerAPI(userId, workspace, token);
   if (projects.error === "Invalid access token") {
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
   } else {
@@ -27,6 +28,7 @@ async function getProjectsAction(
 }
 
 export default async function fetchUserProjectsUtil(
+  workspace,
   tokenValidated,
   setTokenValidated,
   user,
@@ -49,6 +51,7 @@ export default async function fetchUserProjectsUtil(
       );
       if (validAccessToken.message === "Valid access token") {
         getProjectsAction(
+          workspace,
           userId,
           token,
           tries,
@@ -66,6 +69,7 @@ export default async function fetchUserProjectsUtil(
       setTokenValidated(false);
     }, 500);
     getProjectsAction(
+      workspace,
       userId,
       token,
       tries,

@@ -11,6 +11,7 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 
 async function deleteProjectAction(
   projectId,
+  workspace,
   token,
   tries,
   setTries,
@@ -19,7 +20,7 @@ async function deleteProjectAction(
   user,
   navigate,
 ) {
-  const deletedProject = await deleteProjectByIdAPI(projectId, token);
+  const deletedProject = await deleteProjectByIdAPI(projectId, workspace, token);
   if (deletedProject.error === "Invalid access token" && tries < 3) {
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
   } else {
@@ -35,6 +36,7 @@ export default async function deleteProjectUtil(
   session,
   token,
   projectId,
+  workspace,
   tries,
   setTries,
   newAccessToken,
@@ -54,6 +56,7 @@ export default async function deleteProjectUtil(
         if (validAccessToken.message === "Valid access token") {
           deleteProjectAction(
             projectId,
+            workspace,
             token,
             tries,
             setTries,
@@ -74,6 +77,7 @@ export default async function deleteProjectUtil(
       }, 500);
       deleteProjectAction(
         projectId,
+        workspace,
         token,
         tries,
         setTries,

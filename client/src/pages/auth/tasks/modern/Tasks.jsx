@@ -111,6 +111,7 @@ export default function TasksPageModern({
 
   useEffect(() => {
     fetchUserTasksUtil(
+      workspaceId,
       user,
       userId,
       token,
@@ -131,6 +132,7 @@ export default function TasksPageModern({
   // fetchUserProjectsUtil the Projects page already relies on.
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       user,
       userId,
       token,
@@ -168,6 +170,7 @@ export default function TasksPageModern({
     if (deleteTask.delete) {
       deleteTaskUtil(
         deleteTask.taskId,
+        workspaceId,
         user,
         sessionId,
         token,

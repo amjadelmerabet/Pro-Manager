@@ -14,7 +14,7 @@ import getAccessTokenUtil from "./utils/getAccessTokenUtil";
 import deleteTaskUtil from "./utils/deleteTaskUtil";
 import fetchUserActivitiesUtil from "../../utils/fetchUserActivitiesUtil";
 import "./Task.css";
-import fetchTaskProjectsHistoryUtil from "../classic/utils/fetchTaskProjectsHistory";
+import fetchTaskProjectsHistoryUtil from "../classic/utils/fetchTaskProjectsHistoryUtil";
 import postNewCommentUtil from "../utils/postNewCommentUtil";
 import fetchUserCommentsUtil from "../../utils/fetchUserCommentsUtil";
 import { IconContext } from "react-icons/lib";
@@ -250,6 +250,7 @@ export default function TaskPageModern({
         sessionId,
         token,
         taskId,
+        workspace,
         taskUpdated.updates,
         tries,
         setTries,
@@ -411,6 +412,7 @@ export default function TaskPageModern({
         sessionId,
         token,
         taskId,
+        workspace,
         tries,
         setTries,
         newAccessToken,
@@ -418,7 +420,6 @@ export default function TaskPageModern({
         setTaskDeleted,
         setTokenValidated,
         navigate,
-        workspace,
       );
   }, [taskDeleted]);
 

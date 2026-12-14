@@ -31,18 +31,22 @@ export async function projectsRoute(req, res) {
         "projects",
       );
       if (readAllowed) {
-        if (url === "/api/projects") {
+        if (url.match(/\/api\/projects\/workspace\/.+/)) {
           res.writeHead(200, { "Content-Type": "application/json" });
+          const workspaceId = pathname.replace("/api/projects/workspace/", "");
           let projects = [];
           if (readAllRecords) {
             projects = await getProjects();
           } else {
-            projects = await getProjectsByOwner(req.user.user_id);
+            projects = await getProjectsByOwner(req.user.user_id, workspaceId);
           }
           res.end(JSON.stringify({ result: projects }));
-        } else if (url.match(/^\/api\/projects\/id\/.+/)) {
-          const projectId = pathname.replace("/api/projects/id/", "");
-          const project = await getProjectById(projectId);
+        } else if (url.match(/^\/api\/projects\/id\/.+\/workspace\/.+/)) {
+          const pathnameArr = pathname.split("/workspace/");
+          const projectId = pathnameArr[0].replace("/api/projects/id/", "");
+          const workspaceId = pathnameArr[1];
+          // const projectId = pathname.replace("/api/projects/id/", "");
+          const project = await getProjectById(projectId, workspaceId);
           let allowedToRead = false;
           let projectNotFound = false;
           if (readAllRecords) {
@@ -73,8 +77,13 @@ export async function projectsRoute(req, res) {
               }),
             );
           }
-        } else if (url.match(/^\/api\/projects\/owner\/.+/)) {
-          const projectOwner = pathname.replace("/api/projects/owner/", "");
+        } else if (url.match(/^\/api\/projects\/owner\/.+\/workspace\/.+/)) {
+          const pathnameArr = pathname.split("/workspace/");
+          const projectOwner = pathnameArr[0].replace(
+            "/api/projects/owner/",
+            "",
+          );
+          const workspaceId = pathnameArr[1];
           let allowedToRead = false;
           if (readAllRecords) {
             allowedToRead = true;
@@ -85,7 +94,10 @@ export async function projectsRoute(req, res) {
           }
           if (allowedToRead) {
             res.writeHead(200, { "Content-Type": "application/json" });
-            const projects = await getProjectsByOwner(projectOwner);
+            const projects = await getProjectsByOwner(
+              projectOwner,
+              workspaceId,
+            );
             res.end(JSON.stringify({ result: projects }));
           } else {
             res.writeHead(403, { "Content-Type": "application/json" });
@@ -221,9 +233,11 @@ export async function projectsRoute(req, res) {
         "projects",
       );
       if (editAllowed) {
-        if (url.match(/^\/api\/projects\/update\/.+/)) {
-          const projectId = pathname.replace("/api/projects/update/", "");
-          const project = await getProjectById(projectId);
+        if (url.match(/^\/api\/projects\/update\/.+\/workspace\/.+/)) {
+          const pathnameArr = pathname.split("/workspace/");
+          const projectId = pathnameArr[0].replace("/api/projects/update/", "");
+          const workspaceId = pathnameArr[1];
+          const project = await getProjectById(projectId, workspaceId);
           if (project.length > 0) {
             let allowedToEdit = false;
             if (editAllRecords) {
@@ -358,9 +372,11 @@ export async function projectsRoute(req, res) {
         "projects",
       );
       if (deleteAllowed) {
-        if (url.match(/^\/api\/projects\/delete\/.+/)) {
-          const projectId = pathname.replace("/api/projects/delete/", "");
-          const project = await getProjectById(projectId);
+        if (url.match(/^\/api\/projects\/delete\/.+\/workspace\/.+/)) {
+          const pathnameArr = pathname.split("/workspace/");
+          const projectId = pathnameArr[0].replace("/api/projects/delete/", "");
+          const workspaceId = pathnameArr[1];
+          const project = await getProjectById(projectId, workspaceId);
           if (project.length > 0) {
             let allowToDelete = false;
             if (deleteAllRecords) {

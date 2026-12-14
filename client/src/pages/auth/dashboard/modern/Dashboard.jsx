@@ -150,6 +150,7 @@ export default function DashboardPageModern({
 
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       user,
       userId,
       token,
@@ -178,6 +179,7 @@ export default function DashboardPageModern({
       closeProjectPopup();
       setTimeout(() => {
         fetchUserProjectsUtil(
+          workspaceId,
           user,
           userId,
           token,
@@ -202,6 +204,7 @@ export default function DashboardPageModern({
       closeTaskPopup();
       setTimeout(() => {
         fetchUserTasksUtil(
+          workspaceId,
           user,
           userId,
           token,
@@ -232,6 +235,7 @@ export default function DashboardPageModern({
         setPopupProject(project[0]);
       }
       fetchUserTasksUtil(
+        workspaceId,
         user,
         userId,
         token,
@@ -332,6 +336,7 @@ export default function DashboardPageModern({
     if (updateProject.update) {
       updateProjectUtil(
         updateProject.projectId,
+        workspaceId,
         { ...projectUpdates, updated_by: userId },
         user,
         token,
@@ -354,6 +359,7 @@ export default function DashboardPageModern({
     if (deleteProject.delete) {
       deleteProjectUtil(
         deleteProject.projectId,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -399,6 +405,7 @@ export default function DashboardPageModern({
         sessionId,
         token,
         updateTask.taskId,
+        workspaceId,
         tries,
         setTries,
         tokenValidated,
@@ -444,6 +451,7 @@ export default function DashboardPageModern({
     if (deleteTask.delete) {
       deleteTaskUtil(
         deleteTask.taskId,
+        workspaceId,
         token,
         user,
         sessionId,

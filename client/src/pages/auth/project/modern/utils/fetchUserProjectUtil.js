@@ -7,13 +7,14 @@ export default async function fetchUserProjectUtil(
   sessionId,
   token,
   projectId,
+  workspace,
   tries,
   setTries,
   newAccessToken,
   setNewAccessToken,
   setProject,
   setTokenValidated,
-  setProjectLoaded
+  setProjectLoaded,
 ) {
   try {
     if (!tokenValidated) {
@@ -34,7 +35,7 @@ export default async function fetchUserProjectUtil(
       }
       setTokenValidated(true);
     }
-    const response = await getProjectByIdAPI(projectId, token);
+    const response = await getProjectByIdAPI(projectId, workspace, token);
     if (response.error === "Invalid access token" && tries < 3) {
       setTokenValidated(false);
       setTries(tries + 1);

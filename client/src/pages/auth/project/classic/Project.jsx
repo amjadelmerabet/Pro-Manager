@@ -178,6 +178,7 @@ export default function Project({
         sessionId,
         token,
         project,
+        workspaceId,
         tries,
         setTries,
         newAccessToken,
@@ -194,6 +195,7 @@ export default function Project({
     if (loadTasks || projectFetched || tasksLinkedToProject > 0) {
       fetchProjectTasksUtil(
         project,
+        workspaceId,
         sessionId,
         token,
         setTasks,
@@ -224,6 +226,7 @@ export default function Project({
       fetchUserCommentsUtil(
         "project",
         project,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -239,6 +242,7 @@ export default function Project({
       fetchUserActivitiesUtil(
         "project",
         project,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -307,6 +311,7 @@ export default function Project({
         sessionId,
         token,
         project,
+        workspaceId,
         projectUpdates,
         tries,
         setTries,
@@ -329,6 +334,7 @@ export default function Project({
         sessionId,
         token,
         project,
+        workspaceId,
         tries,
         setTries,
         newAccessToken,
@@ -349,6 +355,7 @@ export default function Project({
       fetchUserCommentsUtil(
         "project",
         project,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -364,6 +371,7 @@ export default function Project({
       fetchUserActivitiesUtil(
         "project",
         project,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -403,6 +411,7 @@ export default function Project({
   useEffect(() => {
     if (fetchUserTasksWithNoProject) {
       fetchUserTasksWithNoProjectUtil(
+        workspaceId,
         user,
         userId,
         token,
@@ -422,6 +431,7 @@ export default function Project({
   useEffect(() => {
     if (linkTasksToProject) {
       linkTasksToProjectUtil(
+        workspaceId,
         tasksToLink,
         projectObject.project_id,
         user,
@@ -480,6 +490,7 @@ export default function Project({
       fetchUserCommentsUtil(
         "project",
         project,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -1235,6 +1246,7 @@ export default function Project({
           userId={userId}
           parentProjectId={projectObject.project_id}
           theme={theme}
+          workspace={workspaceId}
         />
       ) : (
         ""

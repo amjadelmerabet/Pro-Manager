@@ -161,6 +161,7 @@ export default function DashboardPage({
 
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       tokenValidated,
       user,
       userId,
@@ -182,6 +183,7 @@ export default function DashboardPage({
   useEffect(() => {
     if (projectsFetched || loadTasks > 0) {
       fetchUserTasksUtil(
+        workspaceId,
         tokenValidated,
         user,
         userId,
@@ -541,6 +543,7 @@ export default function DashboardPage({
             user={user}
             userId={userId}
             theme={theme}
+            workspace={workspaceId}
           />
         ) : (
           ""
