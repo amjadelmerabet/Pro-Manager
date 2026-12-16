@@ -211,35 +211,43 @@ export default function SideMenu({
         <div className="section recent-work">
           <div className="section-title poppins-medium">Recents</div>
           <ul className="section-menu">
-            {useLocalRecentWork
-              ? localRecentWork.length > 0
-                ? localRecentWork.map((item, index) => {
-                    let recentPage = item.name.slice(0, 23) + " ...";
-                    return (
-                      <li className="section-menu-item" key={index}>
-                        <Link
-                          to={
-                            item.owner
-                              ? `/auth/${user}/modern/workspace/${workspace}/project/${item.project_id}`
-                              : `/auth/${user}/modern/workspace/${workspace}/task/${item.task_id}`
-                          }
-                        >
-                          {recentPage}
-                        </Link>
-                      </li>
-                    );
-                  })
-                : "Loading ..."
-              : recentWork.length > 0
-                ? recentWork.map((item, index) => {
-                    let recentPage = item.slice(0, 23) + " ...";
-                    return (
-                      <li className="section-menu-item" key={index}>
+            {useLocalRecentWork ? (
+              localRecentWork.length > 0 ? (
+                localRecentWork.map((item, index) => {
+                  let recentPage = item.name.slice(0, 23) + " ...";
+                  return (
+                    <li className="section-menu-item" key={index}>
+                      <Link
+                        to={
+                          item.owner
+                            ? `/auth/${user}/modern/workspace/${workspace}/project/${item.project_id}`
+                            : `/auth/${user}/modern/workspace/${workspace}/task/${item.task_id}`
+                        }
+                      >
                         {recentPage}
-                      </li>
-                    );
-                  })
-                : "Loading ..."}
+                      </Link>
+                    </li>
+                  );
+                })
+              ) : !userTasksFetched ? (
+                "Loading ..."
+              ) : (
+                <div className="no-recent-work poppins-regular">
+                  No recent work
+                </div>
+              )
+            ) : recentWork.length > 0 ? (
+              recentWork.map((item, index) => {
+                let recentPage = item.slice(0, 23) + " ...";
+                return (
+                  <li className="section-menu-item" key={index}>
+                    {recentPage}
+                  </li>
+                );
+              })
+            ) : (
+              "Loading ..."
+            )}
           </ul>
         </div>
         <button
