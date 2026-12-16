@@ -28,7 +28,7 @@ export default function Workspace({
     action: "",
   });
   const [activateWorkspace, setActivateWorkspace] = useState(0);
-  const [workspaceActivated, setWorkspaceActivated] = useState(0);
+  const [workspaceActivated, setWorkspaceActivated] = useState(false);
   const { token, sessionId, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
   );
@@ -49,6 +49,7 @@ export default function Workspace({
       setWorkspaceObject,
     );
   }, [fetchWorkspace]);
+
   useEffect(() => {
     if (activateWorkspace > 0)
       activateWorkspaceUtil(
@@ -62,10 +63,10 @@ export default function Workspace({
         setNewAccessToken,
         tokenValidated,
         setTokenValidated,
-        workspaceActivated,
         setWorkspaceActivated,
       );
   }, [activateWorkspace]);
+
   useEffect(() => {
     if (newAccessToken.counter > 0)
       getNewAccessTokenUtil(
@@ -81,13 +82,18 @@ export default function Workspace({
         setActivateWorkspace,
       );
   }, [newAccessToken]);
+
   useEffect(() => {
-    if (workspaceActivated > 0) {
+    if (workspaceActivated) {
       const authUser = JSON.parse(sessionStorage.getItem("authUser"));
       authUser.workspaceId = workspace;
       sessionStorage.setItem("authUser", JSON.stringify(authUser));
       setFetchWorkspace((value) => value + 1);
-      navigate(`/auth/${user}/modern/workspace/${workspace}/dashboard`);
+      setTimeout(() => {
+        navigate(
+          `/auth/${user}/modern/workspace/${workspace}/workspace/${workspace}`,
+        );
+      }, 50);
     }
   }, [workspaceActivated]);
 
