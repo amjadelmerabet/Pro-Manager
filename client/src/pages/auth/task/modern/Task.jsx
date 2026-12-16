@@ -149,6 +149,7 @@ export default function TaskPageModern({
         sessionId,
         token,
         taskId,
+        workspace,
         tries,
         setTries,
         newAccessToken,
@@ -163,6 +164,7 @@ export default function TaskPageModern({
     if (task.project)
       fetchLinkedProjectUtil(
         task.project,
+        workspace,
         sessionId,
         token,
         user,
@@ -192,6 +194,7 @@ export default function TaskPageModern({
       fetchUserCommentsUtil(
         "task",
         taskId,
+        workspace,
         user,
         sessionId,
         token,
@@ -207,6 +210,7 @@ export default function TaskPageModern({
       fetchUserActivitiesUtil(
         "task",
         taskId,
+        workspace,
         user,
         sessionId,
         token,
@@ -269,6 +273,7 @@ export default function TaskPageModern({
       fetchUserCommentsUtil(
         "task",
         taskId,
+        workspace,
         user,
         sessionId,
         token,
@@ -284,6 +289,7 @@ export default function TaskPageModern({
       fetchUserActivitiesUtil(
         "task",
         taskId,
+        workspace,
         user,
         sessionId,
         token,
@@ -337,6 +343,7 @@ export default function TaskPageModern({
       fetchUserCommentsUtil(
         "task",
         taskId,
+        workspace,
         user,
         sessionId,
         token,
@@ -389,6 +396,7 @@ export default function TaskPageModern({
     ) {
       fetchTaskProjectsHistoryUtil(
         projects,
+        workspace,
         user,
         userId,
         sessionId,

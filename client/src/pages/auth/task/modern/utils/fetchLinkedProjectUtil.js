@@ -11,6 +11,7 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 
 async function fetchLinkedProjectAction(
   projectId,
+  workspace,
   token,
   setProject,
   tries,
@@ -18,7 +19,7 @@ async function fetchLinkedProjectAction(
   newAccessToken,
   setNewAccessToken,
 ) {
-  const response = await getProjectByIdAPI(projectId, token);
+  const response = await getProjectByIdAPI(projectId, workspace, token);
   if (response.error === "Invalid access token") {
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
   } else {
@@ -28,6 +29,7 @@ async function fetchLinkedProjectAction(
 
 export default async function fetchLinkedProjectUtil(
   projectId,
+  workspace,
   session,
   token,
   user,
@@ -52,6 +54,7 @@ export default async function fetchLinkedProjectUtil(
       if (validAccessToken.message === "Valid access token") {
         fetchLinkedProjectAction(
           projectId,
+          workspace,
           token,
           setProject,
           tries,
@@ -66,6 +69,7 @@ export default async function fetchLinkedProjectUtil(
       setTimeout(() => setTokenValidated(false), 500);
       fetchLinkedProjectAction(
         projectId,
+        workspace,
         token,
         setProject,
         tries,

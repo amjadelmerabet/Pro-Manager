@@ -26,9 +26,11 @@ async function fetchTaskProjectsHistoryAction(
   } else {
     let projectsHistory = {};
     projects.forEach((project) => {
-      projectsHistory[project] = userProjects.result.filter(
-        (userProject) => userProject.project_id === project,
-      )[0].name;
+      if (project.length === 36) {
+        projectsHistory[project] = userProjects.result.filter(
+          (userProject) => userProject.project_id === project,
+        )[0].name;
+      }
     });
     setProjectsHistory(projectsHistory);
   }
