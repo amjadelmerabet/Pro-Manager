@@ -12,6 +12,23 @@ import activateWorkspaceUtil from "./utils/activateWorkspaceUtil";
 import { Link, useNavigate } from "react-router";
 import { IoArrowBack } from "react-icons/io5";
 
+let workspaceStats = {
+  projects: {
+    active: 0,
+    overdue: 0,
+    not_started: 0,
+    in_progress: 0,
+    completed: 0
+  }, 
+  tasks: {
+    active: 0,
+    overdue: 0,
+    todo: 0,
+    doing: 0,
+    done: 0
+  }
+}
+
 export default function Workspace({
   user,
   userId,
@@ -229,6 +246,72 @@ export default function Workspace({
             </label>
             <div className="description poppins-regular">
               {workspaceObject.description}
+            </div>
+          </div>
+        </div>
+        <div className="workspace-details poppins-regular">
+          <div className="projects-section">
+            <div className="heading">
+              <h2 className="section-title projects">Projects</h2>
+              <span className="poppins-medium">45</span>
+            </div>
+            <div>
+              <div className="widget active-projects">
+                <h3 className="title poppins-semibold">Active</h3>
+                <div className="value poppins-medium">25</div>
+              </div>
+              <div className="widget overdue-projects">
+                <h3 className="title poppins-semibold">Overdue</h3>
+                <div className="value poppins-medium">2</div>
+              </div>
+              <div className="widget not-started">
+                <h3 className="title poppins-semibold">Not started</h3>
+                <div className="value poppins-medium">8</div>
+              </div>
+              <div className="widget in-progress">
+                <h3 className="title poppins-semibold">In progress</h3>
+                <div className="value poppins-medium">5</div>
+              </div>
+              <div className="widget completed">
+                <h3 className="title poppins-semibold">Completed</h3>
+                <div className="value poppins-medium">20</div>
+              </div>
+              <div className="widget archived">
+                <div className="h3 title poppins-semibold">Archived</div>
+                <div className="value poppins-medium">1</div>
+              </div>
+            </div>
+          </div>
+          <div className="tasks-section">
+            <div className="heading">
+              <h2 className="section-title tasks">Tasks</h2>
+              <span className="poppins-medium">32</span>
+            </div>
+            <div>
+              <div className="widget active-tasks">
+                <h3 className="title poppins-semibold">Active</h3>
+                <div className="value poppins-medium">14</div>
+              </div>
+              <div className="widget overdue-tasks">
+                <h3 className="title poppins-semibold">Overdue</h3>
+                <div className="value poppins-medium">2</div>
+              </div>
+              <div className="widget to-do">
+                <h3 className="title poppins-semibold">To do</h3>
+                <div className="value poppins-medium">8</div>
+              </div>
+              <div className="widget doing">
+                <h3 className="title poppins-semibold">Doing</h3>
+                <div className="value poppins-medium">5</div>
+              </div>
+              <div className="widget done">
+                <h3 className="title poppins-semibold">Done</h3>
+                <div className="value poppins-medium">20</div>
+              </div>
+              <div className="widget archived">
+                <div className="h3 title poppins-semibold">Archived</div>
+                <div className="value poppins-medium">5</div>
+              </div>
             </div>
           </div>
         </div>
