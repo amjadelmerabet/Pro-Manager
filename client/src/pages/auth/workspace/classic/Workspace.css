@@ -115,6 +115,7 @@
 }
 
 .workspace-page .workspace-body > .workspace-content > .description {
+  font-size: 14px;
   padding: 8px 16px;
   margin-top: 4px;
   background-color: var(--accent-color);

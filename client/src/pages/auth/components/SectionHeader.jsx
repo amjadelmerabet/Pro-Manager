@@ -310,7 +310,9 @@ export default function SectionHeader(props) {
         <button
           className={
             "sort-button poppins-regular" +
-            (Number(props.sort.sort_by) === 0 ? " no-sort" : "") +
+            (Number(props.sort.sort_by) === 0 || props.page === "workspaces"
+              ? " no-sort"
+              : "") +
             (props.applySort === 0 && Number(props.sort.sort_by) !== 0
               ? " draft-sort"
               : "") +
@@ -463,10 +465,11 @@ export default function SectionHeader(props) {
         <button
           className={
             "filter-button poppins-regular" +
-            (Number(props.filter.state) === 0 &&
-            Number(props.filter.priority) === 0
-              ? " no-filters"
-              : "") +
+            (Number(props.filter.state) === 0 && props.page === "tasks"
+              ? Number(props.filter.priority) === 0
+                ? " no-filters"
+                : ""
+              : " no-filters") +
             (filterOpen ? " open" : "") +
             (props.applyFilters === 0 ? " draft-filters" : "") +
             (props.page === "workspaces" ? " feature-disabled" : "")

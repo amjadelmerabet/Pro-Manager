@@ -297,6 +297,8 @@ export default function Project({
         newTaskToCreate,
         setNewTaskToCreate,
         setFetchUserTasksWithNoProject,
+        setFetchUserActivities,
+        setPostComment,
         setFetchProjectWorkspace
       );
     }
@@ -586,6 +588,7 @@ export default function Project({
       ...newTask,
       project: projectId,
       assigned_to: userId,
+      workspace: workspaceId,
       created_by: userId,
       updated_by: userId,
     });
@@ -970,7 +973,7 @@ export default function Project({
                           <Link
                             to={
                               view
-                                ? `/auth/${user}/classic/workspace/${workspaceId}/task/${task.task_id}?project=${project}?view=${view}`
+                                ? `/auth/${user}/classic/workspace/${workspaceId}/task/${task.task_id}?project=${project}&view=${view}`
                                 : `/auth/${user}/classic/workspace/${workspaceId}/task/${task.task_id}?project=${project}`
                             }
                             className="open-button"

@@ -908,7 +908,7 @@ export default function Task({
                             }
                             className="project-link"
                           >
-                            {project.name ? project.name : "Loading ..."}
+                            {project ? project.name : "Loading ..."}
                           </Link>
                         </div>
                       ) : (

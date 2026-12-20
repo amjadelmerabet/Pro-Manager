@@ -194,6 +194,7 @@
 }
 
 .project-page .project .project-body > div:not(.project-info) {
+  font-size: 14px;
   position: relative;
 }
 

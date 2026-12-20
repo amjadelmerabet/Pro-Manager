@@ -131,6 +131,7 @@ export default function ProjectsPage({
   useEffect(() => {
     if (projectsFetched) {
       fetchUserTasksUtil(
+        workspaceId,
         tokenValidated,
         user,
         userId,
