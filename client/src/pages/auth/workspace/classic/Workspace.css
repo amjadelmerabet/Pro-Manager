@@ -136,8 +136,15 @@
 
 .workspace-page .workspace-details > div > div:not(.heading) {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
   gap: 16px;
+}
+
+.workspace-page .workspace-details > .projects-section> div:not(.heading) {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.workspace-page .workspace-details > .tasks-section> div:not(.heading) {
+  grid-template-columns: repeat(5, 1fr);
 }
 
 .workspace-page .workspace-details .heading {
@@ -162,7 +169,7 @@
 
 .workspace-page .workspace-details .widget {
   background-color: var(--primary-color);
-  border-radius: 8px;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -183,13 +190,18 @@
 .workspace-page .workspace-details .widget:hover {
   transform: scale(0.95);
   background-color: var(--primary-color-hover);
-  box-shadow: 0 0 16px rgba(0, 120, 45, 0.45);
+  box-shadow: 0 0 16px rgba(0, 120, 45, .75);
+  /* box-shadow: 0 0 16px rgba(0, 0, 0, .5); */
 }
 
 .workspace-page.dark .workspace-details .widget:hover {
   transform: scale(0.95);
   background-color: var(--primary-color-dark-hover);
   box-shadow: 0 0 16px rgba(0, 255, 145, .35);
+}
+
+.workspace-page .workspace-details .widget .title {
+  font-size: 16px;
 }
 
 .workspace-page .workspace-details .widget > .value {

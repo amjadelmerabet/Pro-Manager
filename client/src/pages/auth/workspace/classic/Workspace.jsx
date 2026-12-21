@@ -11,23 +11,7 @@ import updateWorkspaceUtil from "./utils/updateWorkspaceUtil";
 import activateWorkspaceUtil from "./utils/activateWorkspaceUtil";
 import { Link, useNavigate } from "react-router";
 import { IoArrowBack } from "react-icons/io5";
-
-let workspaceStats = {
-  projects: {
-    active: 0,
-    overdue: 0,
-    not_started: 0,
-    in_progress: 0,
-    completed: 0
-  }, 
-  tasks: {
-    active: 0,
-    overdue: 0,
-    todo: 0,
-    doing: 0,
-    done: 0
-  }
-}
+import fetchWorkspaceStatsUtil from "./utils/fetchWorkspaceStatsUtil";
 
 export default function Workspace({
   user,
@@ -52,6 +36,31 @@ export default function Workspace({
   const [activateWorkspace, setActivateWorkspace] = useState(false);
   const [workspaceActivated, setWorkspaceActivated] = useState(false);
   const [theme, setTheme] = useState("");
+  const [workspaceRawStats, setWorkspaceRawStats] = useState({});
+  const [workspaceStatsFetched, SetWorkspaceStatsFetched] = useState(false);
+  const [workspaceStats, setWorkspaceStats] = useState({
+    projects: {
+      total: 0,
+      active: 0,
+      archived: 0,
+      states: {
+        1: 0,
+        2: 0,
+        3: 0,
+      },
+      overdue: 0,
+    },
+    tasks: {
+      total: 0,
+      active: 0,
+      archived: 0,
+      states: {
+        1: 0,
+        2: 0,
+        3: 0,
+      },
+    },
+  });
 
   const { sessionId, token, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
@@ -99,6 +108,118 @@ export default function Workspace({
       setWorkspaceObject,
     );
   }, [fetchWorkspace]);
+
+  useEffect(() => {
+    if (workspaceFetched) {
+      fetchWorkspaceStatsUtil(
+        workspace,
+        user,
+        sessionId,
+        token,
+        tries,
+        setTries,
+        newAccessToken,
+        setNewAccessToken,
+        tokenValidated,
+        setTokenValidated,
+        setWorkspaceRawStats,
+        SetWorkspaceStatsFetched,
+      );
+    }
+  }, [workspaceFetched]);
+
+  useEffect(() => {
+    if (workspaceStatsFetched) {
+      let stats = {
+        projects: {
+          total: 0,
+          active: 0,
+          archived: 0,
+          states: {
+            1: 0,
+            2: 0,
+            3: 0,
+          },
+          overdue: workspaceRawStats.projects.overdue[0].count,
+        },
+        tasks: {
+          total: 0,
+          active: 0,
+          archived: 0,
+          states: {
+            1: 0,
+            2: 0,
+            3: 0,
+          },
+        },
+      };
+      if (workspaceRawStats.projects.active.length > 0) {
+        const states = ["1", "2", "3"];
+        states.forEach((state) => {
+          const stateInfo = workspaceRawStats.projects.states.filter((item) => {
+            if (item.state === Number(state)) {
+              return item;
+            }
+          });
+          if (stateInfo.length === 1) {
+            stats.projects.states[state] = stateInfo[0].count;
+          }
+        });
+        const activeInfo = workspaceRawStats.projects.active.filter((item) => {
+          if (item.active) {
+            return item;
+          }
+        });
+        if (activeInfo.length === 1) {
+          stats.projects.active = activeInfo[0].count;
+        }
+        const archivedInfo = workspaceRawStats.projects.active.filter(
+          (item) => {
+            if (!item.active) {
+              return item;
+            }
+          },
+        );
+        if (archivedInfo.length === 1) {
+          stats.projects.active = archivedInfo[0].count;
+        }
+        stats.projects.total =
+          Number(stats.projects.active) + Number(stats.projects.archived);
+      }
+      if (workspaceRawStats.tasks.active.length > 0) {
+        const states = ["1", "2", "3"];
+        states.forEach((state) => {
+          const stateInfo = workspaceRawStats.tasks.states.filter((item) => {
+            if (item.state === Number(state)) {
+              return item;
+            }
+          });
+          if (stateInfo.length === 1) {
+            stats.tasks.states[state] = stateInfo[0].count;
+          }
+        });
+        const activeInfo = workspaceRawStats.tasks.active.filter((item) => {
+          if (item.active) {
+            return item;
+          }
+        });
+        if (activeInfo.length === 1) {
+          stats.tasks.active = activeInfo[0].count;
+        }
+        const archivedInfo = workspaceRawStats.tasks.active.filter((item) => {
+          if (!item.active) {
+            return item;
+          }
+        });
+        if (archivedInfo.length === 1) {
+          stats.tasks.archived = archivedInfo[0].count;
+        }
+        stats.tasks.total =
+          Number(stats.tasks.active) + Number(stats.tasks.archived);
+      }
+      setWorkspaceStats(stats);
+    }
+  }, [workspaceStatsFetched]);
 
   useEffect(() => {
     if (updateWorkspace > 0) {
@@ -253,64 +374,90 @@ export default function Workspace({
           <div className="projects-section">
             <div className="heading">
               <h2 className="section-title projects">Projects</h2>
-              <span className="poppins-medium">45</span>
+              <span className="total poppins-semibold">
+                {workspaceStats.projects.total}
+              </span>
             </div>
             <div>
               <div className="widget active-projects">
-                <h3 className="title poppins-semibold">Active</h3>
-                <div className="value poppins-medium">25</div>
+                <h3 className="title poppins-medium">Active</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.projects.active}
+                </div>
               </div>
               <div className="widget overdue-projects">
-                <h3 className="title poppins-semibold">Overdue</h3>
-                <div className="value poppins-medium">2</div>
+                <h3 className="title poppins-medium">Overdue</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.projects.overdue}
+                </div>
               </div>
               <div className="widget not-started">
-                <h3 className="title poppins-semibold">Not started</h3>
-                <div className="value poppins-medium">8</div>
+                <h3 className="title poppins-medium">Not started</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.projects.states["1"]}
+                </div>
               </div>
               <div className="widget in-progress">
-                <h3 className="title poppins-semibold">In progress</h3>
-                <div className="value poppins-medium">5</div>
+                <h3 className="title poppins-medium">In progress</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.projects.states["2"]}
+                </div>
               </div>
               <div className="widget completed">
-                <h3 className="title poppins-semibold">Completed</h3>
-                <div className="value poppins-medium">20</div>
+                <h3 className="title poppins-medium">Completed</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.projects.states["3"]}
+                </div>
               </div>
               <div className="widget archived">
-                <div className="h3 title poppins-semibold">Archived</div>
-                <div className="value poppins-medium">1</div>
+                <h3 className="title poppins-medium">Archived</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.projects.archived}
+                </div>
               </div>
             </div>
           </div>
           <div className="tasks-section">
             <div className="heading">
               <h2 className="section-title tasks">Tasks</h2>
-              <span className="poppins-medium">32</span>
+              <span className="total poppins-semibold">
+                {workspaceStats.tasks.total}
+              </span>
             </div>
             <div>
               <div className="widget active-tasks">
-                <h3 className="title poppins-semibold">Active</h3>
-                <div className="value poppins-medium">14</div>
+                <h3 className="title poppins-medium">Active</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.tasks.active}
+                </div>
               </div>
-              <div className="widget overdue-tasks">
-                <h3 className="title poppins-semibold">Overdue</h3>
-                <div className="value poppins-medium">2</div>
-              </div>
+              {/* <div className="widget overdue-tasks">
+                <h3 className="title poppins-medium">Overdue</h3>
+                <div className="value poppins-bold">0</div>
+              </div> */}
               <div className="widget to-do">
-                <h3 className="title poppins-semibold">To do</h3>
-                <div className="value poppins-medium">8</div>
+                <h3 className="title poppins-medium">To do</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.tasks.states["1"]}
+                </div>
               </div>
               <div className="widget doing">
-                <h3 className="title poppins-semibold">Doing</h3>
-                <div className="value poppins-medium">5</div>
+                <h3 className="title poppins-medium">Doing</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.tasks.states["2"]}
+                </div>
               </div>
               <div className="widget done">
-                <h3 className="title poppins-semibold">Done</h3>
-                <div className="value poppins-medium">20</div>
+                <h3 className="title poppins-medium">Done</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.tasks.states["3"]}
+                </div>
               </div>
               <div className="widget archived">
-                <div className="h3 title poppins-semibold">Archived</div>
-                <div className="value poppins-medium">5</div>
+                <h3 className="title poppins-medium">Archived</h3>
+                <div className="value poppins-bold">
+                  {workspaceStats.tasks.archived}
+                </div>
               </div>
             </div>
           </div>
