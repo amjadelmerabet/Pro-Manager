@@ -1,11 +1,22 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { IoArrowBack } from "react-icons/io5";
-import { TbCube, TbCube3dSphere } from "react-icons/tb";
+import {
+  TbArchive,
+  TbCube,
+  TbCube3dSphere,
+  TbProgress,
+  TbChecklist,
+  TbCircleCheck,
+  TbClockHour4,
+  TbPlayerStop,
+  TbFolders,
+} from "react-icons/tb";
 import SideMenu from "../../dashboard/modern/components/SideMenu";
 import fetchUserWorkspaceUtil from "../classic/utils/fetchUserWorkspaceUtil";
 import activateWorkspaceUtil from "../classic/utils/activateWorkspaceUtil";
 import getNewAccessTokenUtil from "../classic/utils/getNewAccessTokenUtil";
+import fetchWorkspaceStatsUtil from "../classic/utils/fetchWorkspaceStatsUtil";
 import updatedMessageUtil from "../../../../utils/updatedMessageUtil";
 import "./Workspace.css";
 
@@ -29,6 +40,23 @@ export default function Workspace({
   });
   const [activateWorkspace, setActivateWorkspace] = useState(0);
   const [workspaceActivated, setWorkspaceActivated] = useState(false);
+  const [workspaceRawStats, setWorkspaceRawStats] = useState(null);
+  const [workspaceStatsFetched, setWorkspaceStatsFetched] = useState(false);
+  const [workspaceStats, setWorkspaceStats] = useState({
+    projects: {
+      total: 0,
+      active: 0,
+      archived: 0,
+      overdue: 0,
+      states: { 1: 0, 2: 0, 3: 0 },
+    },
+    tasks: {
+      total: 0,
+      active: 0,
+      archived: 0,
+      states: { 1: 0, 2: 0, 3: 0 },
+    },
+  });
   const { token, sessionId, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
   );
@@ -96,6 +124,79 @@ export default function Workspace({
       }, 50);
     }
   }, [workspaceActivated]);
+
+  useEffect(() => {
+    if (workspaceFetched) {
+      fetchWorkspaceStatsUtil(
+        workspace,
+        user,
+        sessionId,
+        token,
+        tries,
+        setTries,
+        newAccessToken,
+        setNewAccessToken,
+        tokenValidated,
+        setTokenValidated,
+        setWorkspaceRawStats,
+        setWorkspaceStatsFetched,
+      );
+    }
+  }, [workspaceFetched]);
+
+  useEffect(() => {
+    if (!workspaceStatsFetched || !workspaceRawStats) return;
+
+    const getCount = (items, predicate) => {
+      if (!Array.isArray(items)) return 0;
+      const item = predicate ? items.find(predicate) : items[0];
+      return Number(item?.count ?? 0);
+    };
+
+    const projectActive = getCount(
+      workspaceRawStats.projects?.active,
+      (item) => item.active,
+    );
+    const projectArchived = getCount(
+      workspaceRawStats.projects?.active,
+      (item) => !item.active,
+    );
+    const taskActive = getCount(
+      workspaceRawStats.tasks?.active,
+      (item) => item.active,
+    );
+    const taskArchived = getCount(
+      workspaceRawStats.tasks?.active,
+      (item) => !item.active,
+    );
+
+    const getStateCount = (items, state) =>
+      getCount(items, (item) => item.state === Number(state));
+
+    setWorkspaceStats({
+      projects: {
+        total: projectActive + projectArchived,
+        active: projectActive,
+        archived: projectArchived,
+        overdue: getCount(workspaceRawStats.projects?.overdue),
+        states: {
+          1: getStateCount(workspaceRawStats.projects?.states, 1),
+          2: getStateCount(workspaceRawStats.projects?.states, 2),
+          3: getStateCount(workspaceRawStats.projects?.states, 3),
+        },
+      },
+      tasks: {
+        total: taskActive + taskArchived,
+        active: taskActive,
+        archived: taskArchived,
+        states: {
+          1: getStateCount(workspaceRawStats.tasks?.states, 1),
+          2: getStateCount(workspaceRawStats.tasks?.states, 2),
+          3: getStateCount(workspaceRawStats.tasks?.states, 3),
+        },
+      },
+    });
+  }, [workspaceStatsFetched, workspaceRawStats]);
 
   return (
     <div className="workspace-page-modern">
@@ -173,6 +274,103 @@ export default function Workspace({
                 <p className="poppins-regular">
                   {workspaceObject.description || "No description added."}
                 </p>
+              </section>
+              <section className="workspace-stats-section">
+                <div className="workspace-stats-heading">
+                  <div>
+                    <p className="eyebrow poppins-medium">Overview</p>
+                    <h2 className="poppins-semibold">Projects &amp; tasks</h2>
+                  </div>
+                </div>
+
+                <div className="workspace-stats-grid">
+                  <article className="stats-group projects-stats">
+                    <header className="stats-group-header">
+                      <div className="stats-group-icon">
+                        <TbFolders />
+                      </div>
+                      <div>
+                        <p className="poppins-medium">Projects</p>
+                        <strong className="poppins-bold">
+                          {workspaceStats.projects.total}
+                        </strong>
+                      </div>
+                    </header>
+                    <div className="stats-widgets">
+                      <div className="stats-widget">
+                        <TbProgress />
+                        <span className="poppins-medium">Active</span>
+                        <strong className="poppins-bold">{workspaceStats.projects.active}</strong>
+                      </div>
+                      <div className="stats-widget overdue">
+                        <TbClockHour4 />
+                        <span className="poppins-medium">Overdue</span>
+                        <strong className="poppins-bold">{workspaceStats.projects.overdue}</strong>
+                      </div>
+                      <div className="stats-widget">
+                        <TbPlayerStop />
+                        <span className="poppins-medium">Not started</span>
+                        <strong className="poppins-bold">{workspaceStats.projects.states[1]}</strong>
+                      </div>
+                      <div className="stats-widget">
+                        <TbProgress />
+                        <span className="poppins-medium">In progress</span>
+                        <strong className="poppins-bold">{workspaceStats.projects.states[2]}</strong>
+                      </div>
+                      <div className="stats-widget completed">
+                        <TbCircleCheck />
+                        <span className="poppins-medium">Completed</span>
+                        <strong className="poppins-bold">{workspaceStats.projects.states[3]}</strong>
+                      </div>
+                      <div className="stats-widget archived">
+                        <TbArchive />
+                        <span className="poppins-medium">Archived</span>
+                        <strong className="poppins-bold">{workspaceStats.projects.archived}</strong>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article className="stats-group tasks-stats">
+                    <header className="stats-group-header">
+                      <div className="stats-group-icon">
+                        <TbChecklist />
+                      </div>
+                      <div>
+                        <p className="poppins-medium">Tasks</p>
+                        <strong className="poppins-bold">
+                          {workspaceStats.tasks.total}
+                        </strong>
+                      </div>
+                    </header>
+                    <div className="stats-widgets">
+                      <div className="stats-widget">
+                        <TbProgress />
+                        <span className="poppins-medium">Active</span>
+                        <strong className="poppins-bold">{workspaceStats.tasks.active}</strong>
+                      </div>
+                      <div className="stats-widget">
+                        <TbPlayerStop />
+                        <span className="poppins-medium">To do</span>
+                        <strong className="poppins-bold">{workspaceStats.tasks.states[1]}</strong>
+                      </div>
+                      <div className="stats-widget">
+                        <TbProgress />
+                        <span className="poppins-medium">Doing</span>
+                        <strong className="poppins-bold">{workspaceStats.tasks.states[2]}</strong>
+                      </div>
+                      <div className="stats-widget completed">
+                        <TbCircleCheck />
+                        <span className="poppins-medium">Done</span>
+                        <strong className="poppins-bold">{workspaceStats.tasks.states[3]}</strong>
+                      </div>
+                      <div className="stats-widget archived">
+                        <TbArchive />
+                        <span className="poppins-medium">Archived</span>
+                        <strong className="poppins-bold">{workspaceStats.tasks.archived}</strong>
+                      </div>
+                    </div>
+                  </article>
+                </div>
               </section>
             </section>
           )}

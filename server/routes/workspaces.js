@@ -10,6 +10,8 @@ import updateWorkspace from "../controllers/workspaces/updateWorkspace.js";
 import getActiveWorkspace from "../controllers/workspaces/getActiveWorkspace.js";
 import deactivateWorkspaceById from "../controllers/workspaces/deactivateWorkspaceById.js";
 import activateWorkspaceById from "../controllers/workspaces/activateWorksapceById.js";
+import getProjectsStats from "../controllers/projects/getProjectsStats.js";
+import getTasksStats from "../controllers/tasks/getTasksStats.js";
 
 export async function workspacesRoute(req, res) {
   const { method, url } = req;
@@ -104,6 +106,30 @@ export async function workspacesRoute(req, res) {
                 message: "User is not allowed to access the requested data",
               }),
             );
+          }
+        } else if (url.match(/\/api\/workspaces\/stats\/.+/)) {
+          const workspaceId = url.replace("/api/workspaces/stats/", "");
+          const workspace = await getWorkspaceById(workspaceId);
+          let allowedToRead = false;
+          if (readAllRecords) {
+            allowedToRead = true;
+          } else {
+            if (workspace[0].owner === req.user.user_id) {
+              allowedToRead = true;
+            }
+          }
+          if (allowedToRead) {
+            let workspaceStats = {};
+            const projectsStats = await getProjectsStats(workspaceId);
+            const tasksStats = await getTasksStats(workspaceId);
+            workspaceStats = { projects: projectsStats, tasks: tasksStats };
+            if (!workspaceStats.error) {
+              res.writeHead(200, { "Content-Type": "application/json" });
+              res.end(JSON.stringify({ result: workspaceStats }));
+            } else {
+              res.writeHead(500, { "Content-Type": "application/json" });
+              res.end(JSON.stringify({ error: "Internal Server Error" }));
+            }
           }
         } else {
           res.writeHead(404, { "Content-Type": "application/json" });
