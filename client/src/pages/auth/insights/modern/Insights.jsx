@@ -556,6 +556,7 @@ export default function Insights({
                           Projects created over time
                         </h3>
                         <span className="poppins-medium">
+                          {projects.length} total ·{" "}
                           {projectBarPeriod === "date"
                             ? "By date"
                             : projectBarPeriod === "year"
@@ -623,6 +624,7 @@ export default function Insights({
                           Tasks created over time
                         </h3>
                         <span className="poppins-medium">
+                          {tasks.length} total ·{" "}
                           {taskBarPeriod === "date"
                             ? "By date"
                             : taskBarPeriod === "year"
