@@ -106,6 +106,8 @@ export default function AuthHeader({
     setPreviewModernUI(true);
     if (location.pathname.includes("profile")) {
       navigate(`/auth/${user}/modern/dashboard`);
+    } else if (location.pathname.includes("insights")) {
+      navigate(`/auth/${user}/modern/workspace/${workspaceId}/dashboard`);
     } else {
       let navigateUrl = location.pathname.replace("classic", "modern");
       navigate(navigateUrl);
@@ -141,7 +143,7 @@ export default function AuthHeader({
             Tasks
           </Link>
         </li>
-        <li className="auth-menu-item poppins-medium feature-disabled">
+        <li className="auth-menu-item poppins-medium">
           <Link to={`/auth/${user}/classic/workspace/${workspaceId}/insights`}>
             Insights
           </Link>
