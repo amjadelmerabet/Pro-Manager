@@ -1,4 +1,3 @@
-import { FaRegCheckSquare, FaRegFolder, FaRegStar } from "react-icons/fa";
 import { BsFillTriangleFill } from "react-icons/bs";
 import {
   TbCopyCheckFilled,
@@ -153,7 +152,10 @@ export default function AllMenu({ user, setPopupDisplay, theme, workspace }) {
           <BsFillTriangleFill className="app-menu-arrow" />
         </div>
         <ul
-          className="modules poppins-regular"
+          className={
+            "modules poppins-regular" +
+            (favoritesMenuCollpased ? " collapse" : "")
+          }
           style={{
             height: favoritesMenuCollpased ? "0px" : 25 * 4 + 16 + "px",
           }}
@@ -281,7 +283,9 @@ export default function AllMenu({ user, setPopupDisplay, theme, workspace }) {
             </Link>
           </li>
           <li className="module">
-            <Link to={`/auth/${user}/classic/workspace/${workspace}/projects?filter=state=1`}>
+            <Link
+              to={`/auth/${user}/classic/workspace/${workspace}/projects?filter=state=1`}
+            >
               <IconContext.Provider
                 value={{
                   style: {
@@ -298,7 +302,9 @@ export default function AllMenu({ user, setPopupDisplay, theme, workspace }) {
             </Link>
           </li>
           <li className="module">
-            <Link to={`/auth/${user}/classic/workspace/${workspace}/projects?filter=state=2`}>
+            <Link
+              to={`/auth/${user}/classic/workspace/${workspace}/projects?filter=state=2`}
+            >
               <IconContext.Provider
                 value={{
                   style: {
@@ -315,7 +321,9 @@ export default function AllMenu({ user, setPopupDisplay, theme, workspace }) {
             </Link>
           </li>
           <li className="module">
-            <Link to={`/auth/${user}/classic/workspace/${workspace}/projects?filter=state=3`}>
+            <Link
+              to={`/auth/${user}/classic/workspace/${workspace}/projects?filter=state=3`}
+            >
               <IconContext.Provider
                 value={{
                   style: {
@@ -391,7 +399,9 @@ export default function AllMenu({ user, setPopupDisplay, theme, workspace }) {
             </Link>
           </li>
           <li className="module">
-            <Link to={`/auth/${user}/classic/workspace/${workspace}/tasks?filter=state=1`}>
+            <Link
+              to={`/auth/${user}/classic/workspace/${workspace}/tasks?filter=state=1`}
+            >
               <IconContext.Provider
                 value={{
                   style: {
@@ -408,7 +418,9 @@ export default function AllMenu({ user, setPopupDisplay, theme, workspace }) {
             </Link>
           </li>
           <li className="module">
-            <Link to={`/auth/${user}/classic/workspace/${workspace}/tasks?filter=state=2`}>
+            <Link
+              to={`/auth/${user}/classic/workspace/${workspace}/tasks?filter=state=2`}
+            >
               <IconContext.Provider
                 value={{
                   style: {
@@ -425,7 +437,9 @@ export default function AllMenu({ user, setPopupDisplay, theme, workspace }) {
             </Link>
           </li>
           <li className="module">
-            <Link to={`/auth/${user}/classic/workspace/${workspace}/tasks?filter=state=3`}>
+            <Link
+              to={`/auth/${user}/classic/workspace/${workspace}/tasks?filter=state=3`}
+            >
               <IconContext.Provider
                 value={{
                   style: {

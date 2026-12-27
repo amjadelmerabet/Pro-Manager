@@ -422,6 +422,7 @@ export default function TasksPage({
               projectsMatchingSearch={projectsMatchingSearch}
               tasksMatchingSearch={tasksMatchingSearch}
               closeGlobalSearch={closeGlobalSearch}
+              theme={theme}
             />
           </div>
         ) : (

@@ -20,9 +20,15 @@ export default function GlobalSearch({
   projectsMatchingSearch,
   tasksMatchingSearch,
   closeGlobalSearch,
+  theme,
 }) {
   return (
-    <div className="global-search">
+    <div
+      className={
+        "global-search-popup" +
+        (theme === "light" || theme === "" || !theme ? " light" : " dark")
+      }
+    >
       <div className="close-global-search" onClick={() => closeGlobalSearch()}>
         <IconContext.Provider
           value={{

@@ -1,5 +1,4 @@
 import { TbFolderOpen, TbSquareCheck } from "react-icons/tb";
-import { IconContext } from "react-icons/lib";
 
 import "./SelectedPage.css";
 
@@ -11,15 +10,13 @@ export default function SelectedPage({
   return (
     <div className="selected">
       <div className="selected-page-header poppins-bold">
-        <IconContext.Provider
-          value={{ style: { color: "white", fontSize: "24px" } }}
-        >
+        <span className="selected-page-icon" aria-hidden="true">
           {selectedPage.type === "project" ? (
             <TbFolderOpen />
           ) : (
             <TbSquareCheck />
           )}
-        </IconContext.Provider>
+        </span>
         <div className="selected-page-title">{selectedPage.name}</div>
       </div>
       <table className="selected-page-details">
