@@ -49,8 +49,9 @@ const chartValuePlugin = {
           context.fillText(String(value), position.x, position.y);
         } else {
           const position = element.tooltipPosition();
-          context.fillStyle =
-            chartType === "line" ? dataset.borderColor : "#4e636a";
+          const chartValueColor =
+            chart.options.plugins?.chartValues?.color;
+          context.fillStyle = chartValueColor || "#4e636a";
           context.textBaseline = "bottom";
           const labelY = Math.max(
             chart.chartArea.top + 12,
@@ -91,10 +92,19 @@ export default function Insights({
   const [taskBarPeriod, setTaskBarPeriod] = useState("date");
   const [projectBarType, setProjectBarType] = useState("column");
   const [taskBarType, setTaskBarType] = useState("column");
+  const [theme, setTheme] = useState("");
 
   const { token, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
   );
+
+  useEffect(() => {
+    const loadTheme = async () => {
+      const userTheme = await cookieStore.get(`userTheme-${userId}`);
+      if (userTheme) setTheme(userTheme.value);
+    };
+    loadTheme();
+  }, [userId]);
 
   useEffect(() => {
     let active = true;
@@ -140,11 +150,14 @@ export default function Insights({
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
+      chartValues: {
+        color: theme === "dark" ? "#fff" : "#4e636a",
+      },
       legend: {
         position: "right",
         align: "center",
         labels: {
-          color: "#4e636a",
+          color: theme === "dark" ? "#ddd" : "#4e636a",
           font: { family: "Poppins", size: 11 },
           padding: 14,
           callback: (legendItem, legendData) => {
@@ -317,11 +330,14 @@ export default function Insights({
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
+      chartValues: {
+        color: theme === "dark" ? "#fff" : "#4e636a",
+      },
       legend: {
         position: "right",
         align: "center",
         labels: {
-          color: "#4e636a",
+          color: theme === "dark" ? "#ddd" : "#4e636a",
           font: { family: "Poppins", size: 11 },
           padding: 12,
           callback: (legendItem, legendData) => {
@@ -357,7 +373,7 @@ export default function Insights({
         stacked: false,
         offset: true,
         ticks: {
-          color: "#71858a",
+          color: theme === "dark" ? "#bbb" : "#71858a",
           font: { family: "Poppins", size: 10 },
           maxRotation: 45,
         },
@@ -369,10 +385,10 @@ export default function Insights({
         grace: "15%",
         ticks: {
           precision: 0,
-          color: "#71858a",
+          color: theme === "dark" ? "#bbb" : "#71858a",
           font: { family: "Poppins", size: 10 },
         },
-        grid: { color: "#edf3f2" },
+        grid: { color: theme === "dark" ? "#353535" : "#edf3f2" },
       },
     },
   };
@@ -413,7 +429,7 @@ export default function Insights({
   };
 
   return (
-    <div className="insights-page-modern poppins-regular">
+    <div className={`insights-page-modern poppins-regular${theme === "dark" ? " dark" : ""}`}>
       <div className="page-container">
         <SideMenu
           user={user}

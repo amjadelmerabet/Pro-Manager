@@ -4,6 +4,11 @@
   color: #243b43;
 }
 
+.insights-page-modern.dark {
+  background: rgb(25, 25, 25);
+  color: rgb(225, 225, 225);
+}
+
 .insights-page-modern .page-container {
   display: flex;
   min-height: 100vh;
@@ -79,6 +84,12 @@
   box-shadow: 0 4px 12px rgba(2, 57, 74, 0.08);
 }
 
+.insights-page-modern.dark .chart-card {
+  border-color: rgb(70, 70, 70);
+  background: rgb(35, 35, 35);
+  box-shadow: 0 4px 12px rgba(245, 245, 245, 0.08);
+}
+
 .chart-card-header {
   display: flex;
   align-items: flex-start;
@@ -93,9 +104,18 @@
   font-size: 14px;
 }
 
+.insights-page-modern.dark .chart-card-header h3 {
+  color: rgb(225, 225, 225);
+}
+
 .chart-card-header span {
   color: #71858a;
   font-size: 11px;
+}
+
+.insights-page-modern.dark .chart-card-header span,
+.insights-page-modern.dark .chart-control {
+  color: rgb(180, 180, 180);
 }
 
 .chart-selects {
@@ -132,6 +152,22 @@
 .chart-select:focus {
   outline: 2px solid rgba(137, 210, 220, 0.55);
   outline-offset: 1px;
+}
+
+.insights-page-modern.dark .section-heading h2,
+.insights-page-modern.dark .insights-header h1 {
+  color: rgb(225, 225, 225);
+}
+
+.insights-page-modern.dark .section-heading span,
+.insights-page-modern.dark .insights-loading {
+  color: rgb(180, 180, 180);
+}
+
+.insights-page-modern.dark .chart-select {
+  border-color: rgb(90, 130, 140);
+  background: rgb(45, 45, 45);
+  color: rgb(225, 225, 225);
 }
 
 .pie-chart,

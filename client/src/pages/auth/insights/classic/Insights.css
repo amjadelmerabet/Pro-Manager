@@ -68,6 +68,15 @@
   box-shadow: 2px 2px 4px rgba(245, 245, 245, 0.25);
 }
 
+.insights-page.dark .chart-card-header h3 {
+  color: rgb(225, 225, 225);
+}
+
+.insights-page.dark .chart-card-header span,
+.insights-page.dark .chart-control {
+  color: rgb(180, 180, 180);
+}
+
 .chart-card-header {
   display: flex;
   align-items: flex-start;

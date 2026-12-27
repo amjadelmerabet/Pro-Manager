@@ -49,8 +49,9 @@ const chartValuePlugin = {
           context.fillText(String(value), position.x, position.y);
         } else {
           const position = element.tooltipPosition();
-          context.fillStyle =
-            chartType === "line" ? dataset.borderColor : "#42545a";
+          const chartValueColor =
+            chart.options.plugins?.chartValues?.color;
+          context.fillStyle = chartValueColor || "#42545a";
           context.textBaseline = "bottom";
           const labelY = Math.max(
             chart.chartArea.top + 12,
@@ -148,6 +149,9 @@ export default function Insights({
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
+      chartValues: {
+        color: theme === "dark" ? "#fff" : "#42545a",
+      },
       legend: {
         position: "right",
         align: "center",
@@ -323,6 +327,9 @@ export default function Insights({
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
+      chartValues: {
+        color: theme === "dark" ? "#fff" : "#42545a",
+      },
       legend: {
         display: true,
         position: "right",
