@@ -3,7 +3,7 @@ import fetchUserWorkspaceUtil from "./utils/fetchUserWorkspaceUtil";
 import getNewAccessTokenUtil from "./utils/getNewAccessTokenUtil";
 import AuthHeader from "../../components/AuthHeader";
 import { IconContext } from "react-icons";
-import { TbCube, TbCube3dSphere } from "react-icons/tb";
+import { TbCube, TbCube3dSphere, TbSquareCheck } from "react-icons/tb";
 import updatedMessageUtil from "../../../../utils/updatedMessageUtil";
 
 import "./Workspace.css";
@@ -308,7 +308,7 @@ export default function Workspace({
                     color:
                       theme === "light" || !theme
                         ? "var(--primary-color)"
-                        : "var(--primary-color-dark)",
+                        : "#90e0ef",
                     fontSize: "28px",
                   },
                 }}
@@ -373,6 +373,9 @@ export default function Workspace({
         <div className="workspace-details poppins-regular">
           <div className="projects-section">
             <div className="heading">
+              <span className="section-icon" aria-hidden="true">
+                <TbCube />
+              </span>
               <h2 className="section-title projects">Projects</h2>
               <span className="total poppins-semibold">
                 {workspaceStats.projects.total}
@@ -419,6 +422,9 @@ export default function Workspace({
           </div>
           <div className="tasks-section">
             <div className="heading">
+              <span className="section-icon" aria-hidden="true">
+                <TbSquareCheck />
+              </span>
               <h2 className="section-title tasks">Tasks</h2>
               <span className="total poppins-semibold">
                 {workspaceStats.tasks.total}
