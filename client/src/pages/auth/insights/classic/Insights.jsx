@@ -92,6 +92,12 @@ export default function Insights({
   const [taskBarPeriod, setTaskBarPeriod] = useState("date");
   const [projectBarType, setProjectBarType] = useState("column");
   const [taskBarType, setTaskBarType] = useState("column");
+  const [projectUpdateBy, setProjectUpdateBy] = useState("total");
+  const [taskUpdateBy, setTaskUpdateBy] = useState("total");
+  const [projectUpdatePeriod, setProjectUpdatePeriod] = useState("date");
+  const [taskUpdatePeriod, setTaskUpdatePeriod] = useState("date");
+  const [projectUpdateType, setProjectUpdateType] = useState("column");
+  const [taskUpdateType, setTaskUpdateType] = useState("column");
   const [theme, setTheme] = useState("");
   const [globalSearch, setGlobalSearch] = useState("");
 
@@ -211,10 +217,13 @@ export default function Insights({
           ],
         };
 
-  const makeBarData = (items, groupBy, period, recordType) => {
+  const makeBarData = (items, groupBy, period, recordType, dateField = "created") => {
     const monthMap = new Map();
     items.forEach((item) => {
-      const date = new Date(item.created_on || item.createdOn || item.created_at);
+      const date =
+        dateField === "updated"
+          ? new Date(item.updated_on || item.updatedOn || item.updated_at)
+          : new Date(item.created_on || item.createdOn || item.created_at);
       if (Number.isNaN(date.getTime())) return;
       const year = date.getFullYear();
       const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -322,6 +331,14 @@ export default function Insights({
     () => makeBarData(tasks, taskBarBy, taskBarPeriod, "task"),
     [tasks, taskBarBy, taskBarPeriod],
   );
+  const projectUpdateData = useMemo(
+    () => makeBarData(projects, projectUpdateBy, projectUpdatePeriod, "project", "updated"),
+    [projects, projectUpdateBy, projectUpdatePeriod],
+  );
+  const taskUpdateData = useMemo(
+    () => makeBarData(tasks, taskUpdateBy, taskUpdatePeriod, "task", "updated"),
+    [tasks, taskUpdateBy, taskUpdatePeriod],
+  );
 
   const barOptions = {
     responsive: true,
@@ -412,6 +429,28 @@ export default function Insights({
       x: {
         ...taskBarOptions.scales.x,
         offset: taskBarData.labels.length === 1,
+      },
+    },
+  };
+
+  const projectUpdateLineOptions = {
+    ...barOptions,
+    scales: {
+      ...barOptions.scales,
+      x: {
+        ...barOptions.scales.x,
+        offset: projectUpdateData.labels.length === 1,
+      },
+    },
+  };
+
+  const taskUpdateLineOptions = {
+    ...taskBarOptions,
+    scales: {
+      ...taskBarOptions.scales,
+      x: {
+        ...taskBarOptions.scales.x,
+        offset: taskUpdateData.labels.length === 1,
       },
     },
   };
@@ -651,6 +690,87 @@ export default function Insights({
                       <Line data={taskBarData} options={taskLineOptions} />
                     ) : (
                       <Bar data={taskBarData} options={taskBarOptions} />
+                    )}
+                  </div>
+                </article>
+              </div>
+            </section>
+            <section className="insights-section">
+              <h2 className="poppins-semibold">Update activity</h2>
+              <div className="bar-grid">
+                <article className="chart-card">
+                  <div className="chart-card-header">
+                    <div>
+                      <h3 className="poppins-semibold">Projects updated over time</h3>
+                      <span className="poppins-medium">
+                        {projects.length} total ·{" "}
+                        {projectUpdatePeriod === "date" ? "By date" : projectUpdatePeriod === "year" ? "By year" : "By month"}
+                      </span>
+                    </div>
+                    <div className="chart-selects">
+                      <label className="chart-control">
+                        <span>Chart type</span>
+                        <select className="chart-select poppins-medium" value={projectUpdateType} onChange={(event) => setProjectUpdateType(event.target.value)}>
+                          <option value="column">Column</option><option value="line">Line</option>
+                        </select>
+                      </label>
+                      <label className="chart-control">
+                        <span>Trend by</span>
+                        <select className="chart-select poppins-medium" value={projectUpdatePeriod} onChange={(event) => setProjectUpdatePeriod(event.target.value)}>
+                          <option value="date">Date</option><option value="month">Month</option><option value="year">Year</option>
+                        </select>
+                      </label>
+                      <label className="chart-control">
+                        <span>Group by</span>
+                        <select className="chart-select poppins-medium" value={projectUpdateBy} onChange={(event) => setProjectUpdateBy(event.target.value)}>
+                          <option value="total">All projects</option><option value="state">By state</option>
+                        </select>
+                      </label>
+                    </div>
+                  </div>
+                  <div className="bar-chart">
+                    {projectUpdateType === "line" ? (
+                      <Line data={projectUpdateData} options={projectUpdateLineOptions} />
+                    ) : (
+                      <Bar data={projectUpdateData} options={barOptions} />
+                    )}
+                  </div>
+                </article>
+                <article className="chart-card">
+                  <div className="chart-card-header">
+                    <div>
+                      <h3 className="poppins-semibold">Tasks updated over time</h3>
+                      <span className="poppins-medium">
+                        {tasks.length} total ·{" "}
+                        {taskUpdatePeriod === "date" ? "By date" : taskUpdatePeriod === "year" ? "By year" : "By month"}
+                      </span>
+                    </div>
+                    <div className="chart-selects">
+                      <label className="chart-control">
+                        <span>Chart type</span>
+                        <select className="chart-select poppins-medium" value={taskUpdateType} onChange={(event) => setTaskUpdateType(event.target.value)}>
+                          <option value="column">Column</option><option value="line">Line</option>
+                        </select>
+                      </label>
+                      <label className="chart-control">
+                        <span>Trend by</span>
+                        <select className="chart-select poppins-medium" value={taskUpdatePeriod} onChange={(event) => setTaskUpdatePeriod(event.target.value)}>
+                          <option value="date">Date</option><option value="month">Month</option><option value="year">Year</option>
+                        </select>
+                      </label>
+                      <label className="chart-control">
+                        <span>Group by</span>
+                        <select className="chart-select poppins-medium" value={taskUpdateBy} onChange={(event) => setTaskUpdateBy(event.target.value)}>
+                          <option value="total">All tasks</option><option value="state">By state</option><option value="priority">By priority</option>
+                        </select>
+                      </label>
+                    </div>
+                  </div>
+                  <div className="bar-chart">
+                    {taskUpdateType === "line" ? (
+                      <Line data={taskUpdateData} options={taskUpdateLineOptions} />
+                    ) : (
+                      <Bar data={taskUpdateData} options={taskBarOptions} />
                     )}
                   </div>
                 </article>
