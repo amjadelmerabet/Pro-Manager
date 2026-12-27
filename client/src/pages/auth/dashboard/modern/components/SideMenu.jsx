@@ -198,6 +198,11 @@ export default function SideMenu({
                 Tasks
               </Link>
             </li>
+            <li className="section-menu-item">
+              <Link to={`/auth/${user}/modern/workspace/${workspace}/insights`}>
+                Insights
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="section">

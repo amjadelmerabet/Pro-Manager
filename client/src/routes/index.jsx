@@ -14,11 +14,13 @@ import ClassicDashboardRoute from "./auth/classic/DashboardRoute";
 import ProfileRoute from "./auth/classic/ProfileRoute";
 import ClassicProjectsRoute from "./auth/classic/ProjectsRoute";
 import ClassicTasksRoute from "./auth/classic/TasksRoute";
+import ClassicInsightsRoute from "./auth/classic/InsightsRoute";
 import SingleProjectRoute from "./auth/classic/SingleProjectRoute";
 import ClassicSingleTaskRoute from "./auth/classic/SingleTaskRoute";
 import ModernDashboardRoute from "./auth/modern/DashboardRoute";
 import ModernProjectsRoute from "./auth/modern/ProjectsRoute";
 import ModernTasksRoute from "./auth/modern/TasksRoute";
+import ModernInsightsRoute from "./auth/modern/InsightsRoute";
 import ModernSingleTaskRoute from "./auth/modern/SingleTaskRoute";
 import ModernSingleProjectRoute from "./auth/modern/SingleProjectRoute";
 import GetStartedRoute from "./auth/classic/GetStartedRoute";
@@ -41,7 +43,9 @@ export {
   PricingRoute,
   ContactRoute,
   ClassicTasksRoute,
+  ClassicInsightsRoute,
   ModernTasksRoute,
+  ModernInsightsRoute,
   SignUpRoute,
   SingleProjectRoute,
   ClassicSingleTaskRoute,

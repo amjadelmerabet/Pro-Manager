@@ -24,7 +24,9 @@ import {
   ModernSingleTaskRoute,
   ModernSingleProjectRoute,
   ClassicTasksRoute,
+  ClassicInsightsRoute,
   ModernTasksRoute,
+  ModernInsightsRoute,
   WrongRoute,
   GetStartedRoute,
   ClassicWorkspacesRoute,
@@ -237,6 +239,19 @@ function App() {
                       }
                     />
                     <Route
+                      path="insights"
+                      element={
+                        <ModernInsightsRoute
+                          isAuthenticated={userAuthenticated}
+                          setAuthentication={setUserAuthenticated}
+                          setPreviewModernUI={setPreviewModernUI}
+                          newUser={newUser}
+                          checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
+                        />
+                      }
+                    />
+                    <Route
                       path="workspace/:id"
                       element={
                         <ModernSingleWorkspaceRoute
@@ -329,6 +344,19 @@ function App() {
                       path="tasks"
                       element={
                         <ClassicTasksRoute
+                          isAuthenticated={userAuthenticated}
+                          setAuthentication={setUserAuthenticated}
+                          setPreviewModernUI={setPreviewModernUI}
+                          newUser={newUser}
+                          checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
+                        />
+                      }
+                    />
+                    <Route
+                      path="insights"
+                      element={
+                        <ClassicInsightsRoute
                           isAuthenticated={userAuthenticated}
                           setAuthentication={setUserAuthenticated}
                           setPreviewModernUI={setPreviewModernUI}
