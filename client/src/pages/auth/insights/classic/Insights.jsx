@@ -323,7 +323,7 @@ export default function Insights({
         labels: labelText,
         datasets: [
           {
-            label: "Created",
+            label: dateField === "updated" ? "Updated" : "Created",
             data: labels.map((key) => monthMap.get(key).total || 0),
             backgroundColor: "#0077b6",
             borderRadius: 4,

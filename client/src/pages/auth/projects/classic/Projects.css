@@ -1243,3 +1243,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.projects-page.dark .section-header .page-buttons .select-view > .selected {
+  color: #d9fbff;
+  background: rgba(0, 119, 182, 0.34);
+  border-color: #90e0ef;
+  box-shadow: 0 0 0 2px rgba(144, 224, 239, 0.18);
+}

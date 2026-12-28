@@ -216,8 +216,7 @@ export default function SectionHeader(props) {
         </div>
         <div
           className={
-            "select-view" +
-            (props.page === "workspaces" ? " feature-disabled" : "")
+            "select-view"
           }
         >
           <button
@@ -225,7 +224,6 @@ export default function SectionHeader(props) {
               "list-view" + (props.selectedView == "list" ? " selected" : "")
             }
             onClick={() => setListView()}
-            disabled={props.page === "workspaces"}
           >
             <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
               <PiListBold />
@@ -236,7 +234,6 @@ export default function SectionHeader(props) {
               "grid-view" + (props.selectedView == "grid" ? " selected" : "")
             }
             onClick={() => setGridView()}
-            disabled={props.page === "workspaces"}
           >
             <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
               <HiViewGrid />
