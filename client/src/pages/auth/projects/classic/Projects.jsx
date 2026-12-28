@@ -34,6 +34,8 @@ export default function ProjectsPage({
   setCheckingNewUserDone,
 }) {
   const [projects, setProjects] = useState([]);
+  const [projectPage, setProjectPage] = useState(0);
+  const [kanbanPages, setKanbanPages] = useState({ 1: 0, 2: 0, 3: 0 });
   const [newProject, setNewProject] = useState({});
   const [createProject, setCreateProject] = useState(0);
   const [newProjectPopupDisplay, setNewProjectPopupDisplay] = useState({
@@ -192,6 +194,19 @@ export default function ProjectsPage({
   }, [applySort, projects]);
 
   useEffect(() => {
+    setProjectPage(0);
+    setKanbanPages({ 1: 0, 2: 0, 3: 0 });
+  }, [
+    projects,
+    sortedList,
+    filteredList,
+    search,
+    applyFilters,
+    applySort,
+    selectedView,
+  ]);
+
+  useEffect(() => {
     if (Object.keys(newProject).length > 0 && createProject > 0) {
       createProjectUtil(
         tokenValidated,
@@ -335,6 +350,92 @@ export default function ProjectsPage({
     globalSearch,
   );
 
+  const projectPageSize = selectedView === "list" ? 7 : 15;
+  const kanbanPageSize = 4;
+  const projectSource =
+    search === "" && applyFilters === 0
+      ? applySort === 0
+        ? projects
+        : sortedList
+      : filteredList;
+  const ownedProjects = projectSource.filter(
+    (project) => project.owner === userId,
+  );
+  const projectPageCount = Math.max(
+    1,
+    Math.ceil(ownedProjects.length / projectPageSize),
+  );
+  const visibleProjects = ownedProjects.slice(
+    projectPage * projectPageSize,
+    (projectPage + 1) * projectPageSize,
+  );
+  const kanbanSource = applySort === 0 ? projects : sortedList;
+  const kanbanProjectsByState = {
+    1: kanbanSource.filter((project) => project.state === 1),
+    2: kanbanSource.filter((project) => project.state === 2),
+    3: kanbanSource.filter((project) => project.state === 3),
+  };
+  const visibleKanbanProjects = {
+    1: kanbanProjectsByState[1].slice(
+      kanbanPages[1] * kanbanPageSize,
+      (kanbanPages[1] + 1) * kanbanPageSize,
+    ),
+    2: kanbanProjectsByState[2].slice(
+      kanbanPages[2] * kanbanPageSize,
+      (kanbanPages[2] + 1) * kanbanPageSize,
+    ),
+    3: kanbanProjectsByState[3].slice(
+      kanbanPages[3] * kanbanPageSize,
+      (kanbanPages[3] + 1) * kanbanPageSize,
+    ),
+  };
+  const kanbanPageCounts = {
+    1: Math.max(
+      1,
+      Math.ceil(kanbanProjectsByState[1].length / kanbanPageSize),
+    ),
+    2: Math.max(
+      1,
+      Math.ceil(kanbanProjectsByState[2].length / kanbanPageSize),
+    ),
+    3: Math.max(
+      1,
+      Math.ceil(kanbanProjectsByState[3].length / kanbanPageSize),
+    ),
+  };
+
+  const changeKanbanPage = (state, page) => {
+    setKanbanPages((currentPages) => ({ ...currentPages, [state]: page }));
+  };
+
+  const renderPagination = (page, pageCount, changePage, label) => (
+    <div className="projects-pagination poppins-regular">
+      <span className="pagination-status">
+        Page {page + 1} of {pageCount}
+      </span>
+      <div className="pagination-controls">
+        <button
+          type="button"
+          className="pagination-button"
+          disabled={page === 0}
+          onClick={() => changePage(page - 1)}
+          aria-label={`Show previous ${label}`}
+        >
+          Previous
+        </button>
+        <button
+          type="button"
+          className="pagination-button"
+          disabled={page >= pageCount - 1}
+          onClick={() => changePage(page + 1)}
+          aria-label={`Show next ${label}`}
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
+
   const closeGlobalSearch = () => {
     setGlobalSearchClosed(true);
     setGlobalSearchInputFocus(false);
@@ -421,9 +522,7 @@ export default function ProjectsPage({
                 </div>
                 <div className="projects-cards">
                   {applySort === 0
-                    ? projects
-                        .filter((project) => project.state === 1)
-                        .map((project) => {
+                    ? visibleKanbanProjects[1].map((project) => {
                           let updated = new Date(project.updated_on);
                           let updatedStatus = updatedMessageUtil(updated);
                           return (
@@ -445,9 +544,7 @@ export default function ProjectsPage({
                             />
                           );
                         })
-                    : sortedList
-                        .filter((project) => project.state === 1)
-                        .map((project) => {
+                    : visibleKanbanProjects[1].map((project) => {
                           let updated = new Date(project.updated_on);
                           let updatedStatus = updatedMessageUtil(updated);
                           return (
@@ -470,6 +567,14 @@ export default function ProjectsPage({
                           );
                         })}
                 </div>
+                {projectsFetched
+                  ? renderPagination(
+                      kanbanPages[1],
+                      kanbanPageCounts[1],
+                      (page) => changeKanbanPage(1, page),
+                      "not started projects",
+                    )
+                  : null}
               </div>
               <div className="kanban-column">
                 <div className="kanban-header poppins-semibold in-progress">
@@ -478,9 +583,7 @@ export default function ProjectsPage({
                 </div>
                 <div className="projects-cards">
                   {applySort === 0
-                    ? projects
-                        .filter((project) => project.state === 2)
-                        .map((project) => {
+                    ? visibleKanbanProjects[2].map((project) => {
                           let updated = new Date(project.updated_on);
                           let updatedStatus = updatedMessageUtil(updated);
                           return (
@@ -502,9 +605,7 @@ export default function ProjectsPage({
                             />
                           );
                         })
-                    : sortedList
-                        .filter((project) => project.state === 2)
-                        .map((project) => {
+                    : visibleKanbanProjects[2].map((project) => {
                           let updated = new Date(project.updated_on);
                           let updatedStatus = updatedMessageUtil(updated);
                           return (
@@ -527,6 +628,14 @@ export default function ProjectsPage({
                           );
                         })}
                 </div>
+                {projectsFetched
+                  ? renderPagination(
+                      kanbanPages[2],
+                      kanbanPageCounts[2],
+                      (page) => changeKanbanPage(2, page),
+                      "in progress projects",
+                    )
+                  : null}
               </div>
               <div className="kanban-column">
                 <div className="kanban-header poppins-semibold completed">
@@ -535,9 +644,7 @@ export default function ProjectsPage({
                 </div>
                 <div className="projects-cards">
                   {applySort === 0
-                    ? projects
-                        .filter((project) => project.state === 3)
-                        .map((project) => {
+                    ? visibleKanbanProjects[3].map((project) => {
                           let updated = new Date(project.updated_on);
                           let updatedStatus = updatedMessageUtil(updated);
                           return (
@@ -559,9 +666,7 @@ export default function ProjectsPage({
                             />
                           );
                         })
-                    : sortedList
-                        .filter((project) => project.state === 3)
-                        .map((project) => {
+                    : visibleKanbanProjects[3].map((project) => {
                           let updated = new Date(project.updated_on);
                           let updatedStatus = updatedMessageUtil(updated);
                           return (
@@ -584,11 +689,19 @@ export default function ProjectsPage({
                           );
                         })}
                 </div>
+                {projectsFetched
+                  ? renderPagination(
+                      kanbanPages[3],
+                      kanbanPageCounts[3],
+                      (page) => changeKanbanPage(3, page),
+                      "completed projects",
+                    )
+                  : null}
               </div>
             </div>
           ) : search === "" && applyFilters === 0 ? (
             applySort === 0 ? (
-              projects.map((project) => {
+              visibleProjects.map((project) => {
                 if (project.owner === userId) {
                   const updated = new Date(project.updated_on);
                   let updatedStatus = updatedMessageUtil(updated);
@@ -642,7 +755,7 @@ export default function ProjectsPage({
                 }
               })
             ) : (
-              sortedList.map((project) => {
+              visibleProjects.map((project) => {
                 if (project.owner === userId) {
                   const updated = new Date(project.updated_on);
                   let updatedStatus = updatedMessageUtil(updated);
@@ -672,6 +785,7 @@ export default function ProjectsPage({
                           key={project.project_id}
                           project={project}
                           user={user}
+                          userId={userId}
                           openProjectClass={openProjectClass}
                           openProject={openProject}
                           startProject={startProject}
@@ -696,7 +810,7 @@ export default function ProjectsPage({
               })
             )
           ) : (
-            filteredList.map((project) => {
+            visibleProjects.map((project) => {
               if (project.owner === userId) {
                 const updated = new Date(project.updated_on);
                 let updatedStatus = updatedMessageUtil(updated);
@@ -726,6 +840,7 @@ export default function ProjectsPage({
                         key={project.project_id}
                         project={project}
                         user={user}
+                        userId={userId}
                         openProjectClass={openProjectClass}
                         openProject={openProject}
                         startProject={startProject}
@@ -756,6 +871,14 @@ export default function ProjectsPage({
           ) : (
             ""
           )}
+          {selectedView !== "kanban" && projectsFetched
+            ? renderPagination(
+                projectPage,
+                projectPageCount,
+                setProjectPage,
+                "projects",
+              )
+            : null}
         </div>
         {myProjects === 0 ? (
           <div className="no-projects">

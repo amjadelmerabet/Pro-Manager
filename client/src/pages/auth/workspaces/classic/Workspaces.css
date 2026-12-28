@@ -41,12 +41,12 @@
 }
 
 .workspaces-page .section-header .page-buttons > .actions > .create-new {
-  padding: 10px 16px;
+  padding: 8px 12px;
   color: white;
   background: var(--primary-color);
   border: 0;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: 11px;
   cursor: pointer;
   transition: background-color 160ms ease, transform 160ms ease;
 }
@@ -275,19 +275,38 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  display: none;
+  display: flex;
   justify-content: center;
   align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: bottom;
   border-radius: 16px;
-  background: rgba(244, 248, 251, 0.65);
+  background: linear-gradient(
+    to top,
+    rgba(0, 119, 182, 0.38) 0%,
+    rgba(0, 119, 182, 0.16) 42%,
+    rgba(0, 119, 182, 0.01) 100%
+  );
+  transition: opacity 240ms ease, visibility 240ms ease, transform 320ms ease;
 }
 
 .workspaces-page.dark .workspaces .workspace > .open-workspace {
-  background: rgba(25, 32, 37, 0.68);
+  background: linear-gradient(
+    to top,
+    rgba(3, 77, 117, 0.46) 0%,
+    rgba(3, 77, 117, 0.21) 42%,
+    rgba(3, 77, 117, 0.02) 100%
+  );
 }
 
 .workspaces-page .workspaces .workspace:hover > .open-workspace {
-  display: flex;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: scaleY(1);
 }
 
 .workspaces-page .workspaces .workspace > .open-workspace > button {

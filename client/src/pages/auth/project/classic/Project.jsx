@@ -653,6 +653,7 @@ export default function Project({
           setAuthentication={setAuthentication}
           setPreviewModernUI={setPreviewModernUI}
           setCheckingNewUserDone={setCheckingNewUserDone}
+          theme={theme}
         />
       </div>
       <div className="container">

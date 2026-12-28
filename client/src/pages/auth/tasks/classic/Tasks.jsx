@@ -499,6 +499,8 @@ export default function TasksPage({
                                   <KanbanCardTask
                                     key={task.task_id}
                                     task={task}
+                                    projects={projects}
+                                    projectsFetched={projectsFetched}
                                     openTaskClass={openTaskClass}
                                     openTask={openTask}
                                     hoverOverTask={hoverOverTask}
@@ -527,6 +529,8 @@ export default function TasksPage({
                                 return (
                                   <KanbanCardTask
                                     task={task}
+                                    projects={projects}
+                                    projectsFetched={projectsFetched}
                                     openTaskClass={openTaskClass}
                                     openTask={openTask}
                                     hoverOverTask={hoverOverTask}
@@ -554,6 +558,8 @@ export default function TasksPage({
                               return (
                                 <KanbanCardTask
                                   task={task}
+                                  projects={projects}
+                                  projectsFetched={projectsFetched}
                                   openTaskClass={openTaskClass}
                                   openTask={openTask}
                                   hoverOverTask={hoverOverTask}
@@ -603,6 +609,8 @@ export default function TasksPage({
                       <GridTaskItem
                         key={task.task_id}
                         task={task}
+                        projects={projects}
+                        projectsFetched={projectsFetched}
                         openTaskClass={openTaskClass}
                         openTask={openTask}
                         hoverOverTask={hoverOverTask}
@@ -647,6 +655,8 @@ export default function TasksPage({
                       <GridTaskItem
                         key={task.task_id}
                         task={task}
+                        projects={projects}
+                        projectsFetched={projectsFetched}
                         openTaskClass={openTaskClass}
                         openTask={openTask}
                         hoverOverTask={hoverOverTask}
@@ -692,6 +702,8 @@ export default function TasksPage({
                     <GridTaskItem
                       key={task.task_id}
                       task={task}
+                      projects={projects}
+                      projectsFetched={projectsFetched}
                       openTaskClass={openTaskClass}
                       openTask={openTask}
                       hoverOverTask={hoverOverTask}

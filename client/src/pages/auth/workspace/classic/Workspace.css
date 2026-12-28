@@ -107,11 +107,15 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 9px 14px;
+  min-height: 32px;
+  padding: 5px 12px;
   color: #187653;
   background: rgba(45, 200, 120, 0.12);
   border: 1px solid rgba(45, 200, 120, 0.22);
   border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.2;
+  box-sizing: border-box;
   cursor: pointer;
   transition: background 160ms ease, transform 160ms ease;
 }
