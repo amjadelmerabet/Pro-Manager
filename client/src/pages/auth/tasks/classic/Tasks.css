@@ -2650,6 +2650,68 @@
   border-color: #216888;
 }
 
+.tasks-page .tasks-pagination {
+  grid-column: 1 / -1;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 14px 2px 0;
+  color: #6d7f8a;
+  border-top: 1px solid rgba(0, 119, 182, 0.12);
+  font-size: 11px;
+}
+
+.tasks-page.dark .tasks-pagination {
+  color: #a9b9c2;
+  border-color: rgba(144, 224, 239, 0.12);
+}
+
+.tasks-page .tasks-pagination .pagination-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.tasks-page .tasks-pagination .pagination-button {
+  padding: 7px 11px;
+  color: var(--primary-color);
+  background: rgba(0, 119, 182, 0.06);
+  border: 1px solid rgba(0, 119, 182, 0.14);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.tasks-page.dark .tasks-pagination .pagination-button {
+  color: #90e0ef;
+  background: rgba(144, 224, 239, 0.06);
+  border-color: rgba(144, 224, 239, 0.14);
+}
+
+.tasks-page .tasks-pagination .pagination-button:not(:disabled):hover {
+  background: rgba(0, 119, 182, 0.12);
+  border-color: rgba(0, 119, 182, 0.32);
+}
+
+.tasks-page .tasks-pagination .pagination-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tasks-page .tasks.list > .tasks-pagination {
+  flex: 0 0 100%;
+}
+
+.tasks-page .kanban-column > .kanban-pagination {
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
 .tasks-page .tasks .kanban-board .kanban-column > .column-header .tasks-count {
   background: rgba(255, 255, 255, .94);
   color: #344651;

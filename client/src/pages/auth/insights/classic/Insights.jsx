@@ -72,6 +72,8 @@ ChartJS.register(chartValuePlugin);
 const stateLabels = ["Not started", "In progress", "Completed"];
 const taskStateLabels = ["To do", "Doing", "Done"];
 const priorityLabels = ["High", "Medium", "Low"];
+const stateColors = ["#f52d50", "#ff7d50", "#2dc878"];
+const priorityColors = ["#f52d50", "#ffa041", "#2da0e1"];
 
 export default function Insights({
   user,
@@ -150,6 +152,52 @@ export default function Insights({
     () => countBy(tasks, "priority"),
     [tasks],
   );
+  const projectArchivedCount = projects.filter(
+    (project) => project.active === false,
+  ).length;
+  const taskArchivedCount = tasks.filter((task) => task.active === false).length;
+  const totalRecords = projects.length + tasks.length;
+  const archivedCount = projectArchivedCount + taskArchivedCount;
+  const toPercent = (count, total) =>
+    total > 0 ? Math.round((count / total) * 100) : 0;
+  const overviewStats = [
+    {
+      label: "Projects",
+      value: projects.length,
+      detail: `${toPercent(projectStateCounts[2], projects.length)}% completed`,
+      tone: "blue",
+    },
+    {
+      label: "Tasks",
+      value: tasks.length,
+      detail: `${toPercent(taskStateCounts[2], tasks.length)}% completed`,
+      tone: "teal",
+    },
+    {
+      label: "In progress",
+      value: projectStateCounts[1] + taskStateCounts[1],
+      detail: `${toPercent(
+        projectStateCounts[1] + taskStateCounts[1],
+        totalRecords,
+      )}% of all work`,
+      tone: "orange",
+    },
+    {
+      label: "Completed",
+      value: projectStateCounts[2] + taskStateCounts[2],
+      detail: `${toPercent(
+        projectStateCounts[2] + taskStateCounts[2],
+        totalRecords,
+      )}% of all work`,
+      tone: "green",
+    },
+    {
+      label: "Archived",
+      value: archivedCount,
+      detail: `${toPercent(archivedCount, totalRecords)}% of all work`,
+      tone: "archived",
+    },
+  ];
 
   const pieOptions = {
     responsive: true,
@@ -185,7 +233,7 @@ export default function Insights({
     datasets: [
       {
         data: projectStateCounts,
-        backgroundColor: ["#f52d50", "#f5782d", "#2dc878"],
+        backgroundColor: stateColors,
         borderColor: theme === "dark" ? "#232323" : "#fff",
         borderWidth: 3,
       },
@@ -199,7 +247,7 @@ export default function Insights({
           datasets: [
             {
               data: taskPriorityCounts,
-              backgroundColor: ["#f52d50", "#f5782d", "#90e0ef"],
+              backgroundColor: priorityColors,
               borderColor: theme === "dark" ? "#232323" : "#fff",
               borderWidth: 3,
             },
@@ -210,7 +258,7 @@ export default function Insights({
           datasets: [
             {
               data: taskStateCounts,
-              backgroundColor: ["#f52d50", "#f5782d", "#2dc878"],
+              backgroundColor: stateColors,
               borderColor: theme === "dark" ? "#232323" : "#fff",
               borderWidth: 3,
             },
@@ -291,8 +339,8 @@ export default function Insights({
 
     const colors =
       groupBy === "priority"
-        ? ["#f52d50", "#f5782d", "#90e0ef"]
-        : ["#f52d50", "#f5782d", "#2dc878"];
+        ? priorityColors
+        : stateColors;
     const names =
       groupBy === "priority"
         ? priorityLabels
@@ -482,15 +530,38 @@ export default function Insights({
       </div>
       <main className="container insights-container">
         <header className="insights-title">
-          <h2 className="poppins-bold">Insights</h2>
+          <div>
+            <span className="insights-eyebrow poppins-semibold">
+              Workspace overview
+            </span>
+            <h1 className="poppins-bold">Insights</h1>
+            <p className="poppins-regular">
+              Track project and task activity across your workspace.
+            </p>
+          </div>
         </header>
 
         {loading ? (
           <div className="insights-loading poppins-medium">Loading insights...</div>
         ) : (
           <>
+            <section className="insights-overview" aria-label="Workspace summary">
+              {overviewStats.map((stat) => (
+                <article
+                  className={`overview-card ${stat.tone}`}
+                  key={stat.label}
+                >
+                  <span className="overview-label poppins-medium">{stat.label}</span>
+                  <strong className="overview-value poppins-bold">{stat.value}</strong>
+                  <span className="overview-detail poppins-regular">{stat.detail}</span>
+                </article>
+              ))}
+            </section>
             <section className="insights-section">
-              <h2 className="poppins-semibold">Status overview</h2>
+              <div className="insights-section-heading">
+                <h2 className="poppins-semibold">Status overview</h2>
+                <span className="poppins-regular">A snapshot of current work</span>
+              </div>
               <div className="pie-grid">
                 <article className="chart-card">
                   <div className="chart-card-header">
@@ -567,7 +638,10 @@ export default function Insights({
             </section>
 
             <section className="insights-section">
-              <h2 className="poppins-semibold">Creation activity</h2>
+              <div className="insights-section-heading">
+                <h2 className="poppins-semibold">Creation activity</h2>
+                <span className="poppins-regular">See how work is being added over time</span>
+              </div>
               <div className="bar-grid">
                 <article className="chart-card">
                   <div className="chart-card-header">
@@ -696,7 +770,10 @@ export default function Insights({
               </div>
             </section>
             <section className="insights-section">
-              <h2 className="poppins-semibold">Update activity</h2>
+              <div className="insights-section-heading">
+                <h2 className="poppins-semibold">Update activity</h2>
+                <span className="poppins-regular">Follow changes to projects and tasks</span>
+              </div>
               <div className="bar-grid">
                 <article className="chart-card">
                   <div className="chart-card-header">
