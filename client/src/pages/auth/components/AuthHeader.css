@@ -13,7 +13,7 @@
 
 .auth-header {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) minmax(190px, 260px) auto;
+  grid-template-columns: 376px minmax(0, 1fr) minmax(190px, 260px) auto;
   align-items: center;
   gap: 22px;
   position: relative;
