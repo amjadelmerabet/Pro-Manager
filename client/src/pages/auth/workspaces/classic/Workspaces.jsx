@@ -333,7 +333,7 @@ export default function WorkspacesPage({
                             color:
                               theme === "light"
                                 ? "var(--primary-color)"
-                                : "var(--primary-color-dark)",
+                                : "var(--secondary-color-dark)",
                           },
                         }}
                       >

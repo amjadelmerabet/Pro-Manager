@@ -313,23 +313,28 @@ export default function ProfilePage({
             {selectedModule === "account" ? (
               <div className="module">
                 <h3 className="module-title poppins-semibold">Account</h3>
-                <div className="settings profile-settings">
+                <div
+                  className={
+                    "settings profile-settings" +
+                    (editingProfile ? " editing-profile" : "")
+                  }
+                >
                   <table>
                     <tbody>
                       <tr>
-                        <td className="property poppins-semibold">Username</td>
+                        <td className="property poppins-semibold readonly-property">Username</td>
                         <td className="value poppins-regular readonly">
                           {userObject.username}
                         </td>
                       </tr>
                       <tr>
-                        <td className="property poppins-semibold">
+                        <td className={"property poppins-semibold" + (editingProfile ? " editable-property" : "")}>
                           First name
                         </td>
                         <td
                           className={
                             "value poppins-regular" +
-                            (!editingProfile ? " readonly" : "")
+                            (editingProfile ? " editable" : " readonly")
                           }
                         >
                           {!editingProfile ? (
@@ -351,11 +356,11 @@ export default function ProfilePage({
                         </td>
                       </tr>
                       <tr>
-                        <td className="property poppins-semibold">Last name</td>
+                        <td className={"property poppins-semibold" + (editingProfile ? " editable-property" : "")}>Last name</td>
                         <td
                           className={
                             "value poppins-regular" +
-                            (!editingProfile ? " readonly" : "")
+                            (editingProfile ? " editable" : " readonly")
                           }
                         >
                           {!editingProfile ? (
@@ -377,11 +382,11 @@ export default function ProfilePage({
                         </td>
                       </tr>
                       <tr>
-                        <td className="property poppins-semibold">Email</td>
+                        <td className={"property poppins-semibold" + (editingProfile ? " editable-property" : "")}>Email</td>
                         <td
                           className={
                             "value poppins-regular" +
-                            (!editingProfile ? " readonly" : "")
+                            (editingProfile ? " editable" : " readonly")
                           }
                         >
                           {!editingProfile ? (
@@ -403,13 +408,13 @@ export default function ProfilePage({
                         </td>
                       </tr>
                       <tr>
-                        <td className="property poppins-semibold">Phone</td>
+                        <td className="property poppins-semibold readonly-property">Phone</td>
                         <td className="value poppins-regular readonly">
                           +31 98 06 93 88
                         </td>
                       </tr>
                       <tr>
-                        <td className="property poppins-semibold">Country</td>
+                        <td className="property poppins-semibold readonly-property">Country</td>
                         <td className="value poppins-regular readonly">
                           <div className="text-value">Netherlands</div>
                           <img
@@ -420,7 +425,7 @@ export default function ProfilePage({
                         </td>
                       </tr>
                       <tr>
-                        <td className="property poppins-semibold">City</td>
+                        <td className="property poppins-semibold readonly-property">City</td>
                         <td className="value poppins-regular readonly">
                           Amsterdam
                         </td>

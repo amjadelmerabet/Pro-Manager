@@ -188,7 +188,7 @@
 }
 
 .workspaces-page.dark .workspaces.grid .workspace > .workspace-header > .workspace-icon {
-  color: #90e0ef;
+  color: var(--secondary-color-dark);
   background: rgba(144, 224, 239, 0.12);
 }
 
@@ -283,7 +283,7 @@
   pointer-events: none;
   transform: scaleY(0);
   transform-origin: bottom;
-  border-radius: 16px;
+  border-radius: inherit;
   background: linear-gradient(
     to top,
     rgba(0, 119, 182, 0.38) 0%,

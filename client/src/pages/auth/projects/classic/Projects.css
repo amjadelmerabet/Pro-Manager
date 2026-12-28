@@ -793,7 +793,7 @@
   pointer-events: none;
   transform: scaleY(0);
   transform-origin: bottom;
-  border-radius: 16px;
+  border-radius: inherit;
   background: linear-gradient(
     to top,
     rgba(0, 119, 182, 0.38) 0%,
