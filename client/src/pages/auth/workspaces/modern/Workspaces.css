@@ -67,7 +67,7 @@
   margin: auto;
 }
 
-.workspace-card {
+.workspaces-page-modern .workspace-card {
   display: flex;
   flex-direction: column;
   min-height: 240px;

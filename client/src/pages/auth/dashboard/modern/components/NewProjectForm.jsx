@@ -11,14 +11,20 @@ export default function NewProjectForm({
         "new-project-form poppins-regular" +
         (newProjectFormVisible ? " visible" : "")
       }
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="new-project-title"
     >
       <button
         className="close-form poppins-semibold"
         onClick={() => closeNewProjectForm()}
+        aria-label="Close new project form"
       >
-        Close
+        ×
       </button>
-      <h2 className="form-title poppins-bold">New Project</h2>
+      <h2 id="new-project-title" className="form-title poppins-bold">
+        New Project
+      </h2>
       <div>
         <div className="project-name-section">
           <label
@@ -30,6 +36,7 @@ export default function NewProjectForm({
           <input
             type="text"
             name="project-name"
+            id="project-name"
             className="project-name poppins-regular"
             onChange={(e) =>
               setNewProject({ ...newProject, name: e.target.value })
@@ -46,6 +53,7 @@ export default function NewProjectForm({
           <input
             type="date"
             name="project-deadline"
+            id="project-deadline"
             className="project-deadline poppins-regular"
             onChange={(e) =>
               setNewProject({
@@ -65,6 +73,7 @@ export default function NewProjectForm({
           </label>
           <textarea
             name="project-description"
+            id="project-description"
             className="project-description poppins-regular"
             rows="12"
             onChange={(e) =>

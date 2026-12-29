@@ -12,8 +12,23 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 function updateReportsStats(projects, reportsStats, setReportsStats) {
   let projectsNotStarted = 0,
     projectsInProgress = 0,
-    projectsCompleted = 0;
+    projectsCompleted = 0,
+    projectsOverdue = 0,
+    projectsCloseToDeadline = 0;
+  const now = Date.now();
+  const oneMonthFromNow = new Date();
+  oneMonthFromNow.setMonth(oneMonthFromNow.getMonth() + 1);
+
   projects.forEach((project) => {
+    const deadline = new Date(project.deadline).getTime();
+    if (Number(project.state) !== 3 && Number.isFinite(deadline)) {
+      if (deadline < now) {
+        projectsOverdue++;
+      } else if (deadline <= oneMonthFromNow.getTime()) {
+        projectsCloseToDeadline++;
+      }
+    }
+
     switch (project.state) {
       case 1:
         projectsNotStarted++;
@@ -35,6 +50,8 @@ function updateReportsStats(projects, reportsStats, setReportsStats) {
       notStarted: projectsNotStarted,
       inProgress: projectsInProgress,
       completed: projectsCompleted,
+      overdue: projectsOverdue,
+      closeToDeadline: projectsCloseToDeadline,
     },
   });
 }

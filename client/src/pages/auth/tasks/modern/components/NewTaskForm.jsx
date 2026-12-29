@@ -11,14 +11,23 @@ export default function NewTaskForm({
       className={
         "new-task-form poppins-regular" + (newTaskFormVisible ? " visible" : "")
       }
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tasks-new-task-title"
     >
       <button
         className="close-form poppins-semibold"
         onClick={() => closeNewTaskForm()}
+        aria-label="Close new task form"
       >
-        Close
+        ×
       </button>
-      <h2 className="form-title poppins-bold">New Task</h2>
+      <div className="new-task-heading">
+        <p className="new-task-eyebrow poppins-medium">Add to your workspace</p>
+        <h2 id="tasks-new-task-title" className="form-title poppins-semibold">
+          New task
+        </h2>
+      </div>
       <div>
         <div className="task-name-section">
           <label htmlFor="task-name" className="task-name-label poppins-medium">
@@ -27,6 +36,7 @@ export default function NewTaskForm({
           <input
             type="text"
             name="task-name"
+            id="task-name"
             className="task-name poppins-regular"
             onChange={(e) => setNewTask({ ...newTask, name: e.target.value })}
           />
@@ -40,6 +50,7 @@ export default function NewTaskForm({
           </label>
           <select
             name="task-project"
+            id="task-project"
             className="task-project poppins-regular"
             value={newTask.project || ""}
             onChange={(e) =>
@@ -69,13 +80,14 @@ export default function NewTaskForm({
               <input
                 type="radio"
                 name="task-priority"
+                id="task-priority-high"
                 className="task-priority"
                 value="1"
                 onChange={(e) =>
                   setNewTask({ ...newTask, priority: Number(e.target.value) })
                 }
               />
-              <label htmlFor="task-priority" className="task-priority-label">
+              <label htmlFor="task-priority-high" className="task-priority-label">
                 High
               </label>
             </div>
@@ -83,6 +95,7 @@ export default function NewTaskForm({
               <input
                 type="radio"
                 name="task-priority"
+                id="task-priority-medium"
                 className="task-priority"
                 value="2"
                 defaultChecked
@@ -90,7 +103,7 @@ export default function NewTaskForm({
                   setNewTask({ ...newTask, priority: Number(e.target.value) })
                 }
               />
-              <label htmlFor="task-priority" className="task-priority-label">
+              <label htmlFor="task-priority-medium" className="task-priority-label">
                 Medium
               </label>
             </div>
@@ -98,13 +111,14 @@ export default function NewTaskForm({
               <input
                 type="radio"
                 name="task-priority"
+                id="task-priority-low"
                 className="task-priority"
                 value="3"
                 onChange={(e) =>
                   setNewTask({ ...newTask, priority: Number(e.target.value) })
                 }
               />
-              <label htmlFor="task-priority" className="task-priority-label">
+              <label htmlFor="task-priority-low" className="task-priority-label">
                 Low
               </label>
             </div>
@@ -120,6 +134,7 @@ export default function NewTaskForm({
           <input
             type="text"
             name="task-short-description"
+            id="task-short-description"
             className="task-short-description"
             onChange={(e) =>
               setNewTask({ ...newTask, short_description: e.target.value })
@@ -135,6 +150,7 @@ export default function NewTaskForm({
           </label>
           <textarea
             name="task-description"
+            id="task-description"
             className="task-description poppins-regular"
             rows="8"
             onChange={(e) =>

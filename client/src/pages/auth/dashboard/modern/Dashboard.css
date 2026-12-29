@@ -31,12 +31,42 @@
   cursor: not-allowed;
 }
 
-.dashboard-page-modern .page-container main .page-title {
-  text-align: center;
+.dashboard-page-modern .page-container main .dashboard-heading {
+  min-height: 52px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 4px 8px;
+}
+
+.dashboard-page-modern .page-container main .dashboard-heading-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dashboard-page-modern .page-container main .dashboard-eyebrow {
+  margin: 0;
+  color: #8179e4;
+  font-size: 9px;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  margin-bottom: 8px;
-  color: var(--default-light-theme-primary-color);
-  height: 32px;
+}
+
+.dashboard-page-modern .page-container main .dashboard-heading h1 {
+  margin: 0;
+  color: #20283b;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.dashboard-page-modern .page-container main .dashboard-heading-note {
+  margin: 0;
+  color: #8790a1;
+  font-size: 11px;
 }
 
 .dashboard-page-modern .page-container main > div {
@@ -47,7 +77,7 @@
 }
 
 .dashboard-page-modern .page-container main > div > section {
-  height: calc(100vh - 48px);
+  height: calc(100vh - 82px);
   padding-bottom: 8px;
 }
 
@@ -59,6 +89,9 @@
 
 .dashboard-page-modern .page-container main > div > section:nth-child(2) {
   grid-column: 6 / 8;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .dashboard-page-modern main > div > section .top-section {
@@ -75,27 +108,61 @@
 .dashboard-page-modern main .dashboard-reports {
   display: flex;
   flex-direction: column;
+  gap: 10px;
   width: 100%;
   height: fit-content;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
 }
 
 .dashboard-page-modern main .dashboard-reports .section {
-  margin-bottom: 8px;
-  /* height: 100px; */
+  min-width: 0;
+  padding: 12px;
+  margin: 0;
+  border: 1px solid #e8ebf2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(25, 39, 70, 0.045);
+}
+
+.dashboard-page-modern main .dashboard-reports .section-heading {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 11px;
+  text-align: left;
+}
+
+.dashboard-page-modern main .dashboard-reports .section-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #6259db;
+  background: #f0efff;
+  font-size: 16px;
 }
 
 .dashboard-page-modern main .dashboard-reports .section-title {
-  font-size: 18px;
-  margin-bottom: 8px;
-  text-transform: uppercase;
+  text-align: left;
+  color: #20283b;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.dashboard-page-modern main .dashboard-reports .section-heading p {
+  text-align: left;
+  margin: 3px 0 0;
+  color: #8b93a3;
+  font-size: 10px;
 }
 
 .dashboard-page-modern main .dashboard-reports .section-reports {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-  padding-inline: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .dashboard-page-modern
@@ -103,29 +170,30 @@
   .dashboard-reports
   .section-reports
   > .dashboard-report {
-  background-color: var(--default-light-theme-primary-color);
+  min-height: 58px;
+  background-color: #f7f8fc;
   display: flex;
-  justify-content: center;
   align-items: center;
-  border-radius: 8px;
-  color: white;
+  border: 1px solid #f0f1f6;
+  border-radius: 10px;
+  color: #273044;
   transition:
     transform 250ms ease-in-out,
     box-shadow 250ms ease-in-out;
-  padding: 12px;
+  padding: 8px 10px;
 }
 
 .dashboard-page-modern main .dashboard-reports .dashboard-report:hover {
-  transform: scale(1.05);
-  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(24, 37, 67, 0.09);
 }
 
 .dashboard-page-modern main .dashboard-reports .overdue .value {
-  color: rgb(255, 45, 80);
+  color: #dc4057;
 }
 
 .dashboard-page-modern main .dashboard-reports .close-to-deadline .value {
-  color: rgb(255, 180, 0);
+  color: #c78616;
 }
 
 .dashboard-page-modern main .dashboard-reports .dashboard-report .attention {
@@ -134,13 +202,14 @@
 
 .dashboard-page-modern main .dashboard-reports .completed .value,
 .dashboard-page-modern main .dashboard-reports .done .value {
-  color: rgb(0, 225, 120);
+  color: #18976d;
 }
 
 .dashboard-page-modern main .dashboard-report > .report-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  gap: 3px;
 }
 
 .dashboard-page-modern
@@ -148,12 +217,14 @@
   .dashboard-report
   > .report-container
   > .report-title {
-  color: var(--default-light-theme-secondary-color);
+  color: #788195;
+  font-size: 10px;
+  line-height: 1.25;
 }
 
 .dashboard-page-modern main .dashboard-report > .report-container > .value {
-  font-size: 24px;
-  margin-top: 4px;
+  font-size: 21px;
+  line-height: 1;
   cursor: pointer;
 }
 
@@ -175,38 +246,187 @@
 } */
 
 .dashboard-page-modern main .recent-activities {
-  height: 100%;
-  background-color: var(--default-light-theme-secondary-color);
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 13px;
+  overflow: hidden;
+  border: 1px solid #e8ebf2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(25, 39, 70, 0.045);
+}
+
+.dashboard-page-modern main .recent-activities-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dashboard-page-modern main .activity-eyebrow {
+  margin: 0 0 3px;
+  color: #8b93a3;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dashboard-page-modern main .recent-activities-heading .section-title {
+  margin: 0;
+  color: #20283b;
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.dashboard-page-modern main .activity-count {
+  min-width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
   border-radius: 8px;
-  padding: 8px 12px;
+  color: #5a52cd;
+  background: #f0efff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dashboard-page-modern main .activity-list {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dashboard-page-modern main .activity-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 2px;
+  border: 0;
+  border-bottom: 1px solid #f0f2f6;
+  color: #293247;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.dashboard-page-modern main .activity-item:last-child {
+  border-bottom: 0;
+}
+
+.dashboard-page-modern main .activity-item:hover {
+  background: #f8f8fd;
+}
+
+.dashboard-page-modern main .activity-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #6259db;
+  background: #f0efff;
+  font-size: 14px;
+}
+
+.dashboard-page-modern main .activity-icon.task {
+  color: #278a74;
+  background: #e9f7f2;
+}
+
+.dashboard-page-modern main .activity-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dashboard-page-modern main .activity-copy strong {
+  overflow: hidden;
+  color: #30394d;
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-page-modern main .activity-copy > span {
+  color: #929aab;
+  font-size: 10px;
+}
+
+.dashboard-page-modern main .activity-arrow {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: #aeb5c2;
+}
+
+.dashboard-page-modern main .activity-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 8px;
+  color: #8b93a3;
+  text-align: center;
+}
+
+.dashboard-page-modern main .activity-empty > svg {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 9px;
+  color: #948df0;
+}
+
+.dashboard-page-modern main .activity-empty p {
+  margin: 0 0 4px;
+  color: #485268;
+  font-size: 12px;
+}
+
+.dashboard-page-modern main .activity-empty span {
+  max-width: 190px;
+  font-size: 10px;
+  line-height: 1.5;
 }
 
 .dashboard-page-modern main > div > section .bottom-section {
-  overflow-y: auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   max-height: 70%;
   position: relative;
-  padding-block: 8px;
+  padding-block: 48px;
 }
 
 .dashboard-page-modern main > div > section .bottom-section .controls {
   display: flex;
-  gap: 4px;
-  padding: 8px;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 5px 2px 9px;
 }
 
 .dashboard-page-modern main > div > section .bottom-section .controls > div {
-  padding: 4px 8px;
+  padding: 6px 12px;
+  color: #737d90;
   font-size: 12px;
-  border: 1px solid var(--default-light-theme-secondary-color);
-  border-radius: 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
   cursor: pointer;
   transition:
     transform 250ms ease-in-out,
     background 250ms ease-in-out;
   position: relative;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .dashboard-page-modern
@@ -217,7 +437,7 @@
   .controls
   > div:hover {
   transform: scale(0.98);
-  box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .dashboard-page-modern
@@ -233,8 +453,8 @@
   height: 100%;
   left: 0;
   top: 0;
-  border-radius: 4px;
-  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  background-color: rgba(30, 41, 59, 0.04);
 }
 
 .dashboard-page-modern
@@ -244,15 +464,35 @@
   .bottom-section
   .controls
   > .selected {
-  background-color: var(--default-light-theme-secondary-color);
+  color: #5148c9;
+  background-color: #eeedff;
+}
+
+.dashboard-page-modern main > div > section .bottom-section .table-panel {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e8ebf2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(25, 39, 70, 0.045);
+}
+
+.dashboard-page-modern main > div > section .bottom-section .table-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
 }
 
 .dashboard-page-modern main > div > section .bottom-section table {
+  width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
   border: none;
-  margin-inline: 8px;
+  margin: 0;
   background-color: white;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
 }
 
 .dashboard-page-modern main > div > section .bottom-section table tr {
@@ -261,7 +501,7 @@
 }
 
 .dashboard-page-modern main > div > section .bottom-section table tr:hover {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: #f7f8fc;
 }
 
 .dashboard-page-modern main > div > section .bottom-section table tr .overdue {
@@ -270,12 +510,18 @@
 }
 
 .dashboard-page-modern main > div > section .bottom-section table th {
-  background-color: var(--default-light-theme-accent-color);
-  color: white;
-  padding: 2px 8px;
-  border-inline: 1px solid white;
-  min-width: 80px;
-  font-size: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #f7f8fb;
+  color: #778197;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e9edf3;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 10px;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
 }
 
 .dashboard-page-modern
@@ -299,9 +545,62 @@
 }
 
 .dashboard-page-modern main > div > section .bottom-section table td {
-  padding: 8px 4px;
-  /* border-bottom: 1px solid black; */
-  font-size: 13px;
+  padding: 6px 12px;
+  border-bottom: 1px solid #f0f2f6;
+  color: #4a5365;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dashboard-page-modern main > div > section .bottom-section table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.dashboard-page-modern main > div > section .bottom-section .table-empty {
+  padding: 22px 14px;
+  color: #8490a3;
+  font-size: 12px;
+  text-align: center;
+}
+
+.dashboard-page-modern main > div > section .bottom-section .table-pagination {
+  min-height: 42px;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border-top: 1px solid #edf0f5;
+  color: #7a8497;
+  font-size: 10px;
+}
+
+.dashboard-page-modern main > div > section .bottom-section .pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #596378;
+  font-size: 10px;
+}
+
+.dashboard-page-modern main > div > section .bottom-section .pagination-controls button {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e4e8ef;
+  border-radius: 7px;
+  color: #566176;
+  background: white;
+  cursor: pointer;
+}
+
+.dashboard-page-modern main > div > section .bottom-section .pagination-controls button:disabled {
+  color: #c1c7d1;
+  background: #f8f9fb;
+  cursor: not-allowed;
 }
 
 .dashboard-page-modern main > div > section .bottom-section table .parent-project {
@@ -804,29 +1103,52 @@ color: rgb(45, 145, 200);
 }
 
 .dashboard-page-modern main > div > section > .quick-actions {
-  position: absolute;
-  bottom: 8px;
-  left: 0;
   display: flex;
-  gap: 8px;
+  flex: 0 0 auto;
+  gap: 7px;
+  margin-bottom: 10px;
 }
 
 .dashboard-page-modern main > div > section > .quick-actions > button {
-  background-color: var(--default-light-theme-primary-color);
-  color: white;
-  padding: 4px 12px;
-  border: none;
-  border-radius: 4px;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 8px;
+  border: 1px solid #e5e7f0;
+  border-radius: 10px;
+  color: #5148c9;
+  background: #fff;
   cursor: pointer;
-  transition:
-    transform 250ms ease-in-out,
-    box-shadow 250ms ease-in-out;
+  font-size: 11px;
+  white-space: nowrap;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.dashboard-page-modern main > div > section > .quick-actions > .new-task {
+  color: #fff;
+  border-color: #6259db;
+  background: linear-gradient(135deg, #766de9, #5c53d6);
+  box-shadow: 0 5px 12px rgba(92, 83, 214, 0.2);
+}
+
+.dashboard-page-modern main > div > section > .quick-actions > .new-project {
+  color: #5148c9;
+  border-color: #e1e0fb;
+  background: #f5f4ff;
+}
+
+.dashboard-page-modern main > div > section > .quick-actions > button svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
 }
 
 .dashboard-page-modern main > div > section > .quick-actions > button:hover {
-  transform: scale(0.98);
-  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 15px rgba(55, 65, 100, 0.14);
 }
 
 .dashboard-page-modern main > div > .new-project-form,
@@ -967,4 +1289,707 @@ color: rgb(45, 145, 200);
   display: flex;
   align-items: center;
   gap: 4px;
+}
+
+/* Modern modal surfaces for project and task details and creation forms. */
+.dashboard-page-modern main > div > .project-popup,
+.dashboard-page-modern main > div > .task-popup,
+.dashboard-page-modern main > div > .new-project-form,
+.dashboard-page-modern main > div > .new-task-form {
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid #e8ebf2;
+  border-radius: 18px;
+  color: #30394d;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(22, 31, 55, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -48%) scale(0.98);
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease,
+    visibility 200ms ease;
+}
+
+.dashboard-page-modern main > div > .project-popup.visible,
+.dashboard-page-modern main > div > .task-popup.visible,
+.dashboard-page-modern main > div > .new-project-form.visible,
+.dashboard-page-modern main > div > .new-task-form.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.dashboard-page-modern main > div > .project-popup,
+.dashboard-page-modern main > div > .task-popup {
+  width: min(900px, calc(100% - 40px));
+  height: min(700px, calc(100% - 40px));
+}
+
+.dashboard-page-modern main > div > .new-project-form,
+.dashboard-page-modern main > div > .new-task-form {
+  width: min(640px, calc(100% - 40px));
+  max-height: calc(100% - 40px);
+}
+
+.dashboard-page-modern main > div > .project-popup .close-popup,
+.dashboard-page-modern main > div > .task-popup .close-popup,
+.dashboard-page-modern main > div > .new-project-form .close-form,
+.dashboard-page-modern main > div > .new-task-form .close-form {
+  width: 34px;
+  height: 34px;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e9ebf1;
+  border-radius: 10px;
+  color: #667085;
+  background: #f8f9fc;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.dashboard-page-modern main > div > .project-popup .close-popup:hover,
+.dashboard-page-modern main > div > .task-popup .close-popup:hover,
+.dashboard-page-modern main > div > .new-project-form .close-form:hover,
+.dashboard-page-modern main > div > .new-task-form .close-form:hover {
+  color: #5148c9;
+  background: #f0efff;
+}
+
+.dashboard-page-modern main > div > .project-popup > .project-header,
+.dashboard-page-modern main > div > .task-popup > .task-header {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 48px 14px 0;
+  color: #20283b;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-name,
+.dashboard-page-modern main > div > .task-popup .task-name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #20283b;
+  font-size: 21px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-state,
+.dashboard-page-modern main > div > .task-popup .task-state {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-state.not-started,
+.dashboard-page-modern main > div > .task-popup .task-state.to-do {
+  color: #bf4657;
+  background: #fff0f2;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-state.in-progress,
+.dashboard-page-modern main > div > .task-popup .task-state.doing {
+  color: #ae7416;
+  background: #fff6e5;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-state.completed,
+.dashboard-page-modern main > div > .task-popup .task-state.done {
+  color: #16835f;
+  background: #eaf8f2;
+}
+
+.dashboard-page-modern main > div > .project-popup > .project-info,
+.dashboard-page-modern main > div > .task-popup > .task-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  margin: 0 0 15px;
+  border: 1px solid #edf0f5;
+  border-radius: 11px;
+  color: #727c90;
+  background: #f8f9fc;
+  font-size: 11px;
+}
+
+.dashboard-page-modern main > div > .project-popup > .project-info > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-info .overdue {
+  color: #ce3e55;
+  font-weight: 600;
+}
+
+.dashboard-page-modern main > div > .project-popup > .project-details {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.dashboard-page-modern main > div > .project-popup .description-label,
+.dashboard-page-modern main > div > .task-popup .task-details label {
+  color: #596378;
+  font-size: 11px;
+}
+
+.dashboard-page-modern main > div > .project-popup > .project-details > .description,
+.dashboard-page-modern main > div > .task-popup .task-details .description,
+.dashboard-page-modern main > div > .task-popup .task-details .short-description {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  height: 76px;
+  padding: 10px 11px;
+  border: 1px solid #e3e7ef;
+  border-radius: 9px;
+  outline: none;
+  color: #394357;
+  background: #fff;
+  font-size: 12px;
+  resize: vertical;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.dashboard-page-modern main > div > .task-popup .task-details .short-description {
+  height: auto;
+  min-height: 38px;
+}
+
+.dashboard-page-modern main > div > .project-popup .description:focus,
+.dashboard-page-modern main > div > .task-popup .task-details input:focus,
+.dashboard-page-modern main > div > .task-popup .task-details textarea:focus {
+  border-color: #958ef0;
+  box-shadow: 0 0 0 3px rgba(116, 107, 229, 0.12);
+}
+
+.dashboard-page-modern main > div > .project-popup > .project-tasks {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  margin-bottom: 12px;
+}
+
+.dashboard-page-modern main > div > .project-popup > .project-tasks > .title {
+  margin: 0 0 8px;
+  color: #333d52;
+  font-size: 13px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  border: 1px solid #edf0f5;
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 9px 10px;
+  border: 0;
+  border-bottom: 1px solid #e9edf3;
+  color: #778197;
+  background: #f7f8fb;
+  font-size: 9px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #f0f2f6;
+  color: #4a5365;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-table tr {
+  cursor: default;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-table tr:hover {
+  background: #f8f9fc;
+}
+
+.dashboard-page-modern main > div > .project-popup > .actions,
+.dashboard-page-modern main > div > .task-popup > .actions {
+  width: 100%;
+  position: static;
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid #edf0f5;
+  border-radius: 0;
+  margin-top: auto;
+}
+
+.dashboard-page-modern main > div > .project-popup .actions > div,
+.dashboard-page-modern main > div > .task-popup .actions > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.dashboard-page-modern main > div > .project-popup .actions .action,
+.dashboard-page-modern main > div > .task-popup .actions .action {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid #e2e5ed;
+  border-radius: 8px;
+  color: #596378;
+  background: #fff;
+  box-shadow: none;
+  font-size: 11px;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.dashboard-page-modern main > div > .project-popup .actions .action:hover,
+.dashboard-page-modern main > div > .task-popup .actions .action:hover {
+  transform: translateY(-1px);
+  background: #f8f9fc;
+  box-shadow: none;
+}
+
+.dashboard-page-modern main > div > .project-popup .actions .save,
+.dashboard-page-modern main > div > .task-popup .actions .save {
+  color: #fff;
+  border-color: #6259db;
+  background: #6259db;
+}
+
+.dashboard-page-modern main > div > .project-popup .actions .save:hover,
+.dashboard-page-modern main > div > .task-popup .actions .save:hover {
+  background: #5148c9;
+}
+
+.dashboard-page-modern main > div > .project-popup .actions .delete,
+.dashboard-page-modern main > div > .task-popup .actions .delete {
+  color: #bd4052;
+  border-color: #f2d9de;
+  background: #fff5f6;
+}
+
+.dashboard-page-modern main > div > .task-popup > .task-details {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto minmax(140px, 1fr);
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.dashboard-page-modern main > div > .task-popup .task-details > div {
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.dashboard-page-modern main > div > .task-popup .task-details > .description-section {
+  grid-template-rows: auto minmax(100px, 1fr);
+}
+
+.dashboard-page-modern main > div > .task-popup .task-details > .description-section textarea {
+  height: 100%;
+}
+
+.dashboard-page-modern main > div > .task-popup .actions .project {
+  color: #737d90;
+  font-size: 11px;
+}
+
+.dashboard-page-modern main > div > .task-popup .actions .parent-project {
+  color: #5148c9;
+}
+
+.dashboard-page-modern main > div > .new-project-form > .form-title,
+.dashboard-page-modern main > div > .new-task-form > .form-title {
+  flex: 0 0 auto;
+  margin: 0 45px 20px 0;
+  color: #20283b;
+  font-size: 21px;
+  text-align: left;
+}
+
+.dashboard-page-modern main > div > .new-project-form > div,
+.dashboard-page-modern main > div > .new-task-form > div {
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  gap: 13px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 4px 2px 0;
+}
+
+.dashboard-page-modern main > div > .new-project-form > div > div,
+.dashboard-page-modern main > div > .new-task-form > div > div {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.dashboard-page-modern main > div > .new-project-form label,
+.dashboard-page-modern main > div > .new-task-form label {
+  color: #596378;
+  font-size: 11px;
+}
+
+.dashboard-page-modern main > div > .new-project-form input,
+.dashboard-page-modern main > div > .new-project-form textarea,
+.dashboard-page-modern main > div > .new-task-form input:not([type="radio"]),
+.dashboard-page-modern main > div > .new-task-form textarea,
+.dashboard-page-modern main > div > .new-task-form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #e3e7ef;
+  border-radius: 9px;
+  outline: none;
+  color: #394357;
+  background: #fff;
+  font-size: 12px;
+}
+
+.dashboard-page-modern main > div > .new-project-form textarea,
+.dashboard-page-modern main > div > .new-task-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.dashboard-page-modern main > div > .new-project-form input:focus,
+.dashboard-page-modern main > div > .new-project-form textarea:focus,
+.dashboard-page-modern main > div > .new-task-form input:focus,
+.dashboard-page-modern main > div > .new-task-form textarea:focus,
+.dashboard-page-modern main > div > .new-task-form select:focus {
+  border-color: #958ef0;
+  box-shadow: 0 0 0 3px rgba(116, 107, 229, 0.12);
+}
+
+.dashboard-page-modern main > div > .new-task-form .task-priority-section > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dashboard-page-modern main > div > .new-task-form .task-priority-section > div > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #e8ebf2;
+  border-radius: 8px;
+  background: #f8f9fc;
+}
+
+.dashboard-page-modern main > div > .new-task-form .task-priority-section input[type="radio"] {
+  accent-color: #6259db;
+}
+
+.dashboard-page-modern main > div > .new-project-form .create-project,
+.dashboard-page-modern main > div > .new-task-form .create-task {
+  min-height: 40px;
+  width: auto;
+  padding: 9px 18px;
+  margin: 5px 0 0 auto;
+  border: 1px solid #6259db;
+  border-radius: 9px;
+  color: #fff;
+  background: #6259db;
+  box-shadow: 0 5px 12px rgba(92, 83, 214, 0.2);
+  font-size: 12px;
+  cursor: pointer;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.dashboard-page-modern main > div > .new-project-form .create-project:hover,
+.dashboard-page-modern main > div > .new-task-form .create-task:hover {
+  transform: translateY(-1px);
+  background: #5148c9;
+}
+
+.dashboard-page-modern main > div > .project-popup button:focus-visible,
+.dashboard-page-modern main > div > .task-popup button:focus-visible,
+.dashboard-page-modern main > div > .new-project-form button:focus-visible,
+.dashboard-page-modern main > div > .new-task-form button:focus-visible {
+  outline: 2px solid #958ef0;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .dashboard-page-modern main > div > .project-popup,
+  .dashboard-page-modern main > div > .task-popup,
+  .dashboard-page-modern main > div > .new-project-form,
+  .dashboard-page-modern main > div > .new-task-form {
+    width: calc(100% - 20px);
+    max-height: calc(100% - 20px);
+    height: calc(100% - 20px);
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .dashboard-page-modern main > div > .project-popup > .project-info,
+  .dashboard-page-modern main > div > .task-popup > .task-info {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .dashboard-page-modern main > div > .project-popup > .actions,
+  .dashboard-page-modern main > div > .task-popup > .actions {
+    align-items: flex-start;
+  }
+}
+
+.dashboard-page-modern main > div > .project-popup > .project-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-heading .title {
+  margin: 0;
+  color: #333d52;
+  font-size: 13px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-heading > span {
+  min-width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding-inline: 6px;
+  border-radius: 8px;
+  color: #5a52cd;
+  background: #f0efff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-list {
+  min-height: 0;
+  max-height: 320px;
+  flex: 0 1 auto;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 1px 3px 2px 1px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-card {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #e9edf3;
+  border-radius: 11px;
+  background: #fff;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-card:hover {
+  transform: translateY(-1px);
+  border-color: #dcdaf8;
+  background: #fcfcff;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-name {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-name strong {
+  overflow: hidden;
+  color: #30394d;
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-mark {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: #8b93a3;
+  font-size: 15px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-mark.to-do,
+.dashboard-page-modern main > div > .project-popup .project-task-mark.not-started {
+  color: #d45b6c;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-mark.doing,
+.dashboard-page-modern main > div > .project-popup .project-task-mark.in-progress {
+  color: #c88b27;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-mark.done,
+.dashboard-page-modern main > div > .project-popup .project-task-mark.completed {
+  color: #258d6a;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-tags {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-tags > span {
+  padding: 4px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-tags .task-state.to-do {
+  color: #bd4657;
+  background: #fff0f2;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-tags .task-state.doing {
+  color: #ae7416;
+  background: #fff6e5;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-tags .task-state.done {
+  color: #16835f;
+  background: #eaf8f2;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-tags .task-priority.high {
+  color: #bc4656;
+  background: #fff0f2;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-tags .task-priority.medium {
+  color: #a8751e;
+  background: #fff6e5;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-tags .task-priority.low {
+  color: #397d9c;
+  background: #edf7fb;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid #f0f2f6;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-meta > span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-meta small {
+  color: #929aab;
+  font-size: 9px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-task-meta strong {
+  overflow: hidden;
+  color: #596378;
+  font-size: 11px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-empty {
+  flex: 1;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px dashed #dfe3ec;
+  border-radius: 11px;
+  color: #8b93a3;
+  background: #fafbfc;
+  text-align: center;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-empty .empty-mark {
+  color: #938df0;
+  font-size: 19px;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-empty strong {
+  color: #596378;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dashboard-page-modern main > div > .project-popup .project-tasks-empty > span:last-child {
+  font-size: 9px;
+}
+
+@media (max-width: 720px) {
+  .dashboard-page-modern main > div > .project-popup .project-task-card-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-page-modern main > div > .project-popup .project-task-meta {
+    grid-template-columns: 1fr 1fr;
+  }
 }

@@ -11,6 +11,7 @@ import getNewAccessTokenUtil from "./utils/getNewAccessTokenUtil";
 import createNewTaskUtil from "./utils/createNewTaskUtil";
 import deleteTaskUtil from "./utils/deleteTaskUtil";
 import { MdOutlineRadioButtonChecked } from "react-icons/md";
+import { FiFilter, FiPlus, FiTrash2 } from "react-icons/fi";
 
 import "./Tasks.css";
 import { RiAlarmWarningFill } from "react-icons/ri";
@@ -499,7 +500,15 @@ export default function TasksPageModern({
               : ""
           }
         >
-          <h2 className="page-title poppins-bold">My Tasks</h2>
+          <header className="tasks-heading">
+            <div>
+              <p className="tasks-eyebrow poppins-medium">Workspace overview</p>
+              <h1 className="poppins-semibold">Tasks</h1>
+            </div>
+            <p className="tasks-heading-note poppins-regular">
+              Keep track of what needs to get done.
+            </p>
+          </header>
           <div className="tasks-actions">
             <div className="tasks-actions-left">
               <button
@@ -509,6 +518,7 @@ export default function TasksPageModern({
                 }
                 onClick={() => openFiltersPopup()}
               >
+                <FiFilter aria-hidden="true" />
                 Filter
               </button>
               <button
@@ -518,6 +528,7 @@ export default function TasksPageModern({
                 }
                 onClick={() => openSortingPopup()}
               >
+                <FaArrowDown aria-hidden="true" />
                 Sort
               </button>
             </div>
@@ -530,12 +541,14 @@ export default function TasksPageModern({
                 onClick={() => deleteSelectedTasks()}
                 disabled={!hasSelectedTasks}
               >
+                <FiTrash2 aria-hidden="true" />
                 Delete
               </button>
               <button
                 className="create-new-task poppins-medium"
                 onClick={() => openNewTaskForm()}
               >
+                <FiPlus aria-hidden="true" />
                 Create new
               </button>
             </div>
@@ -545,14 +558,24 @@ export default function TasksPageModern({
               className={
                 "filters-popup" + (filtersPopupVisible ? " visible" : "")
               }
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="tasks-filter-title"
             >
               <button
                 className="close-popup poppins-semibold"
                 onClick={() => closeFiltersPopup()}
+                aria-label="Close task filters"
               >
-                Close
+                ×
               </button>
-              <div>
+              <div className="popup-heading">
+                <h2 id="tasks-filter-title" className="poppins-semibold">
+                  Filter tasks
+                </h2>
+                <p>Choose a state or project scope to narrow your list.</p>
+              </div>
+              <div className="filter-options">
                 <div className="state-section poppins-regular">
                   <label
                     htmlFor="task-state-label"
@@ -708,14 +731,24 @@ export default function TasksPageModern({
               className={
                 "sorting-popup" + (sortingPopupVisible ? " visible" : "")
               }
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="tasks-sort-title"
             >
               <button
                 className="close-popup poppins-semibold"
                 onClick={() => closeSortingPopup()}
+                aria-label="Close task sorting"
               >
-                Close
+                ×
               </button>
-              <div>
+              <div className="popup-heading">
+                <h2 id="tasks-sort-title" className="poppins-semibold">
+                  Sort tasks
+                </h2>
+                <p>Choose how tasks should be ordered.</p>
+              </div>
+              <div className="sorting-options">
                 <div className="poppins-regular">
                   <label
                     htmlFor="sort-by-label"
@@ -825,7 +858,9 @@ export default function TasksPageModern({
           )}
           <section className="tasks-section">
             {userTasksFetched ? (
-              <table className="tasks poppins-regular">
+              <div className="tasks-table-card">
+                <div className="tasks-table-scroll">
+                  <table className="tasks poppins-regular">
                 <thead>
                   <tr>
                     <th className="poppins-semibold select-column">
@@ -981,6 +1016,12 @@ export default function TasksPageModern({
                   {displayedTasks.map((task) => {
                     return (
                       <tr
+                        className={
+                          selectedTaskIds.includes(task.task_id)
+                            ? "task-row-selected"
+                            : ""
+                        }
+                        aria-selected={selectedTaskIds.includes(task.task_id)}
                         key={task.task_id}
                         onClick={() =>
                           navigate(
@@ -1061,9 +1102,19 @@ export default function TasksPageModern({
                     );
                   })}
                 </tbody>
-              </table>
+                  </table>
+                </div>
+                <div className="tasks-table-footer">
+                  <span>
+                    {displayedTasks.length} {displayedTasks.length === 1 ? "task" : "tasks"}
+                  </span>
+                  {hasSelectedTasks ? (
+                    <span>{selectedTaskIds.length} selected</span>
+                  ) : null}
+                </div>
+              </div>
             ) : (
-              ""
+              <div className="tasks-loading poppins-regular">Loading tasks…</div>
             )}
           </section>
         </main>
