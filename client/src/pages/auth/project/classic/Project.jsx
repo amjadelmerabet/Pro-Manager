@@ -983,7 +983,16 @@ export default function Project({
                           </Link>
                         </div>
                         <div className="left">
-                          <div className="task-icon">
+                          <div
+                            className={
+                              "priority" +
+                              (task.priority === 1
+                                ? " high-priority"
+                                : task.priority === 2
+                                  ? " medium-priority"
+                                  : " low-priority")
+                            }
+                          >
                             <IconContext.Provider
                               value={{
                                 style: {
@@ -991,14 +1000,14 @@ export default function Project({
                                     task.priority === 1
                                       ? theme === "light" || theme === ""
                                         ? "rgb(245, 0, 45)"
-                                        : "rgb(225, 0, 35)"
+                                        : "rgb(255, 20, 65)"
                                       : task.priority === 2
                                         ? theme === "light" || theme === ""
                                           ? "rgb(245, 120, 0)"
-                                          : "rgb(235, 100, 0)"
+                                        : "rgb(255, 145, 20)"
                                         : theme === "light" || theme === ""
                                           ? "rgb(0, 120, 245)"
-                                          : "rgb(0, 100, 235)",
+                                          : "rgb(0, 145, 255)",
                                 },
                               }}
                             >
@@ -1011,27 +1020,29 @@ export default function Project({
                               )}
                             </IconContext.Provider>
                           </div>
-                          {task.name}
+                          <div className="task-name poppins-regular">
+                            {task.name}
+                          </div>
                         </div>
                         <div className="right">
-                          <div className="task-properties">
-                            <div className="task-assignee">
-                              <div className="label poppins-semibold">
+                          <div className="properties">
+                            <div className="assignee">
+                              <div className="property-name poppins-semibold">
                                 Assigned to
                               </div>
-                              <div className="value">
+                              <div className="property-value poppins-regular">
                                 {task.assigned_to === userId
                                   ? "You"
                                   : task.assigned_to}
                               </div>
                             </div>
-                            <div className="task-state">
-                              <div className="label poppins-semibold">
+                            <div className="status">
+                              <div className="property-name poppins-semibold">
                                 State
                               </div>
                               <div
                                 className={
-                                  "value" +
+                                  "property-value poppins-regular" +
                                   (task.state === 1
                                     ? " to-do-state"
                                     : task.state === 2
@@ -1041,7 +1052,7 @@ export default function Project({
                               >
                                 <span
                                   className={
-                                    "state-value" +
+                                    "state" +
                                     (task.state === 1
                                       ? " to-do"
                                       : task.state === 2
@@ -1056,9 +1067,16 @@ export default function Project({
                                     : "Done"}
                               </div>
                             </div>
+                            <div className="updated">
+                              <div className="property-name poppins-semibold">
+                                Updated
+                              </div>
+                              <div className="property-value poppins-regular">
+                                {updatedStatus}
+                              </div>
+                            </div>
                           </div>
                         </div>
-                        <div className="updated">Updated {updatedStatus}</div>
                       </div>
                     );
                   })

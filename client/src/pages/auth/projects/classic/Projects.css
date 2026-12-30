@@ -720,8 +720,12 @@
 }
 
 .projects-page .projects.list .project .project-properties {
-  grid-template-columns: repeat(3, minmax(110px, 1fr));
-  gap: 14px;
+  width: min(100%, 480px);
+  max-width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: end;
+  column-gap: 24px;
+  margin-left: auto;
   font-size: 11px;
 }
 

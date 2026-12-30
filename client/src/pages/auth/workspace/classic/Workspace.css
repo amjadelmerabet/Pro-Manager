@@ -1,7 +1,30 @@
 .workspace-page {
+  height: 100vh;
   min-height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   color: #193447;
   background: linear-gradient(180deg, #f4f8fb, #eaf3f8);
+}
+
+.workspace-page::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html:has(.workspace-page),
+body:has(.workspace-page) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html:has(.workspace-page)::-webkit-scrollbar,
+body:has(.workspace-page)::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .workspace-page.dark {

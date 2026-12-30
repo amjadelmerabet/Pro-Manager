@@ -1,5 +1,27 @@
 .task-page {
   height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.task-page::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html:has(.task-page),
+body:has(.task-page) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html:has(.task-page)::-webkit-scrollbar,
+body:has(.task-page)::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .task-page.dark {
