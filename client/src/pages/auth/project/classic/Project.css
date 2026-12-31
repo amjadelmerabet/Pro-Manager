@@ -1400,6 +1400,9 @@ body:has(.project-page)::-webkit-scrollbar {
 }
 
 .project-page .project .task .open-task .open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 88px;
   padding: 9px 20px;
   color: #fff;
@@ -1407,6 +1410,8 @@ body:has(.project-page)::-webkit-scrollbar {
   border: 0;
   border-radius: 10px;
   box-shadow: 0 5px 14px rgba(22, 59, 80, 0.16);
+  text-align: center;
+  line-height: 1.2;
   transform: translateY(5px);
   transition:
     transform 180ms ease,
