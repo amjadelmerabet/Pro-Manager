@@ -618,6 +618,11 @@
   color: #554dc9;
 }
 
+.projects-page-modern main .projects-table-card .projects-table-scroll > .projects thead th.sorted-by span {
+  display: flex;
+  padding-bottom: 2px;
+}
+
 .projects-page-modern main .projects-table-card .projects-table-scroll > .projects thead th.sorted-by svg {
   width: 11px;
   height: 11px;
@@ -642,6 +647,22 @@
 
 .projects-page-modern main .projects-table-card .projects-table-scroll > .projects tbody tr:hover {
   background: #f8f9fd;
+}
+
+.projects-page-modern main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-overdue {
+  background: #fff5f6;
+}
+
+.projects-page-modern main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-overdue:hover {
+  background: #ffecee;
+}
+
+.projects-page-modern main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-overdue td {
+  border-bottom-color: #f6e1e5;
+}
+
+.projects-page-modern main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-overdue > td > span.not-started {
+  background: #ffe3e7;
 }
 
 .projects-page-modern main .projects-table-card .projects-table-scroll > .projects tbody td {

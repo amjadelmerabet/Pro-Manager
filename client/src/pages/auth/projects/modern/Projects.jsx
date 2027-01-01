@@ -892,16 +892,22 @@ export default function ProjectsPageModern({
                 </thead>
                 <tbody>
                   {visibleProjects.map((project) => {
+                    const isSelected = selectedProjectIds.includes(
+                      project.project_id,
+                    );
+                    const isOverdue =
+                      new Date() > new Date(project.deadline) &&
+                      project.state !== 3;
+                    const rowClassName = [
+                      isSelected ? "project-row-selected" : "",
+                      isOverdue ? "project-row-overdue" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ");
                     return (
                       <tr
-                        className={
-                          selectedProjectIds.includes(project.project_id)
-                            ? "project-row-selected"
-                            : ""
-                        }
-                        aria-selected={selectedProjectIds.includes(
-                          project.project_id,
-                        )}
+                        className={rowClassName}
+                        aria-selected={isSelected}
                         key={project.project_id}
                         onClick={() =>
                           navigate(
@@ -913,9 +919,7 @@ export default function ProjectsPageModern({
                           <div>
                             <input
                               type="checkbox"
-                              checked={selectedProjectIds.includes(
-                                project.project_id,
-                              )}
+                              checked={isSelected}
                               onChange={() =>
                                 toggleProjectSelection(project.project_id)
                               }
@@ -946,14 +950,7 @@ export default function ProjectsPageModern({
                           </span>
                         </td>
                         <td>{project.owner === userId ? "Me" : ""}</td>
-                        <td
-                          className={
-                            new Date() > new Date(project.deadline) &&
-                            project.state !== 3
-                              ? "overdue"
-                              : ""
-                          }
-                        >
+                        <td className={isOverdue ? "overdue" : ""}>
                           {new Date(project.deadline).toLocaleDateString("fr")}
                         </td>
                         <td className="description">

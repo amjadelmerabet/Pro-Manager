@@ -648,6 +648,10 @@
   color: #554dc9;
 }
 
+.tasks-page-modern main .tasks-table-scroll > .tasks thead th.sorted-by span {
+  display: flex;
+}
+
 .tasks-page-modern main .tasks-table-scroll > .tasks thead th.sorted-by svg {
   width: 11px;
   height: 11px;
