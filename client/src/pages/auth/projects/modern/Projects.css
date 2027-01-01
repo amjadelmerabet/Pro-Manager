@@ -16,7 +16,8 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.25);
+  background: rgba(25, 32, 49, 0.24);
+  backdrop-filter: blur(2px);
   z-index: 5;
   cursor: not-allowed;
 }
@@ -294,12 +295,6 @@
   > div {
   display: flex;
   gap: 4px;
-}
-
-.projects-page-modern main .sorting-popup > div .sort-by {
-  width: fit-content;
-  border: 1px solid var(--default-light-theme-primary-color);
-  border-radius: 4px;
 }
 
 .projects-page-modern main .new-project-form {
@@ -642,6 +637,7 @@
 .projects-page-modern main .projects-table-card .projects-table-scroll > .projects tbody tr {
   background: #fff;
   transition: background 140ms ease;
+  cursor: pointer;
 }
 
 .projects-page-modern main .projects-table-card .projects-table-scroll > .projects tbody tr:hover {
@@ -927,10 +923,20 @@
   width: 100%;
   min-height: 38px;
   padding: 8px 10px;
-  border: 1px solid #e3e7ef;
-  border-radius: 9px;
-  color: #394357;
+  border: 1px solid #e8ebf2;
+  border-radius: 8px;
+  outline: none;
+  color: #596378;
+  background: #f8f9fc;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.projects-page-modern main .sorting-popup .sort-by:focus {
+  border-color: #958ef0;
   background: #fff;
+  box-shadow: 0 0 0 3px rgba(116, 107, 229, 0.12);
 }
 
 .projects-page-modern main .sorting-popup .sort-form > div:last-child > div {
@@ -942,10 +948,13 @@
   display: flex;
   align-items: center;
   gap: 5px;
+  min-height: 38px;
   padding: 8px 10px;
   border: 1px solid #e8ebf2;
   border-radius: 8px;
+  color: #596378;
   background: #f8f9fc;
+  font-size: 11px;
 }
 
 .projects-page-modern main .filters-popup .actions,

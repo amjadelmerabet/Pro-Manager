@@ -22,10 +22,13 @@ export default function NewProjectForm({
       >
         ×
       </button>
-      <h2 id="new-project-title" className="form-title poppins-bold">
-        New Project
-      </h2>
-      <div>
+      <div className="new-project-heading">
+        <p className="new-project-eyebrow poppins-medium">Workspace setup</p>
+        <h2 id="new-project-title" className="form-title poppins-semibold">
+          New Project
+        </h2>
+      </div>
+      <div className="new-project-fields">
         <div className="project-name-section">
           <label
             htmlFor="project-name"

@@ -22,10 +22,13 @@ export default function NewTaskForm({
       >
         ×
       </button>
-      <h2 id="new-task-title" className="form-title poppins-bold">
-        New Task
-      </h2>
-      <div>
+      <div className="new-task-heading">
+        <p className="new-task-eyebrow poppins-medium">Add to your workspace</p>
+        <h2 id="new-task-title" className="form-title poppins-semibold">
+          New task
+        </h2>
+      </div>
+      <div className="new-task-fields">
         <div className="task-name-section">
           <label htmlFor="task-name" className="task-name-label poppins-medium">
             Name
@@ -72,7 +75,7 @@ export default function NewTaskForm({
           >
             Priority
           </label>
-          <div>
+          <div className="task-priorities">
             <div className="high-priority">
               <input
                 type="radio"

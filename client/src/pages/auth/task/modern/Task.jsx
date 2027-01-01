@@ -5,7 +5,17 @@ import { GrFormClock } from "react-icons/gr";
 import { IoArrowBack, IoCheckmark, IoTrashOutline } from "react-icons/io5";
 import { MdOutlineEdit, MdOutlineFolder } from "react-icons/md";
 import { RiAlarmWarningFill } from "react-icons/ri";
-import { FaFire, FaRegCommentAlt, FaRegSnowflake } from "react-icons/fa";
+import { FaFire, FaRegSnowflake } from "react-icons/fa";
+import {
+  FiActivity,
+  FiClock,
+  FiFlag,
+  FiFolder,
+  FiLayers,
+  FiMessageSquare,
+  FiSend,
+  FiUser,
+} from "react-icons/fi";
 import SideMenu from "../../dashboard/modern/components/SideMenu";
 import fetchUserTaskUtil from "./utils/fetchUserTaskUtil";
 import fetchLinkedProjectUtil from "./utils/fetchLinkedProjectUtil";
@@ -17,7 +27,6 @@ import "./Task.css";
 import fetchTaskProjectsHistoryUtil from "../classic/utils/fetchTaskProjectsHistoryUtil";
 import postNewCommentUtil from "../utils/postNewCommentUtil";
 import fetchUserCommentsUtil from "../../utils/fetchUserCommentsUtil";
-import { IconContext } from "react-icons/lib";
 import fetchTaskWorkspaceUtil from "./utils/fetchTaskWorkspaceUtil";
 
 const states = {
@@ -456,10 +465,12 @@ export default function TaskPageModern({
       update: true,
       updates: { ...updates, updated_by: userId },
     }));
+
   const beginEdit = (field, value) => {
     setEditingField(field);
     setDraftValue(value ?? "");
   };
+
   const saveEdit = () => {
     updateTask({
       [editingField]:
@@ -467,6 +478,7 @@ export default function TaskPageModern({
     });
     setEditingField("");
   };
+
   const deleteTask = () => {
     if (window.confirm("Delete this task?")) {
       setTaskDeleted(true);
@@ -477,9 +489,10 @@ export default function TaskPageModern({
     name?.length > maxLength ? `${name.slice(0, maxLength)}...` : name;
 
   const postCommentFn = () => {
-    setComment((comment) => {
+    if (!comment.comment.trim()) return;
+    setComment((current) => {
       return {
-        ...comment,
+        ...current,
         record: "task",
         recordId: taskId,
         type: "0",
@@ -487,6 +500,19 @@ export default function TaskPageModern({
       };
     });
     setPostComment(true);
+  };
+
+  const formatAuditValue = (field, value, isOld = false) => {
+    if (field === "workspace") return taskWorkspace.name || value;
+    if (field === "assigned_to") return value === userId ? "Me" : "Other user";
+    if (field === "state") return TaskStates[value]?.value || value;
+    if (field === "priority") return TaskPriorities[value]?.value || value;
+    if (field === "project") {
+      if (value === null) return "Empty";
+      if (!isOld && project.project_id === value) return project.name || value;
+      return projectsHistory[value] || (value === project.project_id ? project.name : value);
+    }
+    return value === null || value === "" ? "Empty" : value;
   };
 
   if (!Object.keys(task).length)
@@ -501,13 +527,20 @@ export default function TaskPageModern({
             setCheckingNewUserDone={setCheckingNewUserDone}
             workspace={workspace}
           />
-          <main className="task-loading poppins-regular">Loading task…</main>
+          <main className="task-loading-main">
+            <div className="task-loading poppins-regular">
+              <span className="loading-spinner" aria-hidden="true" />
+              <span>Loading task details…</span>
+            </div>
+          </main>
         </div>
       </div>
     );
+
   const [stateLabel, stateClass] = states[task.state] || states[1];
   const [priorityLabel, PriorityIcon, priorityClass] =
     priorities[task.priority] || priorities[3];
+
   return (
     <div className="task-page-modern">
       <div className="page-container">
@@ -520,316 +553,333 @@ export default function TaskPageModern({
           workspace={workspace}
         />
         <main>
-          <div className="task-topbar">
-            {!prevPageIsProject ? (
-              <Link
-                to={`/auth/${user}/modern/workspace/${workspace}/tasks`}
-                className="back-link poppins-medium"
-              >
-                <IoArrowBack /> All tasks
-              </Link>
-            ) : (
-              <Link
-                to={`/auth/${user}/modern/workspace/${workspace}/project/${projectId}`}
-                className="back-link poppins-medium"
-              >
-                <IoArrowBack />
-                {project.name}
-              </Link>
-            )}
-            <div className="task-actions">
-              {task.state !== 1 && (
-                <button
-                  className="poppins-medium"
-                  onClick={() => updateTask({ state: 1 })}
+          <div className="task-shell">
+            <div className="task-topbar">
+              {!prevPageIsProject ? (
+                <Link
+                  to={`/auth/${user}/modern/workspace/${workspace}/tasks`}
+                  className="back-link poppins-medium"
                 >
-                  <BiReset /> To do
-                </button>
-              )}
-              {task.state === 1 && (
-                <button
-                  className="poppins-medium"
-                  onClick={() => updateTask({ state: 2 })}
+                  <IoArrowBack aria-hidden="true" />
+                  <span>All tasks</span>
+                </Link>
+              ) : (
+                <Link
+                  to={`/auth/${user}/modern/workspace/${workspace}/project/${projectId}`}
+                  className="back-link poppins-medium"
                 >
-                  <GrFormClock /> Doing
-                </button>
+                  <IoArrowBack aria-hidden="true" />
+                  <span>{project.name || "Back to project"}</span>
+                </Link>
               )}
-              {task.state !== 3 && (
-                <button
-                  className="complete poppins-medium"
-                  onClick={() => updateTask({ state: 3 })}
-                >
-                  <IoCheckmark /> Done
-                </button>
-              )}
-              <button className="delete poppins-medium" onClick={deleteTask}>
-                <IoTrashOutline /> Delete
-              </button>
-            </div>
-          </div>
-          <article className="task-details-card">
-            <header>
-              <div className="task-heading">
-                <p className={`task-state ${stateClass} poppins-semibold`}>
-                  {stateLabel}
-                </p>
-                <h1 className="poppins-bold">{task.name}</h1>
-              </div>
-              <p className="updated-at poppins-regular">
-                Updated on {new Date(task.updated_on).toLocaleDateString("fr")}{" "}
-                at {new Date(task.updated_on).toLocaleTimeString("fr")}
-              </p>
-            </header>
-            <section className="task-meta poppins-regular">
-              <div>
-                <span>Assigned to</span>
-                <strong>
-                  {task.assigned_to === userId
-                    ? "Me"
-                    : task.assigned_to || "Unassigned"}
-                </strong>
-              </div>
-              <div>
-                <span>Project</span>
-                {task.project ? (
-                  <Link
-                    to={`/auth/${user}/modern/workspace/${workspace}/project/${project.project_id}?backUrl=task&id=${taskId}`}
-                    className="parent-project"
-                  >
-                    <MdOutlineFolder />{" "}
-                    {truncateProjectName(project.name) || "Loading…"}
-                  </Link>
-                ) : (
-                  <strong>Standalone</strong>
-                )}
-              </div>
-              <div>
-                <span>Priority</span>
-                {editingField === "priority" ? (
-                  <select
-                    value={draftValue}
-                    onChange={(event) => setDraftValue(event.target.value)}
-                  >
-                    <option value="1">High</option>
-                    <option value="2">Medium</option>
-                    <option value="3">Low</option>
-                  </select>
-                ) : (
+              <div className="task-actions">
+                {task.state !== 1 && (
                   <button
-                    className={`priority ${priorityClass}`}
-                    onClick={() => beginEdit("priority", task.priority)}
+                    className="action-btn poppins-medium"
+                    onClick={() => updateTask({ state: 1 })}
                   >
-                    <PriorityIcon /> {priorityLabel}
-                    <MdOutlineEdit />
+                    <BiReset aria-hidden="true" />
+                    To do
                   </button>
                 )}
-              </div>
-            </section>
-            <EditableSection
-              label="Short description"
-              field="short_description"
-              value={task.short_description}
-              editingField={editingField}
-              draftValue={draftValue}
-              setDraftValue={setDraftValue}
-              beginEdit={beginEdit}
-              saveEdit={saveEdit}
-              cancelEdit={() => setEditingField("")}
-            />
-            <EditableSection
-              label="Description"
-              field="description"
-              value={task.description}
-              multiline
-              editingField={editingField}
-              draftValue={draftValue}
-              setDraftValue={setDraftValue}
-              beginEdit={beginEdit}
-              saveEdit={saveEdit}
-              cancelEdit={() => setEditingField("")}
-            />
-            {editingField === "priority" && (
-              <div className="edit-actions priority-edit">
-                <button onClick={() => setEditingField("")}>Cancel</button>
-                <button className="save" onClick={saveEdit}>
-                  Save
-                </button>
-              </div>
-            )}
-          </article>
-          <div className="user-comments-section">
-            <div className="user-comments">
-              <textarea
-                name="comment-input"
-                className="comment-input poppins-regular"
-                cols="148"
-                rows="4"
-                placeholder="Add your comment here ..."
-                value={comment.comment}
-                onChange={(e) =>
-                  setComment({ ...comment, comment: e.target.value })
-                }
-              ></textarea>
-              <div className="actions">
-                <button
-                  className="post-comment poppins-semibold"
-                  onClick={() => postCommentFn()}
-                >
-                  Post
-                </button>
-              </div>
-            </div>
-          </div>
-          <h3 className="poppins-semibold activity-log-title">Activity Log</h3>
-          {activitiesAndComments.length !== 0 ? (
-            <div className="poppins-regular user-activities">
-              {activitiesAndComments.map((activity, index) => {
-                return (
-                  <div
-                    key={index}
-                    className={activity.activity_id ? "activity" : "comment"}
+                {task.state === 1 && (
+                  <button
+                    className="action-btn poppins-medium"
+                    onClick={() => updateTask({ state: 2 })}
                   >
-                    <div className="activity-header">
-                      <p className="activity-user">
-                        {activity.created_by === userId ? "Me" : "Other user"}
-                      </p>
-                      <div className="dot"></div>
-                      <p className="activity-time">
-                        {new Date(activity.created_on).toLocaleString()}
-                      </p>
-                    </div>
-                    {activity.activity_id ? (
-                      <div className="updates">
-                        {activity.audits.map((audit, index) => {
-                          return (
-                            <div key={index} className="update">
-                              <div className="field">
-                                {fieldDisplayValues[audit.field].display}
-                              </div>
-                              {audit.type === "update" &&
-                              audit.old_value !== "[No audit]" ? (
-                                <div className="changes">
-                                  <span className="new-value">
-                                    {audit.field !== "workspace"
-                                      ? audit.field !== "assigned_to"
-                                        ? audit.field !== "state"
-                                          ? audit.field !== "priority"
-                                            ? audit.field !== "project"
-                                              ? audit.new_value === null ||
-                                                audit.new_value === ""
-                                                ? "Empty"
-                                                : audit.new_value
-                                              : audit.new_value !== null
-                                                ? project.name
-                                                : "Empty"
-                                            : TaskPriorities[audit.new_value]
-                                                .value
-                                          : TaskStates[audit.new_value].value
-                                        : audit.new_value === userId
-                                          ? "Me"
-                                          : "Other user"
-                                      : taskWorkspace.name}
-                                  </span>{" "}
-                                  was{" "}
-                                  <span className="old-value">
-                                    {audit.field !== "assigned_to"
-                                      ? audit.field !== "state"
-                                        ? audit.field !== "priority"
-                                          ? audit.field !== "project"
-                                            ? audit.old_value === null ||
-                                              audit.old_value === ""
-                                              ? "Empty"
-                                              : audit.old_value
-                                            : audit.old_value !== null
-                                              ? projectsHistory[audit.old_value]
-                                              : "Empty"
-                                          : TaskPriorities[audit.old_value]
-                                              .value
-                                        : TaskStates[audit.old_value].value
-                                      : audit.old_value === userId
-                                        ? "Me"
-                                        : "Other user"}
-                                  </span>
-                                </div>
-                              ) : audit.type === "update" &&
-                                audit.old_value === "[No audit]" ? (
-                                <div className="changes">
-                                  <span className="new-value">
-                                    {audit.field !== "workspace"
-                                      ? audit.field !== "assigned_to"
-                                        ? audit.field !== "state"
-                                          ? audit.field !== "priority"
-                                            ? audit.field !== "project"
-                                              ? audit.new_value === null ||
-                                                audit.new_value === ""
-                                                ? "Empty"
-                                                : audit.new_value
-                                              : audit.new_value !== null
-                                                ? project.name
-                                                : "Empty"
-                                            : TaskPriorities[audit.new_value]
-                                                .value
-                                          : TaskStates[audit.new_value].value
-                                        : audit.new_value === userId
-                                          ? "Me"
-                                          : "Other user"
-                                      : taskWorkspace.name}
-                                  </span>
-                                </div>
-                              ) : (
-                                <div className="insert">
-                                  {audit.field !== "workspace"
-                                    ? audit.field !== "assigned_to"
-                                      ? audit.field !== "state"
-                                        ? audit.field !== "priority"
-                                          ? audit.field !== "project"
-                                            ? audit.new_value
-                                            : project.project_id ===
-                                                audit.new_value
-                                              ? project.name
-                                              : projectsHistory[audit.new_value]
-                                          : TaskPriorities[audit.new_value]
-                                              .value
-                                        : TaskStates[audit.new_value].value
-                                      : audit.new_value === userId
-                                        ? "Me"
-                                        : "Other user"
-                                    : taskWorkspace.name}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="comment-content">
-                        <IconContext.Provider
-                          value={{ color: "var(--primary-color)" }}
-                        >
-                          <FaRegCommentAlt />
-                        </IconContext.Provider>
-                        {activity.value}
-                      </div>
-                    )}
+                    <GrFormClock aria-hidden="true" />
+                    Doing
+                  </button>
+                )}
+                {task.state !== 3 && (
+                  <button
+                    className="action-btn complete poppins-medium"
+                    onClick={() => updateTask({ state: 3 })}
+                  >
+                    <IoCheckmark aria-hidden="true" />
+                    Done
+                  </button>
+                )}
+                <button
+                  className="action-btn delete poppins-medium"
+                  onClick={deleteTask}
+                >
+                  <IoTrashOutline aria-hidden="true" />
+                  Delete
+                </button>
+              </div>
+            </div>
+
+            <article className="task-details-card">
+              <header className="task-card-header">
+                <div className="task-heading">
+                  <div className="heading-eyebrow-row">
+                    <p className="task-eyebrow poppins-medium">Task details</p>
+                    <span className={`task-state ${stateClass} poppins-medium`}>
+                      {stateLabel}
+                    </span>
                   </div>
-                );
-              })}
-            </div>
-          ) : !userActivities.loaded || !userComments.loaded ? (
-            <div
-              style={{ textAlign: "center", paddingBlock: "8px" }}
-              className="poppins-medium"
-            >
-              Loading user activities ...
-            </div>
-          ) : (
-            <div
-              style={{ textAlign: "center", paddingBlock: "8px" }}
-              className="poppins-medium"
-            >
-              No activities
-            </div>
-          )}
+                  <h1 className="poppins-semibold" title={task.name}>
+                    {task.name}
+                  </h1>
+                </div>
+                <p className="updated-at poppins-regular">
+                  <FiClock aria-hidden="true" />
+                  <span>
+                    Updated{" "}
+                    {new Date(task.updated_on).toLocaleDateString("fr")} at{" "}
+                    {new Date(task.updated_on).toLocaleTimeString("fr")}
+                  </span>
+                </p>
+              </header>
+
+              <section className="task-meta poppins-regular">
+                <div className="meta-item">
+                  <span className="meta-label">
+                    <FiUser aria-hidden="true" />
+                    Assigned to
+                  </span>
+                  <strong className="meta-value">
+                    {task.assigned_to === userId
+                      ? "Me"
+                      : task.assigned_to || "Unassigned"}
+                  </strong>
+                </div>
+                <div className="meta-item">
+                  <span className="meta-label">
+                    <FiFolder aria-hidden="true" />
+                    Project
+                  </span>
+                  {task.project ? (
+                    <Link
+                      to={`/auth/${user}/modern/workspace/${workspace}/project/${project.project_id}?backUrl=task&id=${taskId}`}
+                      className="parent-project poppins-medium"
+                      title={project.name}
+                    >
+                      <MdOutlineFolder aria-hidden="true" />
+                      <span>
+                        {truncateProjectName(project.name) || "Loading…"}
+                      </span>
+                    </Link>
+                  ) : (
+                    <span className="standalone-badge poppins-medium">
+                      Standalone
+                    </span>
+                  )}
+                </div>
+                <div className="meta-item">
+                  <span className="meta-label">
+                    <FiLayers aria-hidden="true" />
+                    Workspace
+                  </span>
+                  <strong className="meta-value">
+                    {taskWorkspace.name || "—"}
+                  </strong>
+                </div>
+                <div className="meta-item">
+                  <span className="meta-label">
+                    <FiFlag aria-hidden="true" />
+                    Priority
+                  </span>
+                  {editingField === "priority" ? (
+                    <select
+                      className="inline-select poppins-regular"
+                      value={draftValue}
+                      onChange={(event) => setDraftValue(event.target.value)}
+                    >
+                      <option value="1">High</option>
+                      <option value="2">Medium</option>
+                      <option value="3">Low</option>
+                    </select>
+                  ) : (
+                    <button
+                      className={`priority-button ${priorityClass} poppins-medium`}
+                      onClick={() => beginEdit("priority", task.priority)}
+                    >
+                      <PriorityIcon aria-hidden="true" />
+                      {priorityLabel}
+                      <MdOutlineEdit aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </section>
+
+              {editingField === "priority" && (
+                <div className="edit-actions priority-edit">
+                  <button
+                    className="cancel-btn poppins-medium"
+                    onClick={() => setEditingField("")}
+                  >
+                    Cancel
+                  </button>
+                  <button className="save poppins-medium" onClick={saveEdit}>
+                    Save
+                  </button>
+                </div>
+              )}
+
+              <div className="task-sections">
+                <EditableSection
+                  label="Short description"
+                  field="short_description"
+                  value={task.short_description}
+                  placeholder="No short description provided."
+                  editingField={editingField}
+                  draftValue={draftValue}
+                  setDraftValue={setDraftValue}
+                  beginEdit={beginEdit}
+                  saveEdit={saveEdit}
+                  cancelEdit={() => setEditingField("")}
+                />
+                <EditableSection
+                  label="Description"
+                  field="description"
+                  value={task.description}
+                  placeholder="No description provided."
+                  multiline
+                  editingField={editingField}
+                  draftValue={draftValue}
+                  setDraftValue={setDraftValue}
+                  beginEdit={beginEdit}
+                  saveEdit={saveEdit}
+                  cancelEdit={() => setEditingField("")}
+                />
+              </div>
+            </article>
+
+            <section className="detail-panel activity-panel">
+              <div className="panel-header">
+                <div className="panel-title-group">
+                  <span className="panel-icon" aria-hidden="true">
+                    <FiActivity />
+                  </span>
+                  <h2 className="panel-title poppins-semibold">
+                    Comments &amp; Activity Log
+                  </h2>
+                  <span className="panel-count poppins-medium">
+                    {activitiesAndComments.length}
+                  </span>
+                </div>
+              </div>
+
+              <div className="comment-composer">
+                <textarea
+                  name="comment-input"
+                  className="comment-input poppins-regular"
+                  rows="3"
+                  placeholder="Write a comment or progress note…"
+                  value={comment.comment}
+                  onChange={(e) =>
+                    setComment({ ...comment, comment: e.target.value })
+                  }
+                />
+                <div className="composer-actions">
+                  <button
+                    className="post-comment poppins-medium"
+                    onClick={postCommentFn}
+                    disabled={!comment.comment.trim()}
+                  >
+                    <FiSend aria-hidden="true" />
+                    Post comment
+                  </button>
+                </div>
+              </div>
+
+              {activitiesAndComments.length !== 0 ? (
+                <div className="user-activities poppins-regular">
+                  {activitiesAndComments.map((activity, index) => {
+                    const isActivity = Boolean(activity.activity_id);
+                    const authorLabel =
+                      activity.created_by === userId ? "Me" : "Other user";
+                    return (
+                      <div
+                        key={
+                          activity.activity_id ||
+                          activity.comment_id ||
+                          `item-${index}`
+                        }
+                        className={`timeline-item ${isActivity ? "activity" : "comment"}`}
+                      >
+                        <div className="timeline-marker" aria-hidden="true">
+                          {isActivity ? <FiActivity /> : <FiMessageSquare />}
+                        </div>
+                        <div className="timeline-body">
+                          <div className="activity-header">
+                            <span className="activity-user poppins-medium">
+                              {authorLabel}
+                            </span>
+                            <span className="dot" aria-hidden="true" />
+                            <span className="activity-type">
+                              {isActivity ? "Updated task" : "Commented"}
+                            </span>
+                            <span className="activity-time">
+                              {new Date(activity.created_on).toLocaleString()}
+                            </span>
+                          </div>
+                          {isActivity ? (
+                            <div className="updates">
+                              {activity.audits.map((audit, auditIndex) => (
+                                <div key={auditIndex} className="update">
+                                  <span className="field poppins-medium">
+                                    {fieldDisplayValues[audit.field]?.display ||
+                                      audit.field}
+                                  </span>
+                                  {audit.type === "update" &&
+                                  audit.old_value !== "[No audit]" ? (
+                                    <div className="changes">
+                                      <span className="new-value">
+                                        {formatAuditValue(
+                                          audit.field,
+                                          audit.new_value,
+                                          false,
+                                        )}
+                                      </span>
+                                      <span className="change-sep">was</span>
+                                      <span className="old-value">
+                                        {formatAuditValue(
+                                          audit.field,
+                                          audit.old_value,
+                                          true,
+                                        )}
+                                      </span>
+                                    </div>
+                                  ) : (
+                                    <div className="changes">
+                                      <span className="new-value">
+                                        {formatAuditValue(
+                                          audit.field,
+                                          audit.new_value,
+                                          false,
+                                        )}
+                                      </span>
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <p className="comment-content">{activity.value}</p>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : !userActivities.loaded || !userComments.loaded ? (
+                <div className="activity-state poppins-regular">
+                  Loading activity log…
+                </div>
+              ) : (
+                <div className="panel-empty compact poppins-regular">
+                  <span className="panel-empty-icon" aria-hidden="true">
+                    <FiActivity />
+                  </span>
+                  <strong className="poppins-medium">No activity yet</strong>
+                  <span>Updates and comments on this task will show up here.</span>
+                </div>
+              )}
+            </section>
+          </div>
         </main>
       </div>
     </div>
@@ -840,6 +890,7 @@ function EditableSection({
   label,
   field,
   value,
+  placeholder,
   multiline,
   editingField,
   draftValue,
@@ -854,27 +905,36 @@ function EditableSection({
       <div className="section-heading">
         <h2 className="poppins-semibold">{label}</h2>
         {!editing && (
-          <button onClick={() => beginEdit(field, value)}>
-            <MdOutlineEdit /> Edit
+          <button
+            className="edit-trigger poppins-medium"
+            onClick={() => beginEdit(field, value)}
+          >
+            <MdOutlineEdit aria-hidden="true" />
+            Edit
           </button>
         )}
       </div>
       {editing ? (
-        <>
+        <div className="edit-form">
           <textarea
-            rows={multiline ? 6 : 2}
+            className="edit-textarea poppins-regular"
+            rows={multiline ? 5 : 2}
             value={draftValue}
             onChange={(event) => setDraftValue(event.target.value)}
           />
           <div className="edit-actions">
-            <button onClick={cancelEdit}>Cancel</button>
-            <button className="save" onClick={saveEdit}>
+            <button className="cancel-btn poppins-medium" onClick={cancelEdit}>
+              Cancel
+            </button>
+            <button className="save poppins-medium" onClick={saveEdit}>
               Save
             </button>
           </div>
-        </>
+        </div>
       ) : (
-        <p>{value || "No description provided."}</p>
+        <p className={`content-text${!value ? " empty" : ""}`}>
+          {value || placeholder}
+        </p>
       )}
     </section>
   );
