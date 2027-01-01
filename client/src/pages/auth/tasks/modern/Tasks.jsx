@@ -11,7 +11,13 @@ import getNewAccessTokenUtil from "./utils/getNewAccessTokenUtil";
 import createNewTaskUtil from "./utils/createNewTaskUtil";
 import deleteTaskUtil from "./utils/deleteTaskUtil";
 import { MdOutlineRadioButtonChecked } from "react-icons/md";
-import { FiFilter, FiPlus, FiTrash2 } from "react-icons/fi";
+import {
+  FiChevronLeft,
+  FiChevronRight,
+  FiFilter,
+  FiPlus,
+  FiTrash2,
+} from "react-icons/fi";
 
 import "./Tasks.css";
 import { RiAlarmWarningFill } from "react-icons/ri";
@@ -42,6 +48,8 @@ const taskPriorities = {
     3: "low",
   },
 };
+
+const TASKS_PER_PAGE = 15;
 
 export default function TasksPageModern({
   user,
@@ -93,6 +101,7 @@ export default function TasksPageModern({
   const [sortingApplied, setSortingApplied] = useState(0);
   const [sortedList, setSortedList] = useState([]);
   const [filteredAndSortedList, setFilteredAndSortedList] = useState([]);
+  const [page, setPage] = useState(0);
 
   const { token, sessionId, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
@@ -109,6 +118,15 @@ export default function TasksPageModern({
   const allDisplayedTasksSelected =
     displayedTasks.length > 0 &&
     displayedTasks.every((task) => selectedTaskIds.includes(task.task_id));
+  const pageCount = Math.max(
+    1,
+    Math.ceil(displayedTasks.length / TASKS_PER_PAGE),
+  );
+  const currentPage = Math.min(page, pageCount - 1);
+  const visibleTasks = displayedTasks.slice(
+    currentPage * TASKS_PER_PAGE,
+    (currentPage + 1) * TASKS_PER_PAGE,
+  );
 
   useEffect(() => {
     fetchUserTasksUtil(
@@ -356,6 +374,7 @@ export default function TasksPageModern({
   };
 
   const applyFilters = () => {
+    setPage(0);
     setFiltersApplied(filtersApplied + 1);
     setTimeout(() => {
       setFiltersCleared(0);
@@ -364,6 +383,7 @@ export default function TasksPageModern({
   };
 
   const clearFilters = () => {
+    setPage(0);
     setFiltersApplied(0);
     setFilters({});
     setFilteredTasksList([]);
@@ -472,11 +492,13 @@ export default function TasksPageModern({
   };
 
   const applySort = () => {
+    setPage(0);
     setSortingApplied(sortingApplied + 1);
     closeSortingPopup();
   };
 
   const clearSort = () => {
+    setPage(0);
     setSortingApplied(0);
     setSortBy({ type: 1 });
     setSortedList([]);
@@ -1013,7 +1035,7 @@ export default function TasksPageModern({
                   </tr>
                 </thead>
                 <tbody>
-                  {displayedTasks.map((task) => {
+                  {visibleTasks.map((task) => {
                     return (
                       <tr
                         className={
@@ -1104,13 +1126,41 @@ export default function TasksPageModern({
                 </tbody>
                   </table>
                 </div>
-                <div className="tasks-table-footer">
+                <div className="tasks-pagination poppins-regular">
                   <span>
-                    {displayedTasks.length} {displayedTasks.length === 1 ? "task" : "tasks"}
+                    {displayedTasks.length > 0
+                      ? `Showing ${currentPage * TASKS_PER_PAGE + 1}–${Math.min(
+                          (currentPage + 1) * TASKS_PER_PAGE,
+                          displayedTasks.length,
+                        )} of ${displayedTasks.length} ${
+                          displayedTasks.length === 1 ? "task" : "tasks"
+                        }`
+                      : "0 tasks"}
+                    {hasSelectedTasks
+                      ? ` · ${selectedTaskIds.length} selected`
+                      : ""}
                   </span>
-                  {hasSelectedTasks ? (
-                    <span>{selectedTaskIds.length} selected</span>
-                  ) : null}
+                  <div className="pagination-controls">
+                    <button
+                      type="button"
+                      aria-label="Previous tasks page"
+                      disabled={currentPage === 0}
+                      onClick={() => setPage(currentPage - 1)}
+                    >
+                      <FiChevronLeft aria-hidden="true" />
+                    </button>
+                    <span>
+                      {currentPage + 1} / {pageCount}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Next tasks page"
+                      disabled={currentPage >= pageCount - 1}
+                      onClick={() => setPage(currentPage + 1)}
+                    >
+                      <FiChevronRight aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : (

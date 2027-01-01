@@ -968,7 +968,7 @@ export default function ProjectsPageModern({
                 </tbody>
                   </table>
                 </div>
-                <div className="projects-pagination">
+                <div className="projects-pagination poppins-regular">
                   <span>
                     Showing {currentPage * PROJECTS_PER_PAGE + 1}–
                     {Math.min(

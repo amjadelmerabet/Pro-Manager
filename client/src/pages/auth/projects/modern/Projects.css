@@ -1,6 +1,7 @@
 .projects-page-modern .page-container {
   display: flex;
   min-height: 100vh;
+  background: #f7f8fc;
 }
 
 .projects-page-modern main {
@@ -743,7 +744,9 @@
   padding: 6px 12px;
   border-top: 1px solid #edf0f5;
   color: #7a8497;
+  font-family: "Poppins", sans-serif;
   font-size: 10px;
+  font-variant-numeric: tabular-nums;
 }
 
 .projects-page-modern main .projects-pagination .pagination-controls {
@@ -764,6 +767,13 @@
   color: #566176;
   background: #fff;
   cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.projects-page-modern main .projects-pagination .pagination-controls button:hover:not(:disabled) {
+  border-color: #d7d4f8;
+  color: #5148c9;
+  background: #f8f7ff;
 }
 
 .projects-page-modern main .projects-pagination .pagination-controls button:disabled {

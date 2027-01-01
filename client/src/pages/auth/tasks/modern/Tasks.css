@@ -1,6 +1,7 @@
 .tasks-page-modern .page-container {
   display: flex;
   min-height: 100vh;
+  background: #f7f8fc;
 }
 
 .tasks-page-modern main {
@@ -816,18 +817,53 @@
   font-variant-numeric: tabular-nums;
 }
 
-.tasks-page-modern main .tasks-table-footer {
+.tasks-page-modern main .tasks-pagination {
   min-height: 44px;
   flex: 0 0 auto;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
   padding: 6px 12px;
   border-top: 1px solid #edf0f5;
   color: #7a8497;
   background: #fff;
+  font-family: "Poppins", sans-serif;
   font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tasks-page-modern main .tasks-pagination .pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #596378;
+}
+
+.tasks-page-modern main .tasks-pagination .pagination-controls button {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e4e8ef;
+  border-radius: 8px;
+  color: #566176;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.tasks-page-modern main .tasks-pagination .pagination-controls button:hover:not(:disabled) {
+  border-color: #d7d4f8;
+  color: #5148c9;
+  background: #f8f7ff;
+}
+
+.tasks-page-modern main .tasks-pagination .pagination-controls button:disabled {
+  color: #c1c7d1;
+  background: #f8f9fb;
+  cursor: not-allowed;
 }
 
 .tasks-page-modern main .tasks-loading {
