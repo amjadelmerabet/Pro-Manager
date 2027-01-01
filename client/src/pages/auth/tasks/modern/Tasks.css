@@ -893,6 +893,10 @@
   transform: translate(-50%, -50%) scale(0.96);
 }
 
+.tasks-page-modern main .new-task-form {
+  width: min(620px, calc(100% - 40px));
+}
+
 .tasks-page-modern main .filters-popup.visible,
 .tasks-page-modern main .sorting-popup.visible,
 .tasks-page-modern main .new-task-form.visible {
@@ -1171,15 +1175,15 @@
   font-size: 19px;
 }
 
-.tasks-page-modern main .new-task-form > div:last-child {
+.tasks-page-modern main .new-task-form .new-task-fields {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 14px;
   margin: 0;
 }
 
-.tasks-page-modern main .new-task-form > div:last-child > div {
+.tasks-page-modern main .new-task-form .new-task-fields > div {
   min-width: 0;
   display: grid;
   align-content: start;
@@ -1187,30 +1191,31 @@
   margin: 0;
 }
 
-.tasks-page-modern main .new-task-form > div:last-child label {
+.tasks-page-modern main .new-task-form .new-task-fields label {
   color: #596378;
   font-size: 13px;
 }
 
-.tasks-page-modern main .new-task-form > div:last-child input:not([type="radio"]),
-.tasks-page-modern main .new-task-form > div:last-child select,
-.tasks-page-modern main .new-task-form > div:last-child textarea {
+.tasks-page-modern main .new-task-form .new-task-fields input:not([type="radio"]),
+.tasks-page-modern main .new-task-form .new-task-fields select,
+.tasks-page-modern main .new-task-form .new-task-fields textarea {
+  box-sizing: border-box;
   width: 100%;
-  min-height: 39px;
-  padding: 9px 10px;
+  min-height: 40px;
+  padding: 9px 11px;
   border: 1px solid #e3e7ef;
   border-radius: 9px;
   outline: none;
   color: #394357;
   background: #fff;
-  font: inherit;
+  font-family: "Poppins", sans-serif;
   font-size: 12px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-.tasks-page-modern main .new-task-form > div:last-child input:focus,
-.tasks-page-modern main .new-task-form > div:last-child select:focus,
-.tasks-page-modern main .new-task-form > div:last-child textarea:focus {
+.tasks-page-modern main .new-task-form .new-task-fields input:focus,
+.tasks-page-modern main .new-task-form .new-task-fields select:focus,
+.tasks-page-modern main .new-task-form .new-task-fields textarea:focus {
   border-color: #958ef0;
   box-shadow: 0 0 0 3px rgba(116, 107, 229, 0.12);
 }
@@ -1239,17 +1244,17 @@
 }
 
 .tasks-page-modern main .new-task-form .task-description-section {
-  grid-column: 1 / -1;
+  grid-column: auto;
 }
 
-.tasks-page-modern main .new-task-form > div:last-child textarea {
-  min-height: 105px;
+.tasks-page-modern main .new-task-form .new-task-fields textarea {
+  min-height: 108px;
   resize: vertical;
 }
 
 .tasks-page-modern main .new-task-form .create-task {
   min-height: 40px;
-  grid-column: 1 / -1;
+  grid-column: auto;
   justify-self: end;
   width: auto;
   padding: 9px 18px;
@@ -1281,7 +1286,7 @@
     grid-template-columns: 1fr;
   }
 
-  .tasks-page-modern main .new-task-form > div:last-child {
+  .tasks-page-modern main .new-task-form .new-task-fields {
     grid-template-columns: 1fr;
   }
 

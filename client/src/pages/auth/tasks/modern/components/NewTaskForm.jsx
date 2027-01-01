@@ -28,7 +28,7 @@ export default function NewTaskForm({
           New task
         </h2>
       </div>
-      <div>
+      <div className="new-task-fields">
         <div className="task-name-section">
           <label htmlFor="task-name" className="task-name-label poppins-medium">
             Name
