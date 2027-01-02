@@ -23,6 +23,17 @@
   box-shadow: 12px 0 32px rgba(15, 23, 42, 0.06);
 }
 
+.side-menu.dark {
+  --menu-bg: #0b1017;
+  --menu-muted: #8995a7;
+  --menu-line: rgba(148, 163, 184, 0.1);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(124, 116, 255, 0.1), transparent 42%),
+    var(--menu-bg);
+  border-right-color: #252d39;
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.16);
+}
+
 .side-menu * {
   box-sizing: border-box;
 }
@@ -86,6 +97,15 @@
 .side-menu .search-control:focus-within {
   border-color: rgba(139, 130, 255, 0.7);
   box-shadow: 0 0 0 3px rgba(139, 130, 255, 0.12);
+}
+.side-menu.dark .search-control,
+.side-menu.dark .workspace-card {
+  border-color: #252f3d;
+  background-color: #141b24;
+}
+.side-menu.dark .search-control:focus-within {
+  border-color: rgba(139, 130, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(139, 130, 255, 0.1);
 }
 .side-menu .search-control kbd {
   flex: 0 0 auto;
@@ -201,9 +221,44 @@
   color: #8490a3;
   stroke-width: 1.8;
 }
+.side-menu .sections .section .section-menu .menu-item-label {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.side-menu .sections .section .section-menu .coming-soon-label {
+  flex: 0 0 auto;
+  padding: 3px 5px;
+  border: 1px solid rgba(164, 157, 255, 0.18);
+  border-radius: 5px;
+  color: #b4b0dc;
+  background: rgba(124, 116, 255, 0.1);
+  font-size: 8px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
 .side-menu .sections .section .section-menu .section-menu-item:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.07);
+}
+.side-menu.dark .sections .section .section-menu .section-menu-item {
+  color: #aeb8c6;
+}
+.side-menu.dark .sections .section .section-menu .section-menu-item:hover {
+  color: #e1e6ee;
+  background: rgba(148, 163, 184, 0.08);
+}
+.side-menu.dark .sections .section .section-menu .section-menu-item.active {
+  color: #e5e3ff;
+  background: linear-gradient(90deg, rgba(124, 116, 255, 0.16), rgba(124, 116, 255, 0.06));
+  box-shadow: inset 2px 0 #7770c9;
+}
+.side-menu.dark .sections .section .section-menu .section-menu-item.active svg {
+  color: #aaa5e4;
+}
+.side-menu.dark .sections .section .section-menu .coming-soon-label {
+  border-color: rgba(164, 157, 255, 0.14);
+  color: #a5a1c8;
+  background: rgba(124, 116, 255, 0.08);
 }
 .side-menu .sections .section .section-menu .section-menu-item:hover svg {
   color: #c7c3ff;

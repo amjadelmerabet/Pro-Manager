@@ -314,8 +314,8 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 2px;
+  gap: 11px;
+  padding: 10px 4px;
   border: 0;
   border-bottom: 1px solid #f0f2f6;
   color: #293247;
@@ -334,8 +334,8 @@
 }
 
 .dashboard-page-modern main .activity-icon {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
   display: grid;
   place-items: center;
@@ -361,15 +361,20 @@
 .dashboard-page-modern main .activity-copy strong {
   overflow: hidden;
   color: #30394d;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.dashboard-page-modern main .activity-copy > span {
+.dashboard-page-modern main .activity-updated {
+  flex: 0 0 auto;
+  max-width: 86px;
+  margin-left: auto;
   color: #929aab;
-  font-size: 10px;
+  font-size: 11px;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .dashboard-page-modern main .activity-arrow {
@@ -1970,4 +1975,342 @@ color: rgb(45, 145, 200);
   .dashboard-page-modern main > div > .project-popup .project-task-meta {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.dashboard-page-modern.dark {
+  color-scheme: dark;
+  color: #e5eaf2;
+  background: #11151c;
+}
+
+.dashboard-page-modern.dark .page-container,
+.dashboard-page-modern.dark .page-container main {
+  color: #e5eaf2;
+  background: #11151c;
+}
+
+.dashboard-page-modern.dark .dashboard-heading h1,
+.dashboard-page-modern.dark .dashboard-reports .section-title,
+.dashboard-page-modern.dark .recent-activities-heading .section-title,
+.dashboard-page-modern.dark .activity-copy strong,
+.dashboard-page-modern.dark .activity-empty p,
+.dashboard-page-modern.dark .project-popup .project-name,
+.dashboard-page-modern.dark .task-popup .task-name,
+.dashboard-page-modern.dark .project-popup .project-tasks > .title,
+.dashboard-page-modern.dark .new-project-form .form-title,
+.dashboard-page-modern.dark .new-task-form .form-title {
+  color: #edf1f7;
+}
+
+.dashboard-page-modern.dark .dashboard-heading-note,
+.dashboard-page-modern.dark .dashboard-eyebrow,
+.dashboard-page-modern.dark .dashboard-reports .section-heading p,
+.dashboard-page-modern.dark .dashboard-report > .report-container > .report-title,
+.dashboard-page-modern.dark .activity-eyebrow,
+.dashboard-page-modern.dark .activity-updated,
+.dashboard-page-modern.dark .activity-empty,
+.dashboard-page-modern.dark .activity-empty span,
+.dashboard-page-modern.dark .table-pagination,
+.dashboard-page-modern.dark .new-task-form label,
+.dashboard-page-modern.dark .new-project-form label {
+  color: #a1adbd;
+}
+
+.dashboard-page-modern.dark .dashboard-reports .section,
+.dashboard-page-modern.dark .recent-activities,
+.dashboard-page-modern.dark .table-panel,
+.dashboard-page-modern.dark .project-popup,
+.dashboard-page-modern.dark .task-popup,
+.dashboard-page-modern.dark .new-project-form,
+.dashboard-page-modern.dark .new-task-form {
+  border-color: #303a49;
+  color: #e5eaf2;
+  background: #1a202a;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+}
+
+.dashboard-page-modern.dark .dashboard-report {
+  border-color: #303a49;
+  color: #e5eaf2;
+  background: #222a36;
+}
+
+.dashboard-page-modern.dark .activity-item {
+  border-bottom-color: #303a49;
+  color: #e5eaf2;
+}
+
+.dashboard-page-modern.dark .activity-item:hover,
+.dashboard-page-modern.dark .dashboard-reports .section-reports > .dashboard-report:hover {
+  background: #293342;
+}
+
+.dashboard-page-modern.dark .activity-count,
+.dashboard-page-modern.dark .dashboard-reports .section-icon,
+.dashboard-page-modern.dark .activity-icon {
+  color: #b6afff;
+  background: #302c50;
+}
+
+.dashboard-page-modern.dark .activity-icon.task {
+  color: #82d3b5;
+  background: #203d39;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section .controls > div {
+  color: #a6b1c1;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section .controls > .selected {
+  color: #c5c0ff;
+  background: #302c50;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section .table-panel {
+  border-color: #303a49;
+  background: #1a202a;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section table {
+  color: #e5eaf2;
+  background: #1a202a;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section table th,
+.dashboard-page-modern.dark .project-popup .project-tasks-table th {
+  border-bottom-color: #303a49;
+  color: #a8b3c3;
+  background: #222a36;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section table td,
+.dashboard-page-modern.dark .project-popup .project-tasks-table td {
+  border-bottom-color: #2b3442;
+  color: #c7cfdb;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section table tr:hover,
+.dashboard-page-modern.dark .project-popup .project-tasks-table tr:hover {
+  background: #242d3a;
+}
+
+.dashboard-page-modern.dark .table-empty,
+.dashboard-page-modern.dark .activity-empty p {
+  color: #b5bfce;
+}
+
+.dashboard-page-modern.dark .table-pagination,
+.dashboard-page-modern.dark .project-popup .actions,
+.dashboard-page-modern.dark .task-popup .actions {
+  border-color: #303a49;
+  color: #a8b3c3;
+}
+
+.dashboard-page-modern.dark .pagination-controls button,
+.dashboard-page-modern.dark .project-popup .actions .action,
+.dashboard-page-modern.dark .task-popup .actions .action,
+.dashboard-page-modern.dark .quick-actions > .new-project {
+  border-color: #394454;
+  color: #d3dbe7;
+  background: #252e3b;
+}
+
+.dashboard-page-modern.dark .project-popup > .project-info,
+.dashboard-page-modern.dark .task-popup > .task-info,
+.dashboard-page-modern.dark .project-popup .project-task-card {
+  border-color: #303a49;
+  color: #aeb8c7;
+  background: #222a36;
+}
+
+.dashboard-page-modern.dark .project-popup .project-task-card:hover {
+  border-color: #4b536c;
+  background: #293342;
+}
+
+.dashboard-page-modern.dark .project-state.not-started,
+.dashboard-page-modern.dark .task-state.to-do {
+  color: #e8a1ab;
+  background: #492832;
+}
+
+.dashboard-page-modern.dark .project-state.in-progress,
+.dashboard-page-modern.dark .task-state.doing {
+  color: #e8c47e;
+  background: #493b24;
+}
+
+.dashboard-page-modern.dark .project-state.completed,
+.dashboard-page-modern.dark .task-state.done {
+  color: #84d2b1;
+  background: #203e35;
+}
+
+.dashboard-page-modern.dark .project-popup .description-label,
+.dashboard-page-modern.dark .task-popup .task-details label,
+.dashboard-page-modern.dark .project-popup .project-task-name strong,
+.dashboard-page-modern.dark .project-popup .project-task-meta strong {
+  color: #cbd3df;
+}
+
+.dashboard-page-modern.dark .project-popup .project-details > .description,
+.dashboard-page-modern.dark .task-popup .task-details input,
+.dashboard-page-modern.dark .task-popup .task-details textarea,
+.dashboard-page-modern.dark .new-project-form input,
+.dashboard-page-modern.dark .new-project-form textarea,
+.dashboard-page-modern.dark .new-task-form input:not([type="radio"]),
+.dashboard-page-modern.dark .new-task-form select,
+.dashboard-page-modern.dark .new-task-form textarea {
+  border-color: #394454;
+  color: #e5eaf2;
+  background: #141a22;
+}
+
+.dashboard-page-modern.dark .new-task-form .task-priorities > div {
+  border-color: #394454;
+  color: #c1cada;
+  background: #222a36;
+}
+
+.dashboard-page-modern.dark .new-task-form .task-priorities > div:has(input:checked) {
+  border-color: #615a9d;
+  color: #d0ccff;
+  background: #302c50;
+}
+
+.dashboard-page-modern.dark .new-task-form .new-task-eyebrow,
+.dashboard-page-modern.dark .new-project-form .new-project-eyebrow {
+  color: #aaa2ff;
+}
+
+.dashboard-page-modern.dark .new-task-form .close-form,
+.dashboard-page-modern.dark .new-project-form .close-form,
+.dashboard-page-modern.dark .project-popup .close-popup,
+.dashboard-page-modern.dark .task-popup .close-popup {
+  border-color: #394454;
+  color: #c4ccda;
+  background: #252e3b;
+}
+
+@media (max-width: 720px) {
+  .dashboard-page-modern.dark {
+    background: #11151c;
+  }
+}
+
+.dashboard-page-modern.dark main .dashboard-reports .section-reports > .dashboard-report {
+  border-color: #303a49;
+  color: #e5eaf2;
+  background-color: #222a36;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section .pagination-controls button {
+  border-color: #394454;
+  color: #d3dbe7;
+  background: #252e3b;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section .pagination-controls button:disabled {
+  color: #738093;
+  background: #1c242f;
+}
+
+.dashboard-page-modern.dark main > div > .task-popup .task-details input.short-description,
+.dashboard-page-modern.dark main > div > .task-popup .task-details textarea.description {
+  border-color: #394454;
+  color: #e5eaf2;
+  background-color: #141a22;
+}
+
+.dashboard-page-modern.dark main > div > .task-popup .task-details input.short-description:focus,
+.dashboard-page-modern.dark main > div > .task-popup .task-details textarea.description:focus {
+  border-color: #958ef0;
+  box-shadow: 0 0 0 3px rgba(149, 142, 240, 0.16);
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-state.not-started,
+.dashboard-page-modern.dark main > div > .task-popup .task-state.to-do,
+.dashboard-page-modern.dark main > div > .project-popup .project-task-tags .task-state.to-do {
+  color: #e8a1ab;
+  background: #492832;
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-state.in-progress,
+.dashboard-page-modern.dark main > div > .task-popup .task-state.doing,
+.dashboard-page-modern.dark main > div > .project-popup .project-task-tags .task-state.doing {
+  color: #e8c47e;
+  background: #493b24;
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-state.completed,
+.dashboard-page-modern.dark main > div > .task-popup .task-state.done,
+.dashboard-page-modern.dark main > div > .project-popup .project-task-tags .task-state.done {
+  color: #84d2b1;
+  background: #203e35;
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-task-tags .task-priority.high {
+  color: #e8a1ab;
+  background: #492832;
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-task-tags .task-priority.medium {
+  color: #e8c47e;
+  background: #493b24;
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-task-tags .task-priority.low {
+  color: #8fcee6;
+  background: #203b4a;
+}
+
+.dashboard-page-modern.dark main > div > .task-popup > .task-header > .task-name {
+  color: #f1f4fa;
+}
+
+.dashboard-page-modern.dark main > div > .task-popup .actions .parent-project {
+  color: #9bc9f0;
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-tasks-heading .title {
+  color: #e5eaf2;
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-tasks-heading > span {
+  color: #c5c0ff;
+  background: #302c50;
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-task-mark.to-do,
+.dashboard-page-modern.dark main > div > .project-popup .project-task-mark.not-started {
+  color: #e58c9a;
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-task-mark.doing,
+.dashboard-page-modern.dark main > div > .project-popup .project-task-mark.in-progress {
+  color: #dfb66f;
+}
+
+.dashboard-page-modern.dark main > div > .project-popup .project-task-mark.done,
+.dashboard-page-modern.dark main > div > .project-popup .project-task-mark.completed {
+  color: #78c6a6;
+}
+
+.dashboard-page-modern.dark .page-container main .dashboard-heading-copy h1 {
+  color: #f1f4fa;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section .projects-table .not-started,
+.dashboard-page-modern.dark main > div > section .bottom-section .tasks-table .to-do {
+  color: #e58c9a;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section .projects-table .in-progress,
+.dashboard-page-modern.dark main > div > section .bottom-section .tasks-table .doing {
+  color: #dfb66f;
+}
+
+.dashboard-page-modern.dark main > div > section .bottom-section .projects-table .completed,
+.dashboard-page-modern.dark main > div > section .bottom-section .tasks-table .done {
+  color: #78c6a6;
 }

@@ -28,6 +28,7 @@ import fetchTaskProjectsHistoryUtil from "../classic/utils/fetchTaskProjectsHist
 import postNewCommentUtil from "../utils/postNewCommentUtil";
 import fetchUserCommentsUtil from "../../utils/fetchUserCommentsUtil";
 import fetchTaskWorkspaceUtil from "./utils/fetchTaskWorkspaceUtil";
+import useModernTheme from "../../utils/useModernTheme";
 
 const states = {
   1: ["To do", "to-do"],
@@ -98,6 +99,7 @@ export default function TaskPageModern({
   setPreviewModernUI,
   setCheckingNewUserDone,
 }) {
+  const isDark = useModernTheme(userId);
   const { taskId } = useParams();
   const navigate = useNavigate();
   const [task, setTask] = useState({});
@@ -517,10 +519,11 @@ export default function TaskPageModern({
 
   if (!Object.keys(task).length)
     return (
-      <div className="task-page-modern">
+      <div className={`task-page-modern${isDark ? " dark" : ""}`}>
         <div className="page-container">
           <SideMenu
             user={user}
+            darkMode={isDark}
             setPreviewModernUI={setPreviewModernUI}
             useLocalRecentWork={true}
             setAuthentication={setAuthentication}
@@ -542,10 +545,11 @@ export default function TaskPageModern({
     priorities[task.priority] || priorities[3];
 
   return (
-    <div className="task-page-modern">
+    <div className={`task-page-modern${isDark ? " dark" : ""}`}>
       <div className="page-container">
         <SideMenu
           user={user}
+          darkMode={isDark}
           setPreviewModernUI={setPreviewModernUI}
           useLocalRecentWork={true}
           setAuthentication={setAuthentication}

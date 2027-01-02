@@ -1221,15 +1221,23 @@
 }
 
 .tasks-page-modern main .new-task-form .task-priorities {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 
+.tasks-page-modern main .new-task-form .task-priority-section {
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
 .tasks-page-modern main .new-task-form .task-priorities > div {
+  width: 100%;
   min-width: 0;
   display: flex;
   align-items: center;
+  box-sizing: border-box;
   gap: 5px;
   padding: 9px 7px;
   border: 1px solid #e8ebf2;
@@ -1237,6 +1245,18 @@
   color: #596378;
   background: #f8f9fc;
   font-size: 10px;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.tasks-page-modern main .new-task-form .task-priorities > div > label {
+  color: inherit;
+  white-space: nowrap;
+}
+
+.tasks-page-modern main .new-task-form .task-priorities > div:has(input:checked) {
+  border-color: #d7d4f8;
+  color: #5148c9;
+  background: #f2f1ff;
 }
 
 .tasks-page-modern main .new-task-form .task-priorities input {

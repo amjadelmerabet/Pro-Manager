@@ -107,14 +107,19 @@ export default function Insights({
   const [taskUpdatePeriod, setTaskUpdatePeriod] = useState("date");
   const [projectUpdateType, setProjectUpdateType] = useState("column");
   const [taskUpdateType, setTaskUpdateType] = useState("column");
-  const [theme, setTheme] = useState("");
+  const [theme, setTheme] = useState(
+    () => sessionStorage.getItem(`userTheme-${userId}`) || "",
+  );
 
   const { token, workspaceId } = JSON.parse(sessionStorage.getItem("authUser"));
 
   useEffect(() => {
     const loadTheme = async () => {
       const userTheme = await cookieStore.get(`userTheme-${userId}`);
-      if (userTheme) setTheme(userTheme.value);
+      if (userTheme) {
+        setTheme(userTheme.value);
+        sessionStorage.setItem(`userTheme-${userId}`, userTheme.value);
+      }
     };
     loadTheme();
   }, [userId]);
@@ -540,6 +545,7 @@ export default function Insights({
       <div className="page-container">
         <SideMenu
           user={user}
+          darkMode={isDark}
           setPreviewModernUI={setPreviewModernUI}
           recentWork={[]}
           useLocalRecentWork={false}

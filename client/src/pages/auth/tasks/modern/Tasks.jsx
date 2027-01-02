@@ -10,6 +10,7 @@ import fetchUserProjectsUtil from "../../projects/modern/utils/fetchUserProjects
 import getNewAccessTokenUtil from "./utils/getNewAccessTokenUtil";
 import createNewTaskUtil from "./utils/createNewTaskUtil";
 import deleteTaskUtil from "./utils/deleteTaskUtil";
+import useModernTheme from "../../utils/useModernTheme";
 import { MdOutlineRadioButtonChecked } from "react-icons/md";
 import {
   FiChevronLeft,
@@ -58,6 +59,7 @@ export default function TasksPageModern({
   setPreviewModernUI,
   setCheckingNewUserDone,
 }) {
+  const isDark = useModernTheme(userId);
   const navigate = useNavigate();
   const [tries, setTries] = useState(0);
   const [tokenValidated, setTokenValidated] = useState(false);
@@ -505,10 +507,11 @@ export default function TasksPageModern({
   };
 
   return (
-    <div className="tasks-page-modern">
+    <div className={`tasks-page-modern${isDark ? " dark" : ""}`}>
       <div className="page-container">
         <SideMenu
           user={user}
+          darkMode={isDark}
           setPreviewModernUI={setPreviewModernUI}
           useLocalRecentWork={true}
           setAuthentication={setAuthentication}
