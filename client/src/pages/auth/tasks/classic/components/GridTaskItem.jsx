@@ -8,10 +8,12 @@ import { RiAlarmWarningFill } from "react-icons/ri";
 
 // Styles
 import "./GridTaskItem.css";
-import { TbCheck, TbClock } from "react-icons/tb";
+import { TbCheck, TbClock, TbFolderFilled } from "react-icons/tb";
 
 export default function GridTaskItem({
   task,
+  projects = [],
+  projectsFetched = false,
   openTaskClass,
   openTask,
   hoverOverTask,
@@ -24,6 +26,13 @@ export default function GridTaskItem({
   userId,
   theme,
 }) {
+  const linkedProject = projects.find(
+    (project) => String(project.project_id) === String(task.project),
+  );
+  const projectLabel = task.project
+    ? linkedProject?.name || (projectsFetched ? "No project" : "Loading ...")
+    : "No project";
+
   return (
     <div
       className="task"
@@ -129,7 +138,16 @@ export default function GridTaskItem({
         </button>
       </div>
       <div className="task-header">
-        <div className="priority task-icon">
+        <div
+          className={
+            "priority task-icon" +
+            (task.priority === 1
+              ? " high-priority"
+              : task.priority === 2
+                ? " medium-priority"
+                : " low-priority")
+          }
+        >
           <IconContext.Provider
             value={{
               style: {
@@ -191,7 +209,13 @@ export default function GridTaskItem({
             {task.state === 1 ? "To do" : task.state === 2 ? "Doing" : "Done"}
           </div>
         </div>
-        <div className="short-description">{task.short_description}</div>
+        <div className="project-field">
+          <div className="property-name poppins-semibold">Project</div>
+          <div className="property-value project-value">
+            <TbFolderFilled aria-hidden="true" />
+            <span>{projectLabel}</span>
+          </div>
+        </div>
       </div>
       <div className="updated poppins-regular">Updated {updatedStatus}</div>
     </div>

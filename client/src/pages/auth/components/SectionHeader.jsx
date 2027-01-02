@@ -16,6 +16,9 @@ export default function SectionHeader(props) {
   const [kanbanSelectVisible, setKanbanSelectVisible] = useState(false);
   const [toolTipShown, setToolTipShown] = useState(false);
   const [toolTipVisible, setToolTipVisible] = useState(false);
+  const activeFilterCount = Object.values(props.filter).filter(
+    (value) => Number(value) !== 0,
+  ).length;
 
   const handleButtonClick = () => {
     props.setPopupDisplay({ ...props.popupDisplay, active: true });
@@ -216,8 +219,7 @@ export default function SectionHeader(props) {
         </div>
         <div
           className={
-            "select-view" +
-            (props.page === "workspaces" ? " feature-disabled" : "")
+            "select-view"
           }
         >
           <button
@@ -225,7 +227,6 @@ export default function SectionHeader(props) {
               "list-view" + (props.selectedView == "list" ? " selected" : "")
             }
             onClick={() => setListView()}
-            disabled={props.page === "workspaces"}
           >
             <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
               <PiListBold />
@@ -236,7 +237,6 @@ export default function SectionHeader(props) {
               "grid-view" + (props.selectedView == "grid" ? " selected" : "")
             }
             onClick={() => setGridView()}
-            disabled={props.page === "workspaces"}
           >
             <IconContext.Provider value={{ style: { fontSize: "28px" } }}>
               <HiViewGrid />
@@ -465,20 +465,12 @@ export default function SectionHeader(props) {
         <button
           className={
             "filter-button poppins-regular" +
-            (Number(props.filter.state) === 0 && props.page === "tasks"
-              ? Number(props.filter.priority) === 0
-                ? " no-filters"
-                : ""
-              : " no-filters") +
+            (activeFilterCount === 0 ? " no-filters" : "") +
             (filterOpen ? " open" : "") +
             (props.applyFilters === 0 ? " draft-filters" : "") +
             (props.page === "workspaces" ? " feature-disabled" : "")
           }
-          data-filter-number-popup={
-            Object.values(props.filter).filter((property) =>
-              property !== "0" ? property : "",
-            ).length
-          }
+          data-filter-number-popup={activeFilterCount}
           onClick={() => openFilter()}
           disabled={props.page === "workspaces"}
         >

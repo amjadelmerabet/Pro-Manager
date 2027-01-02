@@ -11,9 +11,9 @@ export default function sortTasksUtil(tasks, sort) {
   } else if (Number(sort.sort_by) === 2) {
     unsortedList.sort((a, b) => {
       if (sort.type === 1) {
-        return a.priority - b.priority;
-      } else {
         return b.priority - a.priority;
+      } else {
+        return a.priority - b.priority;
       }
     });
   }

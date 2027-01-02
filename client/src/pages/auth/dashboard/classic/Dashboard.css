@@ -7,7 +7,8 @@
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   grid-column: 2 / -1;
-  height: 88vh;
+  height: auto;
+  min-height: 88vh;
 }
 
 .dashboard-container main.dark {
@@ -24,25 +25,55 @@
 
 .dashboard-container main .reports {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: fit-content;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(calc(100% - 64px), 900px);
   margin-inline: auto;
-  gap: 24px;
-  margin-block: 32px;
+  gap: 16px;
+  margin-block: 24px;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-page .dashboard-container main {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 88vh;
+  }
+
+  .dashboard-container main > .column-1,
+  .dashboard-container main > .column-2 {
+    grid-column: 1;
+  }
+
+  .dashboard-container main .column-2 > .selected {
+    min-height: 280px;
+    height: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .dashboard-container main .reports {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 32px);
+    gap: 12px;
+  }
 }
 
 .dashboard-container main .column-2 > .selected {
   margin: 16px 20px;
-  background-color: var(--primary-color);
+  background: linear-gradient(145deg, #ffffff, #f4f8fb);
+  border: 1px solid rgba(0, 119, 182, 0.14);
   padding: 16px 24px;
-  color: white;
-  border-radius: 12px;
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
-  height: calc(100% - 32px);
+  color: #193447;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(22, 59, 80, 0.08);
+  min-height: calc(88vh - 250px);
+  height: auto;
+  overflow: auto;
 }
 
 .dashboard-container main.dark .column-2 > .selected {
-  background-color: var(--primary-color-dark);
+  background: linear-gradient(145deg, #303b43, #252d33);
+  border-color: rgba(144, 224, 239, 0.14);
   color: rgb(225, 225, 225);
 }
 

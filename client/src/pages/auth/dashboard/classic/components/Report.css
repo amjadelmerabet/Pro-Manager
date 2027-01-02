@@ -1,38 +1,82 @@
 .dashboard-container .reports > .report {
-  width: 275px;
-  height: 165px;
-  background-color: var(--primary-color);
-  border-radius: 10px;
+  min-width: 0;
+  min-height: 154px;
+  padding: 18px 20px;
+  background: linear-gradient(145deg, #ffffff, #f4f8fb);
+  border: 1px solid rgba(0, 119, 182, 0.14);
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
-  color: white;
+  justify-content: space-between;
+  align-items: stretch;
+  color: #193447;
   position: relative;
-  transition:
-    box-shadow 250ms ease-in-out,
-    transform 250ms ease-in-out;
+  transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease;
 }
 
 .dashboard-container .reports > .report.dark {
-  background-color: var(--primary-color-dark);
+  background: linear-gradient(145deg, #303b43, #252d33);
+  border-color: rgba(144, 224, 239, 0.14);
   color: rgb(225, 225, 225);
 }
 
 .dashboard-container .reports > .report:hover {
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
-  transform: scale(1.05);
+  box-shadow: 0 10px 24px rgba(22, 59, 80, 0.14);
+  border-color: rgba(0, 119, 182, 0.4);
+  transform: translateY(-2px);
 }
 
 .dashboard-container main.dark .reports > .report:hover {
-  box-shadow: 0 0 12px white;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  border-color: rgba(144, 224, 239, 0.38);
+}
+
+.dashboard-container .reports .report-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dashboard-container .reports .report-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  color: var(--primary-color);
+  background: rgba(0, 119, 182, 0.1);
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.dashboard-container main.dark .reports .report-icon {
+  color: #90e0ef;
+  background: rgba(144, 224, 239, 0.12);
+}
+
+.dashboard-container .reports .report-title {
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .dashboard-container .reports > .report > .report-value {
-  font-size: 32px;
+  font-size: 34px;
+  line-height: 1;
 }
 
-.dashboard-container .reports > .report > .report-link > a {
-  color: white;
+.dashboard-container .reports > .report > .report-link {
+  align-self: flex-start;
+  color: var(--primary-color);
+  text-decoration: none;
   font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-container main.dark .reports > .report > .report-link {
+  color: #90e0ef;
+}
+
+.dashboard-container .reports > .report > .report-link:hover {
+  text-decoration: underline;
 }

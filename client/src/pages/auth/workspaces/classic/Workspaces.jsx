@@ -37,6 +37,7 @@ export default function WorkspacesPage({
   const [sort, setSort] = useState({});
   const [applySort, setApplySort] = useState(false);
   const [workspaces, setWorkspaces] = useState([]);
+  const [workspacePage, setWorkspacePage] = useState(0);
   const [fetchWorkspaces, setFetchWorkspaces] = useState(0);
   const [workspacesFetched, setWorkspacesFetched] = useState(false);
   const [newWorkspace, setNewWorkspace] = useState({});
@@ -106,6 +107,10 @@ export default function WorkspacesPage({
       setWorkspaces,
     );
   }, [fetchWorkspaces, newWorkspaceCreated]);
+
+  useEffect(() => {
+    setWorkspacePage(0);
+  }, [workspaces]);
 
   useEffect(() => {
     if (createWorkspace > 0) {
@@ -217,6 +222,16 @@ export default function WorkspacesPage({
     setCreateWorkspace(createWorkspace + 1);
   };
 
+  const workspacePageSize = 12;
+  const workspacePageCount = Math.max(
+    1,
+    Math.ceil(workspaces.length / workspacePageSize),
+  );
+  const visibleWorkspaces = workspaces.slice(
+    workspacePage * workspacePageSize,
+    (workspacePage + 1) * workspacePageSize,
+  );
+
   return (
     <div
       className={
@@ -262,7 +277,7 @@ export default function WorkspacesPage({
           {!workspacesFetched ? (
             <div>Loading your workspaces ...</div>
           ) : (
-            workspaces.map((workspace) => {
+            visibleWorkspaces.map((workspace) => {
               const updated = updatedMessageUtil(
                 new Date(workspace.updated_on),
               );
@@ -318,7 +333,7 @@ export default function WorkspacesPage({
                             color:
                               theme === "light"
                                 ? "var(--primary-color)"
-                                : "var(--primary-color-dark)",
+                                : "var(--secondary-color-dark)",
                           },
                         }}
                       >
@@ -363,6 +378,33 @@ export default function WorkspacesPage({
               );
             })
           )}
+          {workspacesFetched ? (
+            <div className="workspaces-pagination poppins-regular">
+              <span className="pagination-status">
+                Page {workspacePage + 1} of {workspacePageCount}
+              </span>
+              <div className="pagination-controls">
+                <button
+                  type="button"
+                  className="pagination-button"
+                  disabled={workspacePage === 0}
+                  onClick={() => setWorkspacePage(workspacePage - 1)}
+                  aria-label="Show previous workspaces"
+                >
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  className="pagination-button"
+                  disabled={workspacePage >= workspacePageCount - 1}
+                  onClick={() => setWorkspacePage(workspacePage + 1)}
+                  aria-label="Show next workspaces"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          ) : null}
         </div>
         {newWorkspacePopupDisplay.active ? (
           <div className="new-workspace-popup poppins-regular">

@@ -279,7 +279,7 @@ export default function Insights({
         labels,
         datasets: [
           {
-            label: "Created",
+            label: dateField === "updated" ? "Updated" : "Created",
             data: keys.map((key) => periodMap.get(key).total || 0),
             backgroundColor: "#02394A",
             borderRadius: 6,
