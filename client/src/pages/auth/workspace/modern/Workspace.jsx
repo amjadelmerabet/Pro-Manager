@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { IoArrowBack } from "react-icons/io5";
+import { FiClock, FiUser } from "react-icons/fi";
 import {
   TbArchive,
   TbCube,
@@ -210,170 +211,227 @@ export default function Workspace({
           workspace={workspaceId}
         />
         <main>
-          <div className="workspace-topbar">
-            <Link
-              className="back-link poppins-medium"
-              to={`/auth/${user}/modern/workspace/${workspaceId}/workspaces`}
-            >
-              <IoArrowBack /> All workspaces
-            </Link>
-            {workspaceObject && !workspaceObject.active && (
-              <button
-                className="activate-button poppins-medium"
-                onClick={() => setActivateWorkspace((value) => value + 1)}
+          <div className="workspace-shell">
+            <div className="workspace-topbar">
+              <Link
+                className="back-link poppins-medium"
+                to={`/auth/${user}/modern/workspace/${workspaceId}/workspaces`}
               >
-                <TbCube3dSphere /> Set active
-              </button>
-            )}
-          </div>
-          {!workspaceFetched ? (
-            <div className="workspace-loading poppins-regular">
-              Loading workspace…
+                <IoArrowBack aria-hidden="true" />
+                <span>All workspaces</span>
+              </Link>
+              {workspaceObject && !workspaceObject.active && (
+                <button
+                  className="activate-button poppins-medium"
+                  onClick={() => setActivateWorkspace((value) => value + 1)}
+                >
+                  <TbCube3dSphere aria-hidden="true" />
+                  Set active
+                </button>
+              )}
             </div>
-          ) : !workspaceObject ? (
-            <div className="workspace-loading poppins-regular">
-              Workspace not found.
-            </div>
-          ) : (
-            <section className="workspace-details-card">
-              <header>
-                <div className="workspace-heading">
-                  <span className="workspace-icon">
+
+            {!workspaceFetched ? (
+              <div className="workspace-loading-wrapper">
+                <div className="workspace-loading poppins-regular">
+                  <span className="loading-spinner" aria-hidden="true" />
+                  <span>Loading workspace details…</span>
+                </div>
+              </div>
+            ) : !workspaceObject ? (
+              <div className="workspace-loading-wrapper">
+                <div className="workspace-empty poppins-regular">
+                  <span className="workspace-empty-icon" aria-hidden="true">
                     <TbCube />
                   </span>
-                  <div>
-                    <p className="eyebrow poppins-medium">Workspace</p>
-                    <h1 className="poppins-bold">{workspaceObject.name}</h1>
-                  </div>
+                  <strong className="poppins-semibold">
+                    Workspace not found
+                  </strong>
+                  <span>This workspace may have been removed or moved.</span>
                 </div>
-                <span
-                  className={
-                    "workspace-status poppins-medium" +
-                    (workspaceObject.active ? " active" : "")
-                  }
-                >
-                  {workspaceObject.active ? "Active" : "Inactive"}
-                </span>
-              </header>
-              <div className="workspace-info poppins-regular">
-                <span>
-                  Owned by{" "}
-                  <strong>
-                    {workspaceObject.owner === userId ? "You" : "—"}
-                  </strong>
-                </span>
-                <span>
-                  Updated{" "}
-                  <strong>
-                    {updatedMessageUtil(new Date(workspaceObject.updated_on))}
-                  </strong>
-                </span>
               </div>
-              <section className="workspace-description-section">
-                <h2 className="poppins-semibold">Description</h2>
-                <p className="poppins-regular">
-                  {workspaceObject.description || "No description added."}
-                </p>
-              </section>
-              <section className="workspace-stats-section">
-                <div className="workspace-stats-heading">
-                  <div>
-                    <p className="eyebrow poppins-medium">Overview</p>
-                    <h2 className="poppins-semibold">Projects &amp; tasks</h2>
+            ) : (
+              <>
+                <article className="workspace-details-card">
+                  <header className="workspace-card-header">
+                    <div className="workspace-heading">
+                      <span className="workspace-icon" aria-hidden="true">
+                        <TbCube />
+                      </span>
+                      <div className="workspace-heading-copy">
+                        <p className="eyebrow poppins-medium">
+                          Workspace details
+                        </p>
+                        <h1 className="poppins-semibold">
+                          {workspaceObject.name}
+                        </h1>
+                      </div>
+                    </div>
+                    <span
+                      className={
+                        "workspace-status poppins-medium" +
+                        (workspaceObject.active ? " active" : "")
+                      }
+                    >
+                      {workspaceObject.active ? "Active" : "Inactive"}
+                    </span>
+                  </header>
+
+                  <section className="workspace-info poppins-regular">
+                    <div className="meta-item">
+                      <span className="meta-label">
+                        <FiUser aria-hidden="true" />
+                        Owned by
+                      </span>
+                      <strong className="meta-value">
+                        {workspaceObject.owner === userId ? "You" : "—"}
+                      </strong>
+                    </div>
+                    <div className="meta-item">
+                      <span className="meta-label">
+                        <FiClock aria-hidden="true" />
+                        Last updated
+                      </span>
+                      <strong className="meta-value">
+                        {updatedMessageUtil(
+                          new Date(workspaceObject.updated_on),
+                        )}
+                      </strong>
+                    </div>
+                  </section>
+
+                  <section className="workspace-description-section">
+                    <h2 className="poppins-semibold">Description</h2>
+                    <p
+                      className={`poppins-regular${!workspaceObject.description ? " empty" : ""}`}
+                    >
+                      {workspaceObject.description || "No description added."}
+                    </p>
+                  </section>
+                </article>
+
+                <section className="workspace-stats-card">
+                  <div className="workspace-stats-heading">
+                    <div>
+                      <p className="eyebrow poppins-medium">Overview</p>
+                      <h2 className="poppins-semibold">Projects &amp; tasks</h2>
+                    </div>
                   </div>
-                </div>
 
-                <div className="workspace-stats-grid">
-                  <article className="stats-group projects-stats">
-                    <header className="stats-group-header">
-                      <div className="stats-group-icon">
-                        <TbFolders />
+                  <div className="workspace-stats-grid">
+                    <article className="stats-group projects-stats">
+                      <header className="stats-group-header">
+                        <div className="stats-group-icon" aria-hidden="true">
+                          <TbFolders />
+                        </div>
+                        <div>
+                          <p className="poppins-medium">Projects</p>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.projects.total}
+                          </strong>
+                        </div>
+                      </header>
+                      <div className="stats-widgets">
+                        <div className="stats-widget">
+                          <TbProgress aria-hidden="true" />
+                          <span className="poppins-medium">Active</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.projects.active}
+                          </strong>
+                        </div>
+                        <div className="stats-widget overdue">
+                          <TbClockHour4 aria-hidden="true" />
+                          <span className="poppins-medium">Overdue</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.projects.overdue}
+                          </strong>
+                        </div>
+                        <div className="stats-widget not-started">
+                          <TbPlayerStop aria-hidden="true" />
+                          <span className="poppins-medium">Not started</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.projects.states[1]}
+                          </strong>
+                        </div>
+                        <div className="stats-widget in-progress">
+                          <TbProgress aria-hidden="true" />
+                          <span className="poppins-medium">In progress</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.projects.states[2]}
+                          </strong>
+                        </div>
+                        <div className="stats-widget completed">
+                          <TbCircleCheck aria-hidden="true" />
+                          <span className="poppins-medium">Completed</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.projects.states[3]}
+                          </strong>
+                        </div>
+                        <div className="stats-widget archived">
+                          <TbArchive aria-hidden="true" />
+                          <span className="poppins-medium">Archived</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.projects.archived}
+                          </strong>
+                        </div>
                       </div>
-                      <div>
-                        <p className="poppins-medium">Projects</p>
-                        <strong className="poppins-bold">
-                          {workspaceStats.projects.total}
-                        </strong>
-                      </div>
-                    </header>
-                    <div className="stats-widgets">
-                      <div className="stats-widget">
-                        <TbProgress />
-                        <span className="poppins-medium">Active</span>
-                        <strong className="poppins-bold">{workspaceStats.projects.active}</strong>
-                      </div>
-                      <div className="stats-widget overdue">
-                        <TbClockHour4 />
-                        <span className="poppins-medium">Overdue</span>
-                        <strong className="poppins-bold">{workspaceStats.projects.overdue}</strong>
-                      </div>
-                      <div className="stats-widget">
-                        <TbPlayerStop />
-                        <span className="poppins-medium">Not started</span>
-                        <strong className="poppins-bold">{workspaceStats.projects.states[1]}</strong>
-                      </div>
-                      <div className="stats-widget">
-                        <TbProgress />
-                        <span className="poppins-medium">In progress</span>
-                        <strong className="poppins-bold">{workspaceStats.projects.states[2]}</strong>
-                      </div>
-                      <div className="stats-widget completed">
-                        <TbCircleCheck />
-                        <span className="poppins-medium">Completed</span>
-                        <strong className="poppins-bold">{workspaceStats.projects.states[3]}</strong>
-                      </div>
-                      <div className="stats-widget archived">
-                        <TbArchive />
-                        <span className="poppins-medium">Archived</span>
-                        <strong className="poppins-bold">{workspaceStats.projects.archived}</strong>
-                      </div>
-                    </div>
-                  </article>
+                    </article>
 
-                  <article className="stats-group tasks-stats">
-                    <header className="stats-group-header">
-                      <div className="stats-group-icon">
-                        <TbChecklist />
+                    <article className="stats-group tasks-stats">
+                      <header className="stats-group-header">
+                        <div className="stats-group-icon" aria-hidden="true">
+                          <TbChecklist />
+                        </div>
+                        <div>
+                          <p className="poppins-medium">Tasks</p>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.tasks.total}
+                          </strong>
+                        </div>
+                      </header>
+                      <div className="stats-widgets">
+                        <div className="stats-widget">
+                          <TbProgress aria-hidden="true" />
+                          <span className="poppins-medium">Active</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.tasks.active}
+                          </strong>
+                        </div>
+                        <div className="stats-widget not-started">
+                          <TbPlayerStop aria-hidden="true" />
+                          <span className="poppins-medium">To do</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.tasks.states[1]}
+                          </strong>
+                        </div>
+                        <div className="stats-widget in-progress">
+                          <TbProgress aria-hidden="true" />
+                          <span className="poppins-medium">Doing</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.tasks.states[2]}
+                          </strong>
+                        </div>
+                        <div className="stats-widget completed">
+                          <TbCircleCheck aria-hidden="true" />
+                          <span className="poppins-medium">Done</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.tasks.states[3]}
+                          </strong>
+                        </div>
+                        <div className="stats-widget archived">
+                          <TbArchive aria-hidden="true" />
+                          <span className="poppins-medium">Archived</span>
+                          <strong className="poppins-semibold">
+                            {workspaceStats.tasks.archived}
+                          </strong>
+                        </div>
                       </div>
-                      <div>
-                        <p className="poppins-medium">Tasks</p>
-                        <strong className="poppins-bold">
-                          {workspaceStats.tasks.total}
-                        </strong>
-                      </div>
-                    </header>
-                    <div className="stats-widgets">
-                      <div className="stats-widget">
-                        <TbProgress />
-                        <span className="poppins-medium">Active</span>
-                        <strong className="poppins-bold">{workspaceStats.tasks.active}</strong>
-                      </div>
-                      <div className="stats-widget">
-                        <TbPlayerStop />
-                        <span className="poppins-medium">To do</span>
-                        <strong className="poppins-bold">{workspaceStats.tasks.states[1]}</strong>
-                      </div>
-                      <div className="stats-widget">
-                        <TbProgress />
-                        <span className="poppins-medium">Doing</span>
-                        <strong className="poppins-bold">{workspaceStats.tasks.states[2]}</strong>
-                      </div>
-                      <div className="stats-widget completed">
-                        <TbCircleCheck />
-                        <span className="poppins-medium">Done</span>
-                        <strong className="poppins-bold">{workspaceStats.tasks.states[3]}</strong>
-                      </div>
-                      <div className="stats-widget archived">
-                        <TbArchive />
-                        <span className="poppins-medium">Archived</span>
-                        <strong className="poppins-bold">{workspaceStats.tasks.archived}</strong>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              </section>
-            </section>
-          )}
+                    </article>
+                  </div>
+                </section>
+              </>
+            )}
+          </div>
         </main>
       </div>
     </div>

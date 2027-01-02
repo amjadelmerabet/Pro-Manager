@@ -11,15 +11,24 @@ export default function NewTaskForm({
       className={
         "new-task-form poppins-regular" + (newTaskFromVisible ? " visible" : "")
       }
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="new-task-title"
     >
       <button
         className="close-form poppins-semibold"
         onClick={() => closeNewTaskForm()}
+        aria-label="Close new task form"
       >
-        Close
+        ×
       </button>
-      <h2 className="form-title poppins-bold">New Task</h2>
-      <div>
+      <div className="new-task-heading">
+        <p className="new-task-eyebrow poppins-medium">Add to your workspace</p>
+        <h2 id="new-task-title" className="form-title poppins-semibold">
+          New task
+        </h2>
+      </div>
+      <div className="new-task-fields">
         <div className="task-name-section">
           <label htmlFor="task-name" className="task-name-label poppins-medium">
             Name
@@ -27,6 +36,7 @@ export default function NewTaskForm({
           <input
             type="text"
             name="task-name"
+            id="task-name"
             className="task-name poppins-regular"
             onChange={(e) => setNewTask({ ...newTask, name: e.target.value })}
           />
@@ -40,6 +50,7 @@ export default function NewTaskForm({
           </label>
           <select
             name="task-project"
+            id="task-project"
             className="task-project poppins-regular"
             value={newTask.project || ""}
             onChange={(e) =>
@@ -59,16 +70,17 @@ export default function NewTaskForm({
         </div>
         <div className="task-priority-section">
           <label
-            htmlFor="task-priority"
+            htmlFor="task-priority-high"
             className="task-priority-label poppins-medium"
           >
             Priority
           </label>
-          <div>
+          <div className="task-priorities">
             <div className="high-priority">
               <input
                 type="radio"
                 name="task-priority"
+                id="task-priority-high"
                 className="task-priority poppins-regular"
                 value="1"
                 onChange={(e) =>
@@ -79,7 +91,7 @@ export default function NewTaskForm({
                 }
               />
               <label
-                htmlFor="task-priority"
+                htmlFor="task-priority-high"
                 className="high-priority-label poppins-regular"
               >
                 High
@@ -89,6 +101,7 @@ export default function NewTaskForm({
               <input
                 type="radio"
                 name="task-priority"
+                id="task-priority-medium"
                 className="task-priority poppins-regular"
                 value="2"
                 defaultChecked
@@ -100,7 +113,7 @@ export default function NewTaskForm({
                 }
               />
               <label
-                htmlFor="task-priority"
+                htmlFor="task-priority-medium"
                 className="medium-priority-label poppins-regular"
               >
                 Medium
@@ -110,6 +123,7 @@ export default function NewTaskForm({
               <input
                 type="radio"
                 name="task-priority"
+                id="task-priority-low"
                 className="task-priority poppins-regular"
                 value="3"
                 onChange={(e) =>
@@ -120,7 +134,7 @@ export default function NewTaskForm({
                 }
               />
               <label
-                htmlFor="task-priority"
+                htmlFor="task-priority-low"
                 className="low-priority-label poppins-regular"
               >
                 Low
@@ -138,6 +152,7 @@ export default function NewTaskForm({
           <input
             type="text"
             name="task-short-description"
+            id="task-short-description"
             className="task-short-description poppins-regular"
             onChange={(e) =>
               setNewTask({
@@ -155,8 +170,8 @@ export default function NewTaskForm({
             Description
           </label>
           <textarea
-            type="text"
             name="task-description"
+            id="task-description"
             className="task-description poppins-regular"
             rows="12"
             onChange={(e) =>

@@ -2,11 +2,23 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
 import { RiWindow2Fill } from "react-icons/ri";
+import {
+  FiActivity,
+  FiCheckSquare,
+  FiGrid,
+  FiLayers,
+  FiLogOut,
+  FiSearch,
+  FiSettings,
+  FiStar,
+  FiUsers,
+} from "react-icons/fi";
 
 import logoutUserUtil from "../../../profile/utils/logoutUserUtil";
 import getAccessTokenUtil from "../../../utils/getAccessTokenUtil";
 import fetchUserProjectsUtil from "../../../projects/modern/utils/fetchUserProjectsUtil";
 import fetchUserTasksUtil from "../../../tasks/modern/utils/fetchUserTasksUtil";
+import fetchUserWorkspaceUtil from "../../../workspace/classic/utils/fetchUserWorkspaceUtil";
 
 import "./SideMenu.css";
 
@@ -32,6 +44,8 @@ export default function SideMenu({
   const [userTasks, setUserTasks] = useState([]);
   const [userTasksFetched, setUserTasksFetched] = useState(false);
   const [localRecentWork, setLocalRecentWork] = useState([]);
+  const [workspaceInfo, setWorkspaceInfo] = useState(null);
+  const [workspaceFetched, setWorkspaceFetched] = useState(false);
 
   let navigate = useNavigate();
 
@@ -40,6 +54,47 @@ export default function SideMenu({
   );
 
   const location = useLocation();
+  const workspacePath = `/auth/${user}/modern/workspace/${workspace}`;
+
+  const navigationSections = [
+    {
+      title: "Organization",
+      items: [
+        {
+          label: "Workspaces",
+          to: `${workspacePath}/workspaces`,
+          icon: FiLayers,
+        },
+        { label: "Settings", icon: FiSettings },
+      ],
+    },
+    {
+      title: "Workspace",
+      items: [
+        { label: "Team", icon: FiUsers },
+        {
+          label: "Dashboard",
+          to: `${workspacePath}/dashboard`,
+          icon: FiGrid,
+        },
+        { label: "Projects", to: `${workspacePath}/projects`, icon: FiLayers },
+        { label: "Tasks", to: `${workspacePath}/tasks`, icon: FiCheckSquare },
+        {
+          label: "Insights",
+          to: `${workspacePath}/insights`,
+          icon: FiActivity,
+        },
+      ],
+    },
+    {
+      title: "Favorites",
+      items: [
+        { label: "My projects", icon: FiStar },
+        { label: "My tasks", icon: FiCheckSquare },
+        { label: "Open tasks", icon: FiActivity },
+      ],
+    },
+  ];
 
   const switchUI = () => {
     setPreviewModernUI(false);
@@ -83,6 +138,25 @@ export default function SideMenu({
       );
     }
   }, [logoutUser]);
+
+  useEffect(() => {
+    setWorkspaceFetched(false);
+    setWorkspaceInfo(null);
+    fetchUserWorkspaceUtil(
+      workspace,
+      user,
+      sessionId,
+      token,
+      tries,
+      setTries,
+      newAccessToken,
+      setNewAccessToken,
+      tokenValidated,
+      setTokenValidated,
+      setWorkspaceFetched,
+      setWorkspaceInfo,
+    );
+  }, [workspace]);
 
   useEffect(() => {
     if (useLocalRecentWork) {
@@ -156,63 +230,67 @@ export default function SideMenu({
   }, [newAccessToken]);
 
   return (
-    <div className="side-menu poppins-regular">
-      <div className="app-title poppins-bold">Pro Manager</div>
-      <input
-        type="text"
-        className="search-box poppins-thin"
-        placeholder="Search for something ..."
-      />
-      <div className="sections">
-        <div className="section">
-          <ul className="section-menu">
-            <li className="section-menu-item">Organization</li>
-            <li className="section-menu-item">
-              <Link
-                to={`/auth/${user}/modern/workspace/${workspace}/workspaces`}
-              >
-                Workspaces
-              </Link>
-            </li>
-            <li className="section-menu-item">Settings</li>
-          </ul>
+    <aside className="side-menu poppins-regular">
+      <div className="side-menu-brand">
+        <div className="brand-mark">
+          <FiGrid />
         </div>
-        <div className="section">
-          <div className="section-title poppins-medium">Workspace</div>
-          <ul className="section-menu">
-            <li className="section-menu-item">Team</li>
-            <li className="section-menu-item">
-              <Link
-                to={`/auth/${user}/modern/workspace/${workspace}/dashboard`}
-              >
-                Dashbaord
-              </Link>
-            </li>
-            <li className="section-menu-item">
-              <Link to={`/auth/${user}/modern/workspace/${workspace}/projects`}>
-                Projects
-              </Link>
-            </li>
-            <li className="section-menu-item">
-              <Link to={`/auth/${user}/modern/workspace/${workspace}/tasks`}>
-                Tasks
-              </Link>
-            </li>
-            <li className="section-menu-item">
-              <Link to={`/auth/${user}/modern/workspace/${workspace}/insights`}>
-                Insights
-              </Link>
-            </li>
-          </ul>
+        <div className="app-title poppins-bold">Pro Manager</div>
+      </div>
+      <label className="search-control">
+        <FiSearch aria-hidden="true" />
+        <input
+          type="text"
+          className="search-box poppins-regular"
+          placeholder="Search anything"
+          aria-label="Search"
+        />
+        <kbd>⌘ K</kbd>
+      </label>
+      <div className="workspace-card">
+        <div className="workspace-avatar">
+          {(workspaceInfo?.name || "W").charAt(0).toUpperCase()}
         </div>
-        <div className="section">
-          <div className="section-title poppins-medium">Favorites</div>
-          <ul className="section-menu">
-            <li className="section-menu-item">My projects</li>
-            <li className="section-menu-item">My tasks</li>
-            <li className="section-menu-item">Open tasks</li>
-          </ul>
+        <div className="workspace-copy">
+          <strong>
+            {workspaceInfo?.name ||
+              (workspaceFetched ? "Unnamed workspace" : "Loading workspace…")}
+          </strong>
         </div>
+      </div>
+      <nav className="sections" aria-label="Main navigation">
+        {navigationSections.map((section) => (
+          <div className="section" key={section.title}>
+            <div className="section-title poppins-medium">{section.title}</div>
+            <ul className="section-menu">
+              {section.items.map(({ label, to, icon: Icon }) => {
+                const active = to && location.pathname === to;
+                const content = (
+                  <>
+                    <Icon aria-hidden="true" />
+                    <span>{label}</span>
+                  </>
+                );
+                return (
+                  <li
+                    className={`section-menu-item${active ? " active" : ""}`}
+                    key={label}
+                  >
+                    {to ? (
+                      <Link to={to} aria-current={active ? "page" : undefined}>
+                        {content}
+                      </Link>
+                    ) : (
+                      <button type="button" className="menu-action">
+                        {content}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
         <div className="section recent-work">
           <div className="section-title poppins-medium">Recents</div>
           <ul className="section-menu">
@@ -229,7 +307,7 @@ export default function SideMenu({
                             : `/auth/${user}/modern/workspace/${workspace}/task/${item.task_id}`
                         }
                       >
-                        {recentPage}
+                        <FiActivity aria-hidden="true" />{recentPage}
                       </Link>
                     </li>
                   );
@@ -246,7 +324,10 @@ export default function SideMenu({
                 let recentPage = item.slice(0, 23) + " ...";
                 return (
                   <li className="section-menu-item" key={index}>
-                    {recentPage}
+                    <span className="recent-label">
+                      <FiActivity aria-hidden="true" />
+                      <span>{recentPage}</span>
+                    </span>
                   </li>
                 );
               })
@@ -255,6 +336,8 @@ export default function SideMenu({
             )}
           </ul>
         </div>
+      </nav>
+      <div className="side-menu-footer">
         <button
           className="switch-to-classic-ui poppins-medium"
           onClick={() => switchUI()}
@@ -263,9 +346,10 @@ export default function SideMenu({
           Go back to Classic
         </button>
         <button className="logout poppins-medium" onClick={() => logout()}>
-          Log out
+          <FiLogOut />
+          <span>Log out</span>
         </button>
       </div>
-    </div>
+    </aside>
   );
 }

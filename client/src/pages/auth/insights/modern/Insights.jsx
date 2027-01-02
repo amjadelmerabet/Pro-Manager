@@ -11,6 +11,15 @@ import {
   Tooltip,
 } from "chart.js";
 import { Bar, Doughnut, Line, Pie } from "react-chartjs-2";
+import {
+  FiArchive,
+  FiCheckCircle,
+  FiCheckSquare,
+  FiLayers,
+  FiPieChart,
+  FiRefreshCw,
+  FiTrendingUp,
+} from "react-icons/fi";
 import SideMenu from "../../dashboard/modern/components/SideMenu";
 import getProjectsByOwnerAPI from "../../../../api/projects/getProjectsByOwnerAPI";
 import getTasksByAssignedToAPI from "../../../../api/tasks/getTasksByAssignedToAPI";
@@ -49,14 +58,10 @@ const chartValuePlugin = {
           context.fillText(String(value), position.x, position.y);
         } else {
           const position = element.tooltipPosition();
-          const chartValueColor =
-            chart.options.plugins?.chartValues?.color;
-          context.fillStyle = chartValueColor || "#4e636a";
+          const chartValueColor = chart.options.plugins?.chartValues?.color;
+          context.fillStyle = chartValueColor || "#596378";
           context.textBaseline = "bottom";
-          const labelY = Math.max(
-            chart.chartArea.top + 12,
-            position.y - 8,
-          );
+          const labelY = Math.max(chart.chartArea.top + 12, position.y - 8);
           context.fillText(String(value), position.x, labelY);
           context.textBaseline = "middle";
         }
@@ -72,6 +77,10 @@ ChartJS.register(chartValuePlugin);
 const stateLabels = ["Not started", "In progress", "Completed"];
 const taskStateLabels = ["To do", "Doing", "Done"];
 const priorityLabels = ["High", "Medium", "Low"];
+
+const stateColors = ["#e05c70", "#e6a23c", "#2ab084"];
+const priorityColors = ["#e05c70", "#e6a23c", "#4ba3d4"];
+const primarySeriesColor = "#6259db";
 
 export default function Insights({
   user,
@@ -100,9 +109,7 @@ export default function Insights({
   const [taskUpdateType, setTaskUpdateType] = useState("column");
   const [theme, setTheme] = useState("");
 
-  const { token, workspaceId } = JSON.parse(
-    sessionStorage.getItem("authUser"),
-  );
+  const { token, workspaceId } = JSON.parse(sessionStorage.getItem("authUser"));
 
   useEffect(() => {
     const loadTheme = async () => {
@@ -152,20 +159,55 @@ export default function Insights({
     [tasks],
   );
 
+  const completedProjectsCount = projectStateCounts[2];
+  const doneTasksCount = taskStateCounts[2];
+  const archivedProjectsCount = useMemo(
+    () => projects.filter((project) => project.active === false).length,
+    [projects],
+  );
+  const archivedTasksCount = useMemo(
+    () => tasks.filter((task) => task.active === false).length,
+    [tasks],
+  );
+  const projectsCompletionPct =
+    projects.length > 0
+      ? Math.round((completedProjectsCount / projects.length) * 100)
+      : 0;
+  const tasksCompletionPct =
+    tasks.length > 0 ? Math.round((doneTasksCount / tasks.length) * 100) : 0;
+  const projectsArchivedPct =
+    projects.length > 0
+      ? Math.round((archivedProjectsCount / projects.length) * 100)
+      : 0;
+  const tasksArchivedPct =
+    tasks.length > 0
+      ? Math.round((archivedTasksCount / tasks.length) * 100)
+      : 0;
+
+  const isDark = theme === "dark";
+  const sliceBorderColor = isDark ? "#182235" : "#fff";
+  const labelTextColor = isDark ? "#cbd5e1" : "#596378";
+  const tickColor = isDark ? "#94a3b8" : "#778197";
+  const gridColor = isDark ? "rgba(148, 163, 184, 0.14)" : "#edf0f5";
+
   const pieOptions = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
       chartValues: {
-        color: theme === "dark" ? "#fff" : "#4e636a",
+        color: isDark ? "#f8fafc" : "#596378",
       },
       legend: {
         position: "right",
         align: "center",
         labels: {
-          color: theme === "dark" ? "#ddd" : "#4e636a",
+          color: labelTextColor,
           font: { family: "Poppins", size: 11 },
           padding: 14,
+          boxWidth: 12,
+          boxHeight: 12,
+          usePointStyle: true,
+          pointStyle: "circle",
           callback: (legendItem, legendData) => {
             const values = legendData.datasets[0]?.data || [];
             const total = values.reduce(
@@ -182,6 +224,8 @@ export default function Insights({
       tooltip: {
         titleFont: { family: "Poppins" },
         bodyFont: { family: "Poppins" },
+        padding: 10,
+        cornerRadius: 8,
       },
     },
   };
@@ -191,9 +235,9 @@ export default function Insights({
     datasets: [
       {
         data: projectStateCounts,
-        backgroundColor: ["#F46036", "#E9B44C", "#89D2DC"],
-        borderColor: "#fff",
-        borderWidth: 3,
+        backgroundColor: stateColors,
+        borderColor: sliceBorderColor,
+        borderWidth: 2,
       },
     ],
   };
@@ -205,9 +249,9 @@ export default function Insights({
           datasets: [
             {
               data: taskPriorityCounts,
-              backgroundColor: ["#F46036", "#E9B44C", "#89D2DC"],
-              borderColor: "#fff",
-              borderWidth: 3,
+              backgroundColor: priorityColors,
+              borderColor: sliceBorderColor,
+              borderWidth: 2,
             },
           ],
         }
@@ -216,14 +260,20 @@ export default function Insights({
           datasets: [
             {
               data: taskStateCounts,
-              backgroundColor: ["#F46036", "#E9B44C", "#89D2DC"],
-              borderColor: "#fff",
-              borderWidth: 3,
+              backgroundColor: stateColors,
+              borderColor: sliceBorderColor,
+              borderWidth: 2,
             },
           ],
         };
 
-  const makeBarData = (items, groupBy, period, recordType, dateField = "created") => {
+  const makeBarData = (
+    items,
+    groupBy,
+    period,
+    recordType,
+    dateField = "created",
+  ) => {
     const periodMap = new Map();
     items.forEach((item) => {
       const date =
@@ -281,11 +331,12 @@ export default function Insights({
           {
             label: dateField === "updated" ? "Updated" : "Created",
             data: keys.map((key) => periodMap.get(key).total || 0),
-            backgroundColor: "#02394A",
+            backgroundColor: primarySeriesColor,
             borderRadius: 6,
-            borderColor: "#02394A",
+            borderColor: primarySeriesColor,
             borderWidth: 2,
-            pointRadius: 3,
+            pointRadius: 3.5,
+            pointHoverRadius: 5.5,
             tension: 0.25,
             fill: false,
           },
@@ -293,10 +344,7 @@ export default function Insights({
       };
     }
 
-    const colors =
-      groupBy === "priority"
-        ? ["#F46036", "#E9B44C", "#89D2DC"]
-        : ["#F46036", "#E9B44C", "#89D2DC"];
+    const colors = groupBy === "priority" ? priorityColors : stateColors;
     const names =
       groupBy === "priority"
         ? priorityLabels
@@ -335,11 +383,19 @@ export default function Insights({
     [tasks, taskBarBy, taskBarPeriod],
   );
   const projectUpdateData = useMemo(
-    () => makeBarData(projects, projectUpdateBy, projectUpdatePeriod, "project", "updated"),
+    () =>
+      makeBarData(
+        projects,
+        projectUpdateBy,
+        projectUpdatePeriod,
+        "project",
+        "updated",
+      ),
     [projects, projectUpdateBy, projectUpdatePeriod],
   );
   const taskUpdateData = useMemo(
-    () => makeBarData(tasks, taskUpdateBy, taskUpdatePeriod, "task", "updated"),
+    () =>
+      makeBarData(tasks, taskUpdateBy, taskUpdatePeriod, "task", "updated"),
     [tasks, taskUpdateBy, taskUpdatePeriod],
   );
 
@@ -348,21 +404,26 @@ export default function Insights({
     maintainAspectRatio: false,
     plugins: {
       chartValues: {
-        color: theme === "dark" ? "#fff" : "#4e636a",
+        color: isDark ? "#f8fafc" : "#596378",
       },
       legend: {
         position: "right",
         align: "center",
         labels: {
-          color: theme === "dark" ? "#ddd" : "#4e636a",
+          color: labelTextColor,
           font: { family: "Poppins", size: 11 },
           padding: 12,
+          boxWidth: 12,
+          boxHeight: 12,
+          usePointStyle: true,
+          pointStyle: "circle",
           callback: (legendItem, legendData) => {
             const dataset = legendData.datasets[legendItem.datasetIndex];
-            const datasetTotal = dataset?.data.reduce(
-              (sum, value) => sum + Number(value || 0),
-              0,
-            ) || 0;
+            const datasetTotal =
+              dataset?.data.reduce(
+                (sum, value) => sum + Number(value || 0),
+                0,
+              ) || 0;
             const grandTotal = legendData.datasets.reduce(
               (sum, item) =>
                 sum +
@@ -383,6 +444,8 @@ export default function Insights({
       tooltip: {
         titleFont: { family: "Poppins" },
         bodyFont: { family: "Poppins" },
+        padding: 10,
+        cornerRadius: 8,
       },
     },
     scales: {
@@ -390,7 +453,7 @@ export default function Insights({
         stacked: false,
         offset: true,
         ticks: {
-          color: theme === "dark" ? "#bbb" : "#71858a",
+          color: tickColor,
           font: { family: "Poppins", size: 10 },
           maxRotation: 45,
         },
@@ -402,10 +465,10 @@ export default function Insights({
         grace: "15%",
         ticks: {
           precision: 0,
-          color: theme === "dark" ? "#bbb" : "#71858a",
+          color: tickColor,
           font: { family: "Poppins", size: 10 },
         },
-        grid: { color: theme === "dark" ? "#353535" : "#edf3f2" },
+        grid: { color: gridColor },
       },
     },
   };
@@ -467,8 +530,13 @@ export default function Insights({
     },
   };
 
+  const periodLabel = (period) =>
+    period === "date" ? "By date" : period === "year" ? "By year" : "By month";
+
   return (
-    <div className={`insights-page-modern poppins-regular${theme === "dark" ? " dark" : ""}`}>
+    <div
+      className={`insights-page-modern poppins-regular${isDark ? " dark" : ""}`}
+    >
       <div className="page-container">
         <SideMenu
           user={user}
@@ -480,338 +548,525 @@ export default function Insights({
           workspace={workspaceId}
         />
         <main>
-          <header className="insights-header">
-            <div>
-              <p className="eyebrow poppins-medium">Workspace analytics</p>
-              <h1 className="poppins-bold">Insights</h1>
-            </div>
-          </header>
+          <div className="insights-shell">
+            <header className="insights-header">
+              <div>
+                <p className="eyebrow poppins-medium">Workspace analytics</p>
+                <h1 className="poppins-semibold">Insights</h1>
+              </div>
+              <p className="heading-note poppins-regular">
+                Track status distribution and activity trends.
+              </p>
+            </header>
 
-          {loading ? (
-            <div className="insights-loading poppins-medium">
-              Loading insights...
-            </div>
-          ) : (
-            <>
-              <section className="insights-section">
-                <div className="section-heading">
-                  <h2 className="poppins-semibold">Status overview</h2>
-                  <span className="poppins-medium">Current distribution</span>
+            {loading ? (
+              <div className="insights-loading-wrapper">
+                <div className="insights-loading poppins-regular">
+                  <span className="loading-spinner" aria-hidden="true" />
+                  <span>Loading insights…</span>
                 </div>
-                <div className="pie-grid">
-                  <article className="chart-card">
-                    <div className="chart-card-header">
-                      <div>
-                        <h3 className="poppins-semibold">
-                          Projects by state
-                        </h3>
-                        <span className="poppins-medium">
-                          {projects.length} total
-                        </span>
-                      </div>
-                      <label className="chart-control">
-                        <span>Chart type</span>
-                        <select
-                          className="chart-select poppins-medium"
-                          value={projectPieType}
-                          onChange={(event) => setProjectPieType(event.target.value)}
-                          aria-label="Project chart type"
-                        >
-                          <option value="pie">Pie</option>
-                          <option value="donut">Donut</option>
-                        </select>
-                      </label>
-                    </div>
-                    <div className="pie-chart">
-                      {projectPieType === "donut" ? (
-                        <Doughnut data={projectPieData} options={{ ...pieOptions, cutout: "58%" }} />
-                      ) : (
-                        <Pie data={projectPieData} options={pieOptions} />
-                      )}
+              </div>
+            ) : (
+              <>
+                <section className="insights-kpi-grid" aria-label="Summary">
+                  <article className="kpi-card">
+                    <span className="kpi-icon indigo" aria-hidden="true">
+                      <FiLayers />
+                    </span>
+                    <div className="kpi-copy">
+                      <span className="kpi-label poppins-medium">
+                        Total projects
+                      </span>
+                      <strong className="kpi-value poppins-semibold">
+                        {projects.length}
+                      </strong>
                     </div>
                   </article>
-
-                  <article className="chart-card">
-                    <div className="chart-card-header">
-                      <div>
-                        <h3 className="poppins-semibold">
-                          Tasks by{" "}
-                          {taskPieBy === "priority" ? "priority" : "state"}
-                        </h3>
-                        <span className="poppins-medium">
-                          {tasks.length} total
+                  <article className="kpi-card">
+                    <span className="kpi-icon emerald" aria-hidden="true">
+                      <FiCheckCircle />
+                    </span>
+                    <div className="kpi-copy">
+                      <span className="kpi-label poppins-medium">
+                        Completed projects
+                      </span>
+                      <strong className="kpi-value poppins-semibold">
+                        {completedProjectsCount}
+                        <span className="kpi-meta poppins-medium">
+                          {projectsCompletionPct}%
                         </span>
-                      </div>
-                      <div className="chart-selects">
+                      </strong>
+                    </div>
+                  </article>
+                  <article className="kpi-card">
+                    <span className="kpi-icon slate" aria-hidden="true">
+                      <FiArchive />
+                    </span>
+                    <div className="kpi-copy">
+                      <span className="kpi-label poppins-medium">
+                        Archived projects
+                      </span>
+                      <strong className="kpi-value poppins-semibold">
+                        {archivedProjectsCount}
+                        <span className="kpi-meta slate poppins-medium">
+                          {projectsArchivedPct}%
+                        </span>
+                      </strong>
+                    </div>
+                  </article>
+                  <article className="kpi-card">
+                    <span className="kpi-icon indigo" aria-hidden="true">
+                      <FiCheckSquare />
+                    </span>
+                    <div className="kpi-copy">
+                      <span className="kpi-label poppins-medium">
+                        Total tasks
+                      </span>
+                      <strong className="kpi-value poppins-semibold">
+                        {tasks.length}
+                      </strong>
+                    </div>
+                  </article>
+                  <article className="kpi-card">
+                    <span className="kpi-icon emerald" aria-hidden="true">
+                      <FiCheckCircle />
+                    </span>
+                    <div className="kpi-copy">
+                      <span className="kpi-label poppins-medium">
+                        Done tasks
+                      </span>
+                      <strong className="kpi-value poppins-semibold">
+                        {doneTasksCount}
+                        <span className="kpi-meta poppins-medium">
+                          {tasksCompletionPct}%
+                        </span>
+                      </strong>
+                    </div>
+                  </article>
+                  <article className="kpi-card">
+                    <span className="kpi-icon slate" aria-hidden="true">
+                      <FiArchive />
+                    </span>
+                    <div className="kpi-copy">
+                      <span className="kpi-label poppins-medium">
+                        Archived tasks
+                      </span>
+                      <strong className="kpi-value poppins-semibold">
+                        {archivedTasksCount}
+                        <span className="kpi-meta slate poppins-medium">
+                          {tasksArchivedPct}%
+                        </span>
+                      </strong>
+                    </div>
+                  </article>
+                </section>
+
+                <section className="insights-section">
+                  <div className="section-heading">
+                    <div className="section-title-group">
+                      <span className="section-icon" aria-hidden="true">
+                        <FiPieChart />
+                      </span>
+                      <h2 className="poppins-semibold">Status overview</h2>
+                    </div>
+                    <span className="section-note poppins-medium">
+                      Current distribution
+                    </span>
+                  </div>
+                  <div className="pie-grid">
+                    <article className="chart-card">
+                      <div className="chart-card-header">
+                        <div>
+                          <h3 className="poppins-semibold">
+                            Projects by state
+                          </h3>
+                          <span className="chart-subtitle poppins-regular">
+                            {projects.length} total
+                          </span>
+                        </div>
                         <label className="chart-control">
                           <span>Chart type</span>
                           <select
                             className="chart-select poppins-medium"
-                            value={taskPieType}
-                            onChange={(event) => setTaskPieType(event.target.value)}
-                            aria-label="Task chart type"
+                            value={projectPieType}
+                            onChange={(event) =>
+                              setProjectPieType(event.target.value)
+                            }
+                            aria-label="Project chart type"
                           >
                             <option value="pie">Pie</option>
                             <option value="donut">Donut</option>
                           </select>
                         </label>
-                        <label className="chart-control">
-                          <span>Group by</span>
-                          <select
-                            className="chart-select poppins-medium"
-                            value={taskPieBy}
-                            onChange={(event) =>
-                              setTaskPieBy(event.target.value)
-                            }
-                            aria-label="Group task pie chart"
-                          >
-                            <option value="state">State</option>
-                            <option value="priority">Priority</option>
-                          </select>
-                        </label>
                       </div>
-                    </div>
-                    <div className="pie-chart">
-                      {taskPieType === "donut" ? (
-                        <Doughnut data={taskPieData} options={{ ...pieOptions, cutout: "58%" }} />
-                      ) : (
-                        <Pie data={taskPieData} options={pieOptions} />
-                      )}
-                    </div>
-                  </article>
-                </div>
-              </section>
+                      <div className="pie-chart">
+                        {projectPieType === "donut" ? (
+                          <Doughnut
+                            data={projectPieData}
+                            options={{ ...pieOptions, cutout: "58%" }}
+                          />
+                        ) : (
+                          <Pie data={projectPieData} options={pieOptions} />
+                        )}
+                      </div>
+                    </article>
 
-              <section className="insights-section">
-                <div className="section-heading">
-                  <h2 className="poppins-semibold">Creation activity</h2>
-                  <span className="poppins-medium">Created over time</span>
-                </div>
-                <div className="bar-grid">
-                  <article className="chart-card">
-                    <div className="chart-card-header">
-                      <div>
-                        <h3 className="poppins-semibold">
-                          Projects created over time
-                        </h3>
-                        <span className="poppins-medium">
-                          {projects.length} total ·{" "}
-                          {projectBarPeriod === "date"
-                            ? "By date"
-                            : projectBarPeriod === "year"
-                              ? "By year"
-                              : "By month"}
-                        </span>
+                    <article className="chart-card">
+                      <div className="chart-card-header">
+                        <div>
+                          <h3 className="poppins-semibold">
+                            Tasks by{" "}
+                            {taskPieBy === "priority" ? "priority" : "state"}
+                          </h3>
+                          <span className="chart-subtitle poppins-regular">
+                            {tasks.length} total
+                          </span>
+                        </div>
+                        <div className="chart-selects">
+                          <label className="chart-control">
+                            <span>Chart type</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={taskPieType}
+                              onChange={(event) =>
+                                setTaskPieType(event.target.value)
+                              }
+                              aria-label="Task chart type"
+                            >
+                              <option value="pie">Pie</option>
+                              <option value="donut">Donut</option>
+                            </select>
+                          </label>
+                          <label className="chart-control">
+                            <span>Group by</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={taskPieBy}
+                              onChange={(event) =>
+                                setTaskPieBy(event.target.value)
+                              }
+                              aria-label="Group task pie chart"
+                            >
+                              <option value="state">State</option>
+                              <option value="priority">Priority</option>
+                            </select>
+                          </label>
+                        </div>
                       </div>
-                      <div className="chart-selects">
-                        <label className="chart-control">
-                          <span>Chart type</span>
-                          <select
-                            className="chart-select poppins-medium"
-                            value={projectBarType}
-                            onChange={(event) => setProjectBarType(event.target.value)}
-                            aria-label="Project creation chart type"
-                          >
-                            <option value="column">Column</option>
-                            <option value="line">Line</option>
-                          </select>
-                        </label>
-                        <label className="chart-control">
-                          <span>Trend by</span>
-                          <select
-                            className="chart-select poppins-medium"
-                            value={projectBarPeriod}
-                            onChange={(event) =>
-                              setProjectBarPeriod(event.target.value)
-                            }
-                            aria-label="Group project chart by date range"
-                          >
-                            <option value="date">Date</option>
-                            <option value="month">Month</option>
-                            <option value="year">Year</option>
-                          </select>
-                        </label>
-                        <label className="chart-control">
-                          <span>Group by</span>
-                          <select
-                            className="chart-select poppins-medium"
-                            value={projectBarBy}
-                            onChange={(event) =>
-                              setProjectBarBy(event.target.value)
-                            }
-                            aria-label="Group project column chart"
-                          >
-                            <option value="total">All projects</option>
-                            <option value="state">By state</option>
-                          </select>
-                        </label>
+                      <div className="pie-chart">
+                        {taskPieType === "donut" ? (
+                          <Doughnut
+                            data={taskPieData}
+                            options={{ ...pieOptions, cutout: "58%" }}
+                          />
+                        ) : (
+                          <Pie data={taskPieData} options={pieOptions} />
+                        )}
                       </div>
-                    </div>
-                    <div className="bar-chart">
-                      {projectBarType === "line" ? (
-                        <Line data={projectBarData} options={projectLineOptions} />
-                      ) : (
-                        <Bar data={projectBarData} options={barOptions} />
-                      )}
-                    </div>
-                  </article>
+                    </article>
+                  </div>
+                </section>
 
-                  <article className="chart-card">
-                    <div className="chart-card-header">
-                      <div>
-                        <h3 className="poppins-semibold">
-                          Tasks created over time
-                        </h3>
-                        <span className="poppins-medium">
-                          {tasks.length} total ·{" "}
-                          {taskBarPeriod === "date"
-                            ? "By date"
-                            : taskBarPeriod === "year"
-                              ? "By year"
-                              : "By month"}
-                        </span>
-                      </div>
-                      <div className="chart-selects">
-                        <label className="chart-control">
-                          <span>Chart type</span>
-                          <select
-                            className="chart-select poppins-medium"
-                            value={taskBarType}
-                            onChange={(event) => setTaskBarType(event.target.value)}
-                            aria-label="Task creation chart type"
-                          >
-                            <option value="column">Column</option>
-                            <option value="line">Line</option>
-                          </select>
-                        </label>
-                        <label className="chart-control">
-                          <span>Trend by</span>
-                          <select
-                            className="chart-select poppins-medium"
-                            value={taskBarPeriod}
-                            onChange={(event) =>
-                              setTaskBarPeriod(event.target.value)
-                            }
-                            aria-label="Group task chart by date range"
-                          >
-                            <option value="date">Date</option>
-                            <option value="month">Month</option>
-                            <option value="year">Year</option>
-                          </select>
-                        </label>
-                        <label className="chart-control">
-                          <span>Group by</span>
-                          <select
-                            className="chart-select poppins-medium"
-                            value={taskBarBy}
-                            onChange={(event) =>
-                              setTaskBarBy(event.target.value)
-                            }
-                            aria-label="Group task column chart"
-                          >
-                            <option value="total">All tasks</option>
-                            <option value="state">By state</option>
-                            <option value="priority">By priority</option>
-                          </select>
-                        </label>
-                      </div>
+                <section className="insights-section">
+                  <div className="section-heading">
+                    <div className="section-title-group">
+                      <span className="section-icon" aria-hidden="true">
+                        <FiTrendingUp />
+                      </span>
+                      <h2 className="poppins-semibold">Creation activity</h2>
                     </div>
-                    <div className="bar-chart">
-                      {taskBarType === "line" ? (
-                        <Line data={taskBarData} options={taskLineOptions} />
-                      ) : (
-                        <Bar data={taskBarData} options={taskBarOptions} />
-                      )}
-                    </div>
-                  </article>
-                </div>
-              </section>
-              <section className="insights-section">
-                <div className="section-heading">
-                  <h2 className="poppins-semibold">Update activity</h2>
-                  <span className="poppins-medium">Updated over time</span>
-                </div>
-                <div className="bar-grid">
-                  <article className="chart-card">
-                    <div className="chart-card-header">
-                      <div>
-                        <h3 className="poppins-semibold">Projects updated over time</h3>
-                        <span className="poppins-medium">
-                          {projects.length} total ·{" "}
-                          {projectUpdatePeriod === "date" ? "By date" : projectUpdatePeriod === "year" ? "By year" : "By month"}
-                        </span>
+                    <span className="section-note poppins-medium">
+                      Created over time
+                    </span>
+                  </div>
+                  <div className="bar-grid">
+                    <article className="chart-card">
+                      <div className="chart-card-header">
+                        <div>
+                          <h3 className="poppins-semibold">
+                            Projects created over time
+                          </h3>
+                          <span className="chart-subtitle poppins-regular">
+                            {projects.length} total ·{" "}
+                            {periodLabel(projectBarPeriod)}
+                          </span>
+                        </div>
+                        <div className="chart-selects">
+                          <label className="chart-control">
+                            <span>Chart type</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={projectBarType}
+                              onChange={(event) =>
+                                setProjectBarType(event.target.value)
+                              }
+                              aria-label="Project creation chart type"
+                            >
+                              <option value="column">Column</option>
+                              <option value="line">Line</option>
+                            </select>
+                          </label>
+                          <label className="chart-control">
+                            <span>Trend by</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={projectBarPeriod}
+                              onChange={(event) =>
+                                setProjectBarPeriod(event.target.value)
+                              }
+                              aria-label="Group project chart by date range"
+                            >
+                              <option value="date">Date</option>
+                              <option value="month">Month</option>
+                              <option value="year">Year</option>
+                            </select>
+                          </label>
+                          <label className="chart-control">
+                            <span>Group by</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={projectBarBy}
+                              onChange={(event) =>
+                                setProjectBarBy(event.target.value)
+                              }
+                              aria-label="Group project column chart"
+                            >
+                              <option value="total">All projects</option>
+                              <option value="state">By state</option>
+                            </select>
+                          </label>
+                        </div>
                       </div>
-                      <div className="chart-selects">
-                        <label className="chart-control">
-                          <span>Chart type</span>
-                          <select className="chart-select poppins-medium" value={projectUpdateType} onChange={(event) => setProjectUpdateType(event.target.value)}>
-                            <option value="column">Column</option><option value="line">Line</option>
-                          </select>
-                        </label>
-                        <label className="chart-control">
-                          <span>Trend by</span>
-                          <select className="chart-select poppins-medium" value={projectUpdatePeriod} onChange={(event) => setProjectUpdatePeriod(event.target.value)}>
-                            <option value="date">Date</option><option value="month">Month</option><option value="year">Year</option>
-                          </select>
-                        </label>
-                        <label className="chart-control">
-                          <span>Group by</span>
-                          <select className="chart-select poppins-medium" value={projectUpdateBy} onChange={(event) => setProjectUpdateBy(event.target.value)}>
-                            <option value="total">All projects</option><option value="state">By state</option>
-                          </select>
-                        </label>
+                      <div className="bar-chart">
+                        {projectBarType === "line" ? (
+                          <Line
+                            data={projectBarData}
+                            options={projectLineOptions}
+                          />
+                        ) : (
+                          <Bar data={projectBarData} options={barOptions} />
+                        )}
                       </div>
-                    </div>
-                    <div className="bar-chart">
-                      {projectUpdateType === "line" ? (
-                        <Line data={projectUpdateData} options={projectUpdateLineOptions} />
-                      ) : (
-                        <Bar data={projectUpdateData} options={barOptions} />
-                      )}
-                    </div>
-                  </article>
-                  <article className="chart-card">
-                    <div className="chart-card-header">
-                      <div>
-                        <h3 className="poppins-semibold">Tasks updated over time</h3>
-                        <span className="poppins-medium">
-                          {tasks.length} total ·{" "}
-                          {taskUpdatePeriod === "date" ? "By date" : taskUpdatePeriod === "year" ? "By year" : "By month"}
-                        </span>
+                    </article>
+
+                    <article className="chart-card">
+                      <div className="chart-card-header">
+                        <div>
+                          <h3 className="poppins-semibold">
+                            Tasks created over time
+                          </h3>
+                          <span className="chart-subtitle poppins-regular">
+                            {tasks.length} total · {periodLabel(taskBarPeriod)}
+                          </span>
+                        </div>
+                        <div className="chart-selects">
+                          <label className="chart-control">
+                            <span>Chart type</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={taskBarType}
+                              onChange={(event) =>
+                                setTaskBarType(event.target.value)
+                              }
+                              aria-label="Task creation chart type"
+                            >
+                              <option value="column">Column</option>
+                              <option value="line">Line</option>
+                            </select>
+                          </label>
+                          <label className="chart-control">
+                            <span>Trend by</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={taskBarPeriod}
+                              onChange={(event) =>
+                                setTaskBarPeriod(event.target.value)
+                              }
+                              aria-label="Group task chart by date range"
+                            >
+                              <option value="date">Date</option>
+                              <option value="month">Month</option>
+                              <option value="year">Year</option>
+                            </select>
+                          </label>
+                          <label className="chart-control">
+                            <span>Group by</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={taskBarBy}
+                              onChange={(event) =>
+                                setTaskBarBy(event.target.value)
+                              }
+                              aria-label="Group task column chart"
+                            >
+                              <option value="total">All tasks</option>
+                              <option value="state">By state</option>
+                              <option value="priority">By priority</option>
+                            </select>
+                          </label>
+                        </div>
                       </div>
-                      <div className="chart-selects">
-                        <label className="chart-control">
-                          <span>Chart type</span>
-                          <select className="chart-select poppins-medium" value={taskUpdateType} onChange={(event) => setTaskUpdateType(event.target.value)}>
-                            <option value="column">Column</option><option value="line">Line</option>
-                          </select>
-                        </label>
-                        <label className="chart-control">
-                          <span>Trend by</span>
-                          <select className="chart-select poppins-medium" value={taskUpdatePeriod} onChange={(event) => setTaskUpdatePeriod(event.target.value)}>
-                            <option value="date">Date</option><option value="month">Month</option><option value="year">Year</option>
-                          </select>
-                        </label>
-                        <label className="chart-control">
-                          <span>Group by</span>
-                          <select className="chart-select poppins-medium" value={taskUpdateBy} onChange={(event) => setTaskUpdateBy(event.target.value)}>
-                            <option value="total">All tasks</option><option value="state">By state</option><option value="priority">By priority</option>
-                          </select>
-                        </label>
+                      <div className="bar-chart">
+                        {taskBarType === "line" ? (
+                          <Line data={taskBarData} options={taskLineOptions} />
+                        ) : (
+                          <Bar data={taskBarData} options={taskBarOptions} />
+                        )}
                       </div>
+                    </article>
+                  </div>
+                </section>
+
+                <section className="insights-section">
+                  <div className="section-heading">
+                    <div className="section-title-group">
+                      <span className="section-icon" aria-hidden="true">
+                        <FiRefreshCw />
+                      </span>
+                      <h2 className="poppins-semibold">Update activity</h2>
                     </div>
-                    <div className="bar-chart">
-                      {taskUpdateType === "line" ? (
-                        <Line data={taskUpdateData} options={taskUpdateLineOptions} />
-                      ) : (
-                        <Bar data={taskUpdateData} options={taskBarOptions} />
-                      )}
-                    </div>
-                  </article>
-                </div>
-              </section>
-            </>
-          )}
+                    <span className="section-note poppins-medium">
+                      Updated over time
+                    </span>
+                  </div>
+                  <div className="bar-grid">
+                    <article className="chart-card">
+                      <div className="chart-card-header">
+                        <div>
+                          <h3 className="poppins-semibold">
+                            Projects updated over time
+                          </h3>
+                          <span className="chart-subtitle poppins-regular">
+                            {projects.length} total ·{" "}
+                            {periodLabel(projectUpdatePeriod)}
+                          </span>
+                        </div>
+                        <div className="chart-selects">
+                          <label className="chart-control">
+                            <span>Chart type</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={projectUpdateType}
+                              onChange={(event) =>
+                                setProjectUpdateType(event.target.value)
+                              }
+                            >
+                              <option value="column">Column</option>
+                              <option value="line">Line</option>
+                            </select>
+                          </label>
+                          <label className="chart-control">
+                            <span>Trend by</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={projectUpdatePeriod}
+                              onChange={(event) =>
+                                setProjectUpdatePeriod(event.target.value)
+                              }
+                            >
+                              <option value="date">Date</option>
+                              <option value="month">Month</option>
+                              <option value="year">Year</option>
+                            </select>
+                          </label>
+                          <label className="chart-control">
+                            <span>Group by</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={projectUpdateBy}
+                              onChange={(event) =>
+                                setProjectUpdateBy(event.target.value)
+                              }
+                            >
+                              <option value="total">All projects</option>
+                              <option value="state">By state</option>
+                            </select>
+                          </label>
+                        </div>
+                      </div>
+                      <div className="bar-chart">
+                        {projectUpdateType === "line" ? (
+                          <Line
+                            data={projectUpdateData}
+                            options={projectUpdateLineOptions}
+                          />
+                        ) : (
+                          <Bar data={projectUpdateData} options={barOptions} />
+                        )}
+                      </div>
+                    </article>
+
+                    <article className="chart-card">
+                      <div className="chart-card-header">
+                        <div>
+                          <h3 className="poppins-semibold">
+                            Tasks updated over time
+                          </h3>
+                          <span className="chart-subtitle poppins-regular">
+                            {tasks.length} total ·{" "}
+                            {periodLabel(taskUpdatePeriod)}
+                          </span>
+                        </div>
+                        <div className="chart-selects">
+                          <label className="chart-control">
+                            <span>Chart type</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={taskUpdateType}
+                              onChange={(event) =>
+                                setTaskUpdateType(event.target.value)
+                              }
+                            >
+                              <option value="column">Column</option>
+                              <option value="line">Line</option>
+                            </select>
+                          </label>
+                          <label className="chart-control">
+                            <span>Trend by</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={taskUpdatePeriod}
+                              onChange={(event) =>
+                                setTaskUpdatePeriod(event.target.value)
+                              }
+                            >
+                              <option value="date">Date</option>
+                              <option value="month">Month</option>
+                              <option value="year">Year</option>
+                            </select>
+                          </label>
+                          <label className="chart-control">
+                            <span>Group by</span>
+                            <select
+                              className="chart-select poppins-medium"
+                              value={taskUpdateBy}
+                              onChange={(event) =>
+                                setTaskUpdateBy(event.target.value)
+                              }
+                            >
+                              <option value="total">All tasks</option>
+                              <option value="state">By state</option>
+                              <option value="priority">By priority</option>
+                            </select>
+                          </label>
+                        </div>
+                      </div>
+                      <div className="bar-chart">
+                        {taskUpdateType === "line" ? (
+                          <Line
+                            data={taskUpdateData}
+                            options={taskUpdateLineOptions}
+                          />
+                        ) : (
+                          <Bar data={taskUpdateData} options={taskBarOptions} />
+                        )}
+                      </div>
+                    </article>
+                  </div>
+                </section>
+              </>
+            )}
+          </div>
         </main>
       </div>
     </div>

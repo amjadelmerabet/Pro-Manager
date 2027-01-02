@@ -8,6 +8,13 @@ import createNewProjectUtil from "./utils/createNewProjectUtil";
 import deleteProjectUtil from "./utils/deleteProjectUtil";
 import { MdOutlineRadioButtonChecked } from "react-icons/md";
 import { FaArrowDown, FaArrowUp } from "react-icons/fa";
+import {
+  FiChevronLeft,
+  FiChevronRight,
+  FiFilter,
+  FiPlus,
+  FiTrash2,
+} from "react-icons/fi";
 
 import "./Projects.css";
 
@@ -23,6 +30,7 @@ const projectStates = {
     3: "completed",
   },
 };
+const PROJECTS_PER_PAGE = 15;
 const truncateProjectName = (name, maxLength = 40) =>
   name?.length > maxLength ? `${name.slice(0, maxLength)}...` : name;
 
@@ -86,6 +94,7 @@ export default function ProjectsPageModern({
   const [sortingApplied, setSortingApplied] = useState(0);
   const [sortedList, setSortedList] = useState([]);
   const [filteredAndSortedList, setFilteredAndSortedList] = useState([]);
+  const [page, setPage] = useState(0);
 
   const { token, sessionId, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
@@ -104,6 +113,15 @@ export default function ProjectsPageModern({
     displayedProjects.every((project) =>
       selectedProjectIds.includes(project.project_id),
     );
+  const pageCount = Math.max(
+    1,
+    Math.ceil(displayedProjects.length / PROJECTS_PER_PAGE),
+  );
+  const currentPage = Math.min(page, pageCount - 1);
+  const visibleProjects = displayedProjects.slice(
+    currentPage * PROJECTS_PER_PAGE,
+    (currentPage + 1) * PROJECTS_PER_PAGE,
+  );
 
   useEffect(() => {
     fetchUserProjectsUtil(
@@ -310,6 +328,7 @@ export default function ProjectsPageModern({
   };
 
   const applyFilters = () => {
+    setPage(0);
     setFiltersApplied(filtersApplied + 1);
     setTimeout(() => {
       setFiltersCleared(0);
@@ -318,6 +337,7 @@ export default function ProjectsPageModern({
   };
 
   const clearFilters = () => {
+    setPage(0);
     setFiltersApplied(0);
     setFilters({});
     setFilteredProjectsList([]);
@@ -401,11 +421,13 @@ export default function ProjectsPageModern({
   };
 
   const applySorting = () => {
+    setPage(0);
     setSortingApplied(sortingApplied + 1);
     closeSortingPopup();
   };
 
   const clearSorting = () => {
+    setPage(0);
     setSortingApplied(0);
     setSortBy({ type: 1 });
     setSortedList([]);
@@ -429,7 +451,17 @@ export default function ProjectsPageModern({
               : ""
           }
         >
-          <h2 className="page-title poppins-bold">My Projects</h2>
+          <header className="projects-heading">
+            <div>
+              <p className="projects-eyebrow poppins-medium">
+                Workspace overview
+              </p>
+              <h1 className="poppins-semibold">Projects</h1>
+            </div>
+            <p className="projects-heading-note poppins-regular">
+              Plan, track, and keep your work moving.
+            </p>
+          </header>
           <div className="projects-actions">
             <div className="project-actions-left">
               <button
@@ -439,6 +471,7 @@ export default function ProjectsPageModern({
                 }
                 onClick={() => openFiltersPopup()}
               >
+                <FiFilter aria-hidden="true" />
                 Filter
               </button>
               <button
@@ -448,6 +481,7 @@ export default function ProjectsPageModern({
                 }
                 onClick={() => openSortingPopup()}
               >
+                <FaArrowDown aria-hidden="true" />
                 Sort
               </button>
             </div>
@@ -460,12 +494,14 @@ export default function ProjectsPageModern({
                 onClick={() => deleteSelectedProjects()}
                 disabled={!hasSelectedProjects}
               >
+                <FiTrash2 aria-hidden="true" />
                 Delete
               </button>
               <button
                 className="create-new-project poppins-medium"
                 onClick={() => openNewProjectForm()}
               >
+                <FiPlus aria-hidden="true" />
                 Create new
               </button>
             </div>
@@ -475,13 +511,23 @@ export default function ProjectsPageModern({
               className={
                 "filters-popup" + (filtersPopupVisible ? " visible" : "")
               }
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="filters-popup-title"
             >
               <button
                 className="close-popup poppins-semibold"
                 onClick={() => closeFiltersPopup()}
+                aria-label="Close project filters"
               >
-                Close
+                ×
               </button>
+              <div className="popup-heading">
+                <h2 id="filters-popup-title" className="poppins-semibold">
+                  Filter projects
+                </h2>
+                <p>Choose a project state to narrow your list.</p>
+              </div>
               <div className="state-section poppins-regular">
                 <label
                   htmlFor="project-states"
@@ -572,13 +618,23 @@ export default function ProjectsPageModern({
               className={
                 "sorting-popup" + (sortingPopupVisible ? " visible" : "")
               }
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="sorting-popup-title"
             >
               <button
                 className="close-popup poppins-semibold"
                 onClick={() => closeSortingPopup()}
+                aria-label="Close project sorting"
               >
-                Close
+                ×
               </button>
+              <div className="popup-heading">
+                <h2 id="sorting-popup-title" className="poppins-semibold">
+                  Sort projects
+                </h2>
+                <p>Choose how your projects should be ordered.</p>
+              </div>
               <div className="sort-form">
                 <div>
                   <label
@@ -683,12 +739,16 @@ export default function ProjectsPageModern({
           )}
           <section className="projects-section">
             {userProjectsFetched ? (
-              <table className="projects poppins-regular">
+              displayedProjects.length > 0 ? (
+              <div className="projects-table-card">
+                <div className="projects-table-scroll">
+                  <table className="projects poppins-regular">
                 <thead>
                   <tr>
                     <th className="poppins-semibold select-column">
                       <input
                         type="checkbox"
+                        aria-label="Select all projects"
                         checked={allDisplayedProjectsSelected}
                         onChange={() => toggleSelectAllProjects()}
                         disabled={displayedProjects.length === 0}
@@ -798,7 +858,6 @@ export default function ProjectsPageModern({
                         )}
                       </div>
                     </th>
-                    <th className="poppins-semibold">Updated by</th>
                     <th
                       className={
                         "poppins-semibold" +
@@ -829,13 +888,26 @@ export default function ProjectsPageModern({
                         )}
                       </div>
                     </th>
-                    <th className="poppins-semibold">Created by</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {displayedProjects.map((project) => {
+                  {visibleProjects.map((project) => {
+                    const isSelected = selectedProjectIds.includes(
+                      project.project_id,
+                    );
+                    const isOverdue =
+                      new Date() > new Date(project.deadline) &&
+                      project.state !== 3;
+                    const rowClassName = [
+                      isSelected ? "project-row-selected" : "",
+                      isOverdue ? "project-row-overdue" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ");
                     return (
                       <tr
+                        className={rowClassName}
+                        aria-selected={isSelected}
                         key={project.project_id}
                         onClick={() =>
                           navigate(
@@ -847,9 +919,7 @@ export default function ProjectsPageModern({
                           <div>
                             <input
                               type="checkbox"
-                              checked={selectedProjectIds.includes(
-                                project.project_id,
-                              )}
+                              checked={isSelected}
                               onChange={() =>
                                 toggleProjectSelection(project.project_id)
                               }
@@ -880,34 +950,69 @@ export default function ProjectsPageModern({
                           </span>
                         </td>
                         <td>{project.owner === userId ? "Me" : ""}</td>
-                        <td
-                          className={
-                            new Date() > new Date(project.deadline) &&
-                            project.state !== 3
-                              ? "overdue"
-                              : ""
-                          }
-                        >
+                        <td className={isOverdue ? "overdue" : ""}>
                           {new Date(project.deadline).toLocaleDateString("fr")}
                         </td>
                         <td className="description">
                           {truncateDescription(project.description)}
                         </td>
                         <td>
-                          {new Date(project.updated_on).toLocaleString("fr")}
+                          {new Date(project.updated_on).toLocaleDateString("fr")}
                         </td>
-                        <td>{project.updated_by === userId ? "Me" : ""}</td>
                         <td>
-                          {new Date(project.created_on).toLocaleString("fr")}
+                          {new Date(project.created_on).toLocaleDateString("fr")}
                         </td>
-                        <td>{project.created_by === userId ? "Me" : ""}</td>
                       </tr>
                     );
                   })}
                 </tbody>
-              </table>
+                  </table>
+                </div>
+                <div className="projects-pagination poppins-regular">
+                  <span>
+                    Showing {currentPage * PROJECTS_PER_PAGE + 1}–
+                    {Math.min(
+                      (currentPage + 1) * PROJECTS_PER_PAGE,
+                      displayedProjects.length,
+                    )}{" "}
+                    of {displayedProjects.length} projects
+                  </span>
+                  <div className="pagination-controls">
+                    <button
+                      type="button"
+                      aria-label="Previous projects page"
+                      disabled={currentPage === 0}
+                      onClick={() => setPage(currentPage - 1)}
+                    >
+                      <FiChevronLeft aria-hidden="true" />
+                    </button>
+                    <span>
+                      {currentPage + 1} / {pageCount}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Next projects page"
+                      disabled={currentPage >= pageCount - 1}
+                      onClick={() => setPage(currentPage + 1)}
+                    >
+                      <FiChevronRight aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+              ) : (
+                <div className="projects-empty">
+                  <span><FiFilter aria-hidden="true" /></span>
+                  <h2 className="poppins-semibold">No projects to show</h2>
+                  <p>
+                    {userProjects.length === 0
+                      ? "Create a project to get started."
+                      : "Try clearing your filters to see more projects."}
+                  </p>
+                </div>
+              )
             ) : (
-              ""
+              <div className="projects-loading">Loading projects…</div>
             )}
           </section>
         </main>
