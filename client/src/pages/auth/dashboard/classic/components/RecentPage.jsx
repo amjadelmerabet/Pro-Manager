@@ -1,17 +1,8 @@
-import { FaRegCheckSquare, FaRegFolder } from "react-icons/fa";
 import { IconContext } from "react-icons/lib";
 import { Link } from "react-router";
 
 import "./RecentPage.css";
-import {
-  TbFolder,
-  TbFolderBolt,
-  TbFolderCheck,
-  TbFolderCog,
-  TbSquare,
-  TbSquareArrowRight,
-  TbSquareCheck,
-} from "react-icons/tb";
+import { TbFolder, TbSquareCheck } from "react-icons/tb";
 import { useEffect, useState } from "react";
 
 export default function RecentPage({

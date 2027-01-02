@@ -45,6 +45,7 @@ export default function DashboardPage({
   setCheckingNewUserDone
 }) {
   const [recentPages, setRecentPages] = useState([]);
+  const [recentPageIndex, setRecentPageIndex] = useState(0);
   const [tries, setTries] = useState(0);
   const [tokenValidated, setTokenValidated] = useState(false);
   const [newAccessToken, setNewAccessToken] = useState({
@@ -161,6 +162,7 @@ export default function DashboardPage({
 
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       tokenValidated,
       user,
       userId,
@@ -182,6 +184,7 @@ export default function DashboardPage({
   useEffect(() => {
     if (projectsFetched || loadTasks > 0) {
       fetchUserTasksUtil(
+        workspaceId,
         tokenValidated,
         user,
         userId,
@@ -225,7 +228,8 @@ export default function DashboardPage({
       setTasksFetched(false);
     } else {
       setRecentPagesLoaded(false);
-      setRecentPages(tempRecentPages.slice(0, 4));
+      setRecentPages(tempRecentPages);
+      setRecentPageIndex(0);
       setTimeout(() => {
         setRecentPagesLoaded(true);
         setTempRecentPages([]);
@@ -315,6 +319,13 @@ export default function DashboardPage({
     globalSearch,
   );
 
+  const recentPageSize = 3;
+  const recentPageCount = Math.ceil(recentPages.length / recentPageSize);
+  const visibleRecentPages = recentPages.slice(
+    recentPageIndex * recentPageSize,
+    (recentPageIndex + 1) * recentPageSize,
+  );
+
   const closeGlobalSearch = () => {
     setGlobalSearchClosed(true);
     setGlobalSearchInputFocus(false);
@@ -361,6 +372,7 @@ export default function DashboardPage({
               projectsMatchingSearch={projectsMatchingSearch}
               tasksMatchingSearch={tasksMatchingSearch}
               closeGlobalSearch={closeGlobalSearch}
+              theme={theme}
             />
           </div>
         ) : (
@@ -386,7 +398,7 @@ export default function DashboardPage({
                 </div>
               ) : (
                 <div className="pages poppins-regular">
-                  {recentPages.map((recentPage, index) => {
+                  {visibleRecentPages.map((recentPage, index) => {
                     const updatedStatus = updatedMessageUtil(
                       new Date(recentPage.updated_on),
                     );
@@ -435,6 +447,33 @@ export default function DashboardPage({
                   })}
                 </div>
               )}
+              {recentPagesLoaded && recentPageCount > 1 ? (
+                <div className="recent-pages-pagination poppins-regular">
+                  <span className="pagination-status">
+                    Page {recentPageIndex + 1} of {recentPageCount}
+                  </span>
+                  <div className="pagination-controls">
+                    <button
+                      type="button"
+                      className="pagination-button"
+                      disabled={recentPageIndex === 0}
+                      onClick={() => setRecentPageIndex(recentPageIndex - 1)}
+                      aria-label="Show previous recent pages"
+                    >
+                      Previous
+                    </button>
+                    <button
+                      type="button"
+                      className="pagination-button"
+                      disabled={recentPageIndex >= recentPageCount - 1}
+                      onClick={() => setRecentPageIndex(recentPageIndex + 1)}
+                      aria-label="Show next recent pages"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+              ) : null}
             </div>
             <div className="reports">
               {projectsReports.map((report, index) => {
@@ -498,13 +537,13 @@ export default function DashboardPage({
                 </div>
               </div> */}
             </div>
+          </div>
+          <div className="column-2">
             <QuickActions
               openNewTaskPopup={openNewTaskPopup}
               openNewProjectPopup={openNewProjectPopup}
               theme={theme}
             />
-          </div>
-          <div className="column-2">
             {Object.keys(selectedPage).length === 0 ? (
               <div className="selected empty poppins-regular">
                 <div className="nothing-selected">Nothing is selected</div>
@@ -541,6 +580,7 @@ export default function DashboardPage({
             user={user}
             userId={userId}
             theme={theme}
+            workspace={workspaceId}
           />
         ) : (
           ""

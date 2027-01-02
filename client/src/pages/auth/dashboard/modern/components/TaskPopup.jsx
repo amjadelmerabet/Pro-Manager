@@ -14,8 +14,17 @@ export default function TaskPopup({
   deleteTaskFn,
   closeTaskPopup,
 }) {
+  const parentProject = userProjects.find(
+    (project) => project.project_id === popupTask.project,
+  );
+
   return (
-    <div className={"task-popup" + (taskPopupVisible ? " visible" : "")}>
+    <div
+      className={"task-popup" + (taskPopupVisible ? " visible" : "")}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="task-popup-title"
+    >
       <div className="task-header">
         <div
           className={
@@ -24,7 +33,9 @@ export default function TaskPopup({
         >
           {taskStates.labels[popupTask.state]}
         </div>
-        <div className="task-name poppins-semibold">{popupTask.name}</div>
+        <div id="task-popup-title" className="task-name poppins-semibold">
+          {popupTask.name}
+        </div>
       </div>
       <div className="task-info poppins-regular">
         <div className="assigned-to">
@@ -45,6 +56,7 @@ export default function TaskPopup({
           <input
             type="text"
             name="short-description"
+            id="short-description"
             className="short-description poppins-regular"
             value={taskUpdates.short_description}
             onChange={(e) => updateTaskShortDescription(e.target.value)}
@@ -59,6 +71,7 @@ export default function TaskPopup({
           </label>
           <textarea
             name="description"
+            id="description"
             className="description poppins-regular"
             value={taskUpdates.description}
             onChange={(e) => updateTaskDescription(e.target.value)}
@@ -102,11 +115,7 @@ export default function TaskPopup({
           <div className="project poppins-medium">
             Project:{" "}
             <span className="parent-project">
-              {
-                userProjects.filter(
-                  (project) => project.project_id === popupTask.project,
-                )[0].name
-              }
+              {parentProject?.name || "Unavailable"}
             </span>
           </div>
         ) : (
@@ -130,8 +139,9 @@ export default function TaskPopup({
       <button
         className="close-popup poppins-semibold"
         onClick={() => closeTaskPopup()}
+        aria-label="Close task details"
       >
-        Close
+        ×
       </button>
     </div>
   );

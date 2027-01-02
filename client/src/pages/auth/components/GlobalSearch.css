@@ -1,271 +1,312 @@
 .global-search-container {
-  position: absolute;
-  width: 100%;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.25);
-  z-index: 5;
-  top: 0;
-  left: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  background: rgba(25, 42, 54, 0.32);
+  backdrop-filter: blur(3px);
 }
 
-.dashboard-container .global-search,
-.container .global-search {
-  position: absolute;
-  top: 15%;
+.global-search-popup {
+  position: fixed;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
   z-index: 20;
-  background-color: rgba(255, 255, 255, 0.95);
-  width: 50%;
-  height: 60vh;
-  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25);
-  border-radius: 16px;
-  padding: 16px 32px;
+  transform: translate(-50%, -50%);
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(78vh, 720px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px 20px;
+  color: #193447;
+  background: linear-gradient(145deg, #ffffff, #f4f8fb);
+  border: 1px solid rgba(0, 119, 182, 0.16);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(22, 59, 80, 0.24);
 }
 
-.dashboard-container .global-search > .close-global-search,
-.container .global-search > .close-global-search {
+.global-search-popup.dark {
+  color: rgb(225, 225, 225);
+  background: linear-gradient(145deg, #303b43, #252d33);
+  border-color: rgba(144, 224, 239, 0.16);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+}
+
+.global-search-popup > .close-global-search {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 16px;
+  right: 16px;
+  color: #c72d45;
+  background: rgba(199, 45, 69, 0.08);
+  border-radius: 9px;
   cursor: pointer;
 }
 
-.dashboard-container .global-search > .global-search-header,
-.container .global-search > .global-search-header {
+.global-search-popup > .global-search-header {
+  min-height: 48px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 10%;
+  margin-right: 36px;
 }
 
-.dashboard-container .global-search > .global-search-body,
-.container .global-search > .global-search-body {
+.global-search-popup .global-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  color: #193447;
+  background: rgba(0, 119, 182, 0.055);
+  border: 1px solid rgba(0, 119, 182, 0.16);
+  border-radius: 11px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.global-search-popup.dark .global-search-input {
+  color: rgb(225, 225, 225);
+  background: rgba(144, 224, 239, 0.07);
+  border-color: rgba(144, 224, 239, 0.16);
+}
+
+.global-search-popup .global-search-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+}
+
+.global-search-popup .global-search-input::placeholder {
+  color: #6d7f8a;
+}
+
+.global-search-popup.dark .global-search-input::placeholder {
+  color: #a9b9c2;
+}
+
+.global-search-popup > .global-search-body {
+  min-height: 0;
   overflow-y: auto;
-  height: 90%;
+  padding: 8px 2px 2px;
 }
 
-.dashboard-container .global-search > .global-search-body .empty-body,
-.container .global-search > .global-search-body .empty-body {
-  padding: 24px;
-  font-size: 14px;
+.global-search-popup .global-search-category {
+  margin: 12px 0 8px;
+  color: var(--primary-color);
+  font-size: 13px;
 }
 
-.dashboard-container .global-search-header > .global-search-input,
-.container .global-search-header > .global-search-input {
-  padding: 8px 24px;
-  border: 1px solid var(--primary-color);
-  border-radius: 24px;
-  width: 40%;
-  margin-block: 10px;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.25);
-  font-size: 16px;
+.global-search-popup.dark .global-search-category {
+  color: #90e0ef;
 }
 
-.dashboard-container .global-search .projects,
-.dashboard-container .global-search .tasks,
-.container .global-search .projects,
-.container .global-search .tasks {
+.global-search-popup .projects,
+.global-search-popup .tasks {
   display: grid;
-  gap: 16px;
-  margin: 16px;
-  padding-inline: 4px;
-  background-color: white;
+  gap: 10px;
+  margin: 0 0 16px;
 }
 
-.dashboard-container .global-search .projects > .project-found,
-.dashboard-container .global-search .tasks > .task-found,
-.container .global-search .projects > .project-found,
-.container .global-search .tasks > .task-found {
-  position: relative;
-  border: 1px solid var(--primary-color);
-  padding: 8px;
-  border-radius: 8px;
+.global-search-popup .project-found,
+.global-search-popup .task-found {
+  min-width: 0;
+  padding: 12px 14px;
+  background: rgba(0, 119, 182, 0.045);
+  border: 1px solid rgba(0, 119, 182, 0.1);
+  border-radius: 12px;
+  transition: border-color 160ms ease, box-shadow 160ms ease,
+    transform 160ms ease;
 }
 
-.dashboard-container .global-search .tasks > .task-found:nth-child(odd),
-.container .global-search .tasks > .task-found:nth-child(odd) {
-  background-color: var(--accent-color);
+.global-search-popup.dark .project-found,
+.global-search-popup.dark .task-found {
+  background: rgba(144, 224, 239, 0.045);
+  border-color: rgba(144, 224, 239, 0.1);
 }
 
-.dashboard-container .global-search .tasks > .task-found:nth-child(even),
-.container .global-search .tasks > .task-found:nth-child(even) {
-  background-color: var(--secondary-color);
+.global-search-popup .project-found:hover,
+.global-search-popup .task-found:hover {
+  border-color: rgba(0, 119, 182, 0.34);
+  box-shadow: 0 8px 18px rgba(22, 59, 80, 0.1);
+  transform: translateY(-1px);
 }
 
-.dashboard-container .global-search .project-found > .project-header,
-.dashboard-container .global-search .task-found > .task-header,
-.container .global-search .project-found > .project-header,
-.container .global-search .task-found > .task-header {
+.global-search-popup.dark .project-found:hover,
+.global-search-popup.dark .task-found:hover {
+  border-color: rgba(144, 224, 239, 0.34);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.global-search-popup .project-header,
+.global-search-popup .task-header {
+  min-width: 0;
   display: flex;
   justify-content: space-between;
-  height: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 }
 
-.dashboard-container .global-search .project-found .project-name,
-.dashboard-container .global-search .task-found .task-name,
-.container .global-search .project-found .project-name,
-.container .global-search .task-found .task-name {
+.global-search-popup .project-name,
+.global-search-popup .task-name {
+  min-width: 0;
   display: flex;
   align-items: center;
+  gap: 9px;
 }
 
-.dashboard-container .global-search .project-found .project-name > a,
-.dashboard-container .global-search .task-found .task-name > a,
-.container .global-search .project-found .project-name > a,
-.container .global-search .task-found .task-name > a {
+.global-search-popup .project-icon,
+.global-search-popup .task-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
   color: var(--primary-color);
+  background: rgba(0, 119, 182, 0.1);
+  border-radius: 9px;
 }
 
-.dashboard-container .global-search .project-found .project-icon,
-.dashboard-container .global-search .task-found .task-icon,
-.container .global-search .project-found .project-icon,
-.container .global-search .task-found .task-icon {
-  display: flex;
-  align-items: center;
-  margin-right: 8px;
+.global-search-popup.dark .project-icon,
+.global-search-popup.dark .task-icon {
+  color: #90e0ef;
+  background: rgba(144, 224, 239, 0.12);
 }
 
-.dashboard-container .global-search .task-found .task-header > .task-info,
-.container .global-search .task-found .task-header > .task-info {
-  display: flex;
-}
-
-.dashboard-container .global-search .project-found .project-state,
-.dashboard-container .global-search .task-found .task-state,
-.dashboard-container .global-search .task-found .task-priority,
-.container .global-search .project-found .project-state,
-.container .global-search .task-found .task-state,
-.container .global-search .task-found .task-priority {
-  display: flex;
-  align-items: center;
-  justify-self: flex-end;
-  padding-inline: 12px;
-  border-radius: 16px;
-  font-size: 12px;
-  margin-left: 8px;
-}
-
-.dashboard-container .global-search .task-found .high,
-.container .global-search .task-found .high {
-  background-color: rgb(255, 165, 165);
-}
-
-.dashboard-container .global-search .task-found .medium,
-.container .global-search .task-found .medium {
-  background-color: rgb(255, 200, 165);
-}
-
-.dashboard-container .global-search .task-found .low,
-.container .global-search .task-found .low {
-  background-color: rgb(85, 180, 245);
-}
-
-.dashboard-container .global-search .task-found .task-priority > .icon,
-.container .global-search .task-found .task-priority > .icon {
-  display: flex;
-  align-items: center;
-  margin-right: 8px;
-}
-
-.dashboard-container
-  .global-search
-  .project-found
-  .project-header
-  > .not-started,
-.container .global-search .project-found .project-header > .not-started {
-  background-color: rgba(245, 0, 45, 0.25);
-}
-
-.dashboard-container .global-search .task-found .task-header .to-do,
-.container .global-search .task-found .task-header .to-do {
-  background-color: rgb(245, 160, 180);
-}
-
-.dashboard-container
-  .global-search
-  .project-found
-  .project-header
-  > .in-progress,
-.container .global-search .project-found .project-header > .in-progress {
-  background-color: rgba(245, 120, 45, 0.25);
-}
-
-.dashboard-container .global-search .task-found .task-header .doing,
-.container .global-search .task-found .task-header .doing {
-  background-color: rgb(120, 200, 245);
-}
-
-.dashboard-container .global-search .project-found .project-header > .completed,
-.container .global-search .project-found .project-header > .completed {
-  background-color: rgba(0, 200, 120, 0.25);
-}
-
-.dashboard-container .global-search .task-found .task-header .done,
-.container .global-search .task-found .task-header .done {
-  background-color: rgb(80, 245, 165);
-}
-
-.dashboard-container .global-search .project-found .project-state > .state,
-.dashboard-container .global-search .task-found .task-state > .state,
-.container .global-search .project-found .project-state > .state,
-.container .global-search .task-found .task-state > .state {
-  display: inline-block;
-  width: 8px;
-  border-radius: 4px;
-  aspect-ratio: 1 / 1;
-  margin-right: 8px;
-}
-
-.dashboard-container
-  .global-search
-  .project-found
-  .project-state
-  > .not-started,
-.container .global-search .project-found .project-state > .not-started {
-  background-color: rgb(245, 45, 80);
-}
-
-.dashboard-container .global-search .task-found .task-state > .to-do,
-.container .global-search .task-found .task-state > .to-do {
-  background-color: rgb(245, 45, 80);
-}
-
-.dashboard-container
-  .global-search
-  .project-found
-  .project-state
-  > .in-progress,
-.container .global-search .project-found .project-state > .in-progress {
-  background-color: rgb(255, 125, 80);
-}
-
-.dashboard-container .global-search .task-found .task-state > .doing,
-.container .global-search .task-found .task-state > .doing {
-  background-color: rgb(45, 160, 225);
-}
-
-.dashboard-container .global-search .project-found .project-state > .completed,
-.container .global-search .project-found .project-state > .completed {
-  background-color: rgb(45, 200, 120);
-}
-
-.dashboard-container .global-search .task-found .task-state .done,
-.container .global-search .task-found .task-state .done {
-  background-color: rgb(45, 200, 120);
-}
-
-.dashboard-container .global-search .task-found .task-body,
-.dashboard-container .global-search .project-found .project-body,
-.container .global-search .task-found .task-body,
-.container .global-search .project-found .project-body {
+.global-search-popup .project-name > a,
+.global-search-popup .task-name > a {
+  overflow: hidden;
+  color: var(--primary-color);
   font-size: 13px;
-  margin: 8px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.dashboard-container .global-search .projects > .no-projects-found,
-.dashboard-container .global-search .tasks > .no-tasks-found,
-.container .global-search .projects > .no-projects-found,
-.container .global-search .tasks > .no-tasks-found {
-  font-size: 14px;
+.global-search-popup.dark .project-name > a,
+.global-search-popup.dark .task-name > a {
+  color: #90e0ef;
+}
+
+.global-search-popup .project-state,
+.global-search-popup .task-state,
+.global-search-popup .task-priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.global-search-popup .project-state .state,
+.global-search-popup .task-state .state {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+}
+
+.global-search-popup .project-state.not-started,
+.global-search-popup .task-state.to-do {
+  background: rgba(245, 45, 80, 0.14);
+}
+
+.global-search-popup .project-state.in-progress,
+.global-search-popup .task-state.doing {
+  background: rgba(255, 125, 80, 0.16);
+}
+
+.global-search-popup .project-state.completed,
+.global-search-popup .task-state.done {
+  background: rgba(45, 200, 120, 0.15);
+}
+
+.global-search-popup .project-state .not-started,
+.global-search-popup .task-state .to-do {
+  background: rgb(245, 45, 80);
+}
+
+.global-search-popup .project-state .in-progress,
+.global-search-popup .task-state .doing {
+  background: rgb(255, 125, 80);
+}
+
+.global-search-popup .project-state .completed,
+.global-search-popup .task-state .done {
+  background: rgb(45, 200, 120);
+}
+
+.global-search-popup .task-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.global-search-popup .task-priority.high {
+  background: rgba(245, 0, 45, 0.12);
+}
+
+.global-search-popup .task-priority.medium {
+  background: rgba(245, 120, 0, 0.14);
+}
+
+.global-search-popup .task-priority.low {
+  background: rgba(0, 120, 245, 0.12);
+}
+
+.global-search-popup .task-priority .icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.global-search-popup .task-body,
+.global-search-popup .project-body {
+  margin: 8px 0 0 39px;
+  color: #607582;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.global-search-popup.dark .task-body,
+.global-search-popup.dark .project-body {
+  color: #a9b9c2;
+}
+
+.global-search-popup .no-projects-found,
+.global-search-popup .no-tasks-found,
+.global-search-popup .empty-body {
+  margin: 0;
+  padding: 16px 12px;
+  color: #6d7f8a;
+  font-size: 12px;
+}
+
+.global-search-popup.dark .no-projects-found,
+.global-search-popup.dark .no-tasks-found,
+.global-search-popup.dark .empty-body {
+  color: #a9b9c2;
+}
+
+@media (max-width: 620px) {
+  .global-search-popup {
+    max-height: calc(100vh - 24px);
+    padding: 14px 14px 16px;
+    border-radius: 15px;
+  }
+
+  .global-search-popup .project-header,
+  .global-search-popup .task-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .global-search-popup .task-body,
+  .global-search-popup .project-body {
+    margin-left: 0;
+  }
 }

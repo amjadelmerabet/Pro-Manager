@@ -1,78 +1,184 @@
 .profile-page {
-  position: relative;
+  min-height: 100vh;
+  color: #193447;
+  background: linear-gradient(180deg, #f4f8fb, #eaf3f8);
 }
 
-.profile-page main {
-  grid-column: 2 / -1;
-  padding: 40px 80px;
-}
-
-.profile-page.dark main {
-  background-color: rgb(35, 35, 35);
-  color: rgb(225, 225, 225);
+.profile-page.dark {
+  color: #e1e1e1;
+  background: linear-gradient(180deg, #252d33, #20272c);
 }
 
 .profile-page-container {
+  width: min(100%, 1440px);
+  min-height: 90.5vh;
+  margin: 0 auto;
+  padding: 26px 28px 44px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.profile-page main {
+  min-width: 0;
+  padding: 0;
+}
+
+.profile-page .profile-section > .section-title {
+  margin: 0 0 5px;
+  font-size: 26px;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+.profile-page .profile-section > .section-title::after {
+  content: "Manage your personal details, appearance, and sign-in options.";
+  display: block;
+  margin-top: 5px;
+  color: #718491;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.profile-page.dark .profile-section > .section-title::after {
+  color: #a9b9c2;
+}
+
+.profile-page main .module {
+  margin-top: 25px;
+}
+
+.profile-page main .module .module-title {
+  margin-bottom: 11px;
+  color: #193447;
+  font-size: 16px;
+}
+
+.profile-page.dark main .module .module-title {
+  color: #e1e1e1;
 }
 
 .profile-page main .settings {
-  padding: 16px 32px;
-  background-color: var(--accent-color);
-  border-radius: 8px;
-  margin-block: 12px;
   position: relative;
+  margin: 0;
+  padding: 22px 24px;
+  color: #193447;
+  background: linear-gradient(145deg, #fff, #f4f8fb);
+  border: 1px solid rgba(0, 119, 182, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(22, 59, 80, 0.06);
 }
 
 .profile-page.dark main .settings {
-  background-color: var(--accent-color-dark);
-  color: rgb(35, 35, 35);
+  color: #e1e1e1;
+  background: linear-gradient(145deg, #303b43, #252d33);
+  border-color: rgba(144, 224, 239, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.profile-page main .profile-settings table {
+  width: min(100%, 720px);
+  border-collapse: collapse;
+}
+
+.profile-page main .profile-settings tr {
+  border-bottom: 1px solid rgba(0, 119, 182, 0.1);
+}
+
+.profile-page main .profile-settings tr:last-child {
+  border-bottom: 0;
 }
 
 .profile-page main .profile-settings tr > td {
-  margin-block: 8px;
-  padding: 4px 8px;
-  border-radius: 4px;
   position: relative;
+  padding: 12px 10px;
+  vertical-align: middle;
 }
 
-.profile-page main .profile-settings tr > .property {
-  font-size: 14px;
+.profile-page main .profile-settings tr > td.property {
+  width: 34%;
+  padding-left: 0;
+  color: #718491;
+  font-size: 11px;
 }
 
-.profile-page main .profile-settings tr > td.readonly::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(200, 200, 200, 0.25);
-  top: 0;
-  left: 0;
-  border-radius: 4px;
+.profile-page.dark main .profile-settings tr > td.property {
+  color: #a9b9c2;
+}
+
+.profile-page main .profile-settings tr > td.editable-property::after,
+.profile-page main .profile-settings tr > td.readonly-property::after {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 8px;
+  font-weight: 600;
+  vertical-align: 1px;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
+.profile-page main .profile-settings tr > td.editable-property::after {
+  content: "Editable";
+  color: #087f5b;
+  background: #e5f8ef;
+}
+
+.profile-page main .profile-settings tr > td.readonly-property::after {
+  content: "Read only";
+  color: #718491;
+  background: rgba(113, 132, 145, 0.12);
 }
 
 .profile-page main .profile-settings tr > td.value {
   display: flex;
-  margin-left: 24px;
-  width: 200px;
+  align-items: center;
   justify-content: space-between;
-  background-color: white;
+  gap: 12px;
+  min-height: 44px;
+  padding: 9px 12px;
+  background: rgba(0, 119, 182, 0.045);
+  border: 1px solid rgba(0, 119, 182, 0.08);
+  border-radius: 9px;
   font-size: 12px;
 }
 
 .profile-page.dark main .profile-settings tr > td.value {
-  background-color: rgb(225, 225, 225);
+  color: #e1e1e1;
+  background: rgba(144, 224, 239, 0.06);
+  border-color: rgba(144, 224, 239, 0.1);
+}
+
+.profile-page main .profile-settings tr > td.value.readonly::before {
+  display: none;
 }
 
 .profile-page main .profile-settings tr > td.value > input {
-  border: none;
   width: 100%;
-  font-size: 12px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
 }
 
-.profile-page.dark main .profile-settings tr > td.value > input {
-  background-color: rgb(225, 225, 225);
+.profile-page main .profile-settings tr > td.value.editable {
+  background: #fff;
+  border-color: rgba(0, 119, 182, 0.38);
+  box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.07);
+}
+
+.profile-page.dark main .profile-settings tr > td.value.editable {
+  background: rgba(144, 224, 239, 0.1);
+  border-color: rgba(144, 224, 239, 0.42);
+  box-shadow: 0 0 0 3px rgba(144, 224, 239, 0.07);
+}
+
+.profile-page main .profile-settings tr > td.value.editable > input {
+  caret-color: var(--primary-color);
 }
 
 .profile-page main .profile-settings tr > td.value > input:focus {
@@ -80,30 +186,21 @@
 }
 
 .profile-page main .country-flag {
-  width: 28px;
+  width: 25px;
   border-radius: 4px;
 }
 
 .profile-settings .edit,
 .theme-settings .edit {
   position: absolute;
-  top: 12px;
-  right: 24px;
+  top: 20px;
+  right: 22px;
   color: var(--primary-color);
-  transform: scale(0);
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    transform 250ms ease-in-out,
-    visibility 250ms ease-in-out,
-    opacity 250ms ease-in-out;
 }
 
-.profile-settings:hover .edit,
-.theme-settings:hover .edit {
-  transform: scale(1);
-  visibility: visible;
-  opacity: 1;
+.profile-page.dark .profile-settings .edit,
+.profile-page.dark .theme-settings .edit {
+  color: #90e0ef;
 }
 
 .profile-settings .edit > .controls {
@@ -111,80 +208,76 @@
   gap: 8px;
 }
 
-.profile-settings .edit > .controls > button {
-  border: none;
-  padding: 2px 8px;
-  background-color: white;
-  border-radius: 4px;
-  cursor: pointer;
-  transition:
-    transform 250ms ease-in-out,
-    box-shadow 250ms ease-in-out;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
-}
-
-.profile-page.dark .profile-settings .edit > .controls > button {
-  background-color: rgb(225, 225, 225);
-}
-
-.profile-settings .edit > .controls > button:hover {
-  transform: scale(0.98);
-  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
-}
-
+.profile-settings .edit > .controls > button,
 .profile-settings .edit-button,
 .theme-settings .edit-button {
-  display: flex;
-  justify-content: space-between;
+  display: inline-flex;
   align-items: center;
-  width: 44px;
-  background: transparent;
-  border: none;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  color: var(--primary-color);
+  background: rgba(0, 119, 182, 0.07);
+  border: 1px solid rgba(0, 119, 182, 0.14);
+  border-radius: 9px;
+  font-size: 11px;
   cursor: pointer;
+}
+
+.profile-page.dark .profile-settings .edit > .controls > button,
+.profile-page.dark .profile-settings .edit-button,
+.profile-page.dark .theme-settings .edit-button {
+  color: #90e0ef;
+  background: rgba(144, 224, 239, 0.08);
+  border-color: rgba(144, 224, 239, 0.16);
+}
+
+.theme-settings .theme-picker .title {
+  font-size: 13px;
 }
 
 .theme-settings .theme-picker .themes {
-  list-style: none;
   display: flex;
-  gap: 16px;
-  margin-block: 12px;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .theme-settings .theme-picker .themes > .theme {
-  width: 100px;
-  padding-block: 6px;
-  border-radius: 6px;
+  width: 150px;
+  min-height: 88px;
+  padding: 12px;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  align-items: flex-end;
+  border: 2px solid transparent;
+  border-radius: 12px;
   cursor: pointer;
-  transition: transform 250ms ease-in-out;
+  transition: transform 160ms ease, border-color 160ms ease;
 }
 
 .theme-settings .theme-picker .themes > .theme:hover {
-  transform: scale(0.9);
+  transform: translateY(-2px);
 }
 
 .theme-settings .theme-picker .themes > .selected-theme {
-  border: 2px solid rgb(255, 45, 85);
-  transform: scale(0.9);
+  border-color: #0077b6;
 }
 
-/* .dark .theme-settings .theme-picker .themes > .selected-theme {
-  border: 2px solid var(--primary-color-dark)
-} */
-
 .theme-settings .themes > .light-theme {
-  background-color: white;
+  color: #193447;
+  background: linear-gradient(145deg, #fff, #dcecf4);
+  box-shadow: inset 0 0 0 1px rgba(0, 119, 182, 0.12);
 }
 
 .theme-settings .themes > .dark-theme {
-  background-color: rgb(35, 35, 35);
-  color: white;
+  color: #e1e1e1;
+  background: linear-gradient(145deg, #303b43, #20272c);
+  box-shadow: inset 0 0 0 1px rgba(144, 224, 239, 0.16);
 }
 
 .theme-settings .customized-theme {
-  margin-block: 24px;
+  margin-top: 25px;
 }
 
 .theme-settings .enable-custom-theme {
@@ -192,258 +285,56 @@
   align-items: center;
 }
 
-#customize-theme {
-  width: 20px;
-  aspect-ratio: 1 / 1;
+#customize-theme { width: 18px; height: 18px; }
+.theme-settings .customize-theme-label { margin-left: 8px; font-size: 12px; }
+.theme-settings .customized-theme table { margin: 12px 0 0 26px; position: relative; }
+.theme-settings .customized-theme table tr > td { padding: 5px 8px; font-size: 11px; }
+.theme-settings .customized-theme table .value { padding-left: 20px; }
+.theme-settings .customized-theme table .value > div { width: 100px; height: 22px; border-radius: 6px; }
+.customized-theme table .font-color { background: #193447; }
+.customized-theme table .background-color { background: #0077b6; }
+.customized-theme table .header-color { background: #fff; border: 1px solid #d9e3e9; }
+
+.profile-page main .security-settings form { display: grid; gap: 13px; max-width: 760px; }
+.profile-page main .security-settings form > div { display: grid; grid-template-columns: minmax(130px, 190px) minmax(0, 1fr); align-items: center; gap: 14px; }
+.profile-page main .security-settings form label { color: #718491; font-size: 11px; }
+.profile-page.dark main .security-settings form label { color: #a9b9c2; }
+.profile-page main .security-settings form input:not(.save-credentials-button) { min-width: 0; padding: 10px 12px; color: inherit; background: rgba(0, 119, 182, 0.045); border: 1px solid rgba(0, 119, 182, 0.12); border-radius: 9px; font-size: 12px; }
+.profile-page.dark main .security-settings form input:not(.save-credentials-button) { background: rgba(144, 224, 239, 0.06); border-color: rgba(144, 224, 239, 0.14); }
+.profile-page main .security-settings form .update-password-section { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 3px 0 6px; }
+.profile-page main .security-settings form .update-password-section > div { display: grid; gap: 7px; }
+.profile-page main .security-settings form .save-credentials-button { justify-self: end; padding: 9px 17px; color: white; background: var(--primary-color); border: 0; border-radius: 9px; font-size: 11px; cursor: pointer; }
+.profile-page.dark main .security-settings form .save-credentials-button { background: var(--primary-color-dark); }
+
+.profile-page main .signin-required { min-height: 420px; display: grid; place-items: center; }
+.profile-page main .signin-required form { width: min(100%, 370px); display: flex; flex-direction: column; padding: 30px; color: #193447; background: linear-gradient(145deg, #fff, #f4f8fb); border: 1px solid rgba(0, 119, 182, 0.14); border-radius: 16px; box-shadow: 0 6px 18px rgba(22, 59, 80, 0.06); visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity 200ms ease, transform 200ms ease, visibility 200ms ease; }
+.profile-page.dark main .signin-required form { color: #e1e1e1; background: linear-gradient(145deg, #303b43, #252d33); }
+.profile-page main .signin-required form.visible { visibility: visible; opacity: 1; transform: translateY(0); }
+.profile-page main .signin-required form .invalid-credentials { margin: 6px 0; color: #e54864; font-size: 11px; text-align: center; }
+.profile-page main .signin-required form > div { display: grid; gap: 6px; margin: 8px 0; }
+.profile-page main .signin-required form > div label { font-size: 11px; }
+.profile-page main .signin-required form > div input { width: 100%; padding: 10px 12px; border: 1px solid rgba(0, 119, 182, 0.14); border-radius: 9px; }
+.profile-page main .signin-required form .sign-in-button { width: fit-content; margin-top: 8px; padding: 9px 16px; color: #fff; background: var(--primary-color); border: 0; border-radius: 9px; cursor: pointer; }
+.profile-page.dark main .signin-required form .sign-in-button { background: var(--primary-color-dark); }
+.profile-page main .signin-required form .lock-icon { align-self: center; margin: 0 0 10px; }
+.profile-page main .security-settings .credentials-saved { position: fixed; right: 24px; bottom: 24px; z-index: 10; display: none; align-items: center; gap: 8px; padding: 10px 15px; color: #087f5b; background: #e8fff5; border: 1px solid #75d8b1; border-radius: 10px; box-shadow: 0 8px 24px rgba(20, 70, 60, 0.12); transform: translateY(20px); transition: transform 200ms ease; }
+.profile-page main .security-settings .credentials-saved.visible { display: flex; }
+.profile-page main .security-settings .credentials-saved.popup { transform: translateY(0); }
+.profile-page .feature-coming-soon { min-height: 240px; display: grid; place-items: center; color: #718491; background: rgba(0, 119, 182, 0.035); border: 1px dashed rgba(0, 119, 182, 0.18); border-radius: 14px; }
+
+@media (max-width: 850px) {
+  .profile-page-container { grid-template-columns: 1fr; gap: 18px; padding: 20px 18px 36px; }
+  .profile-page .profile-section > .section-title { font-size: 23px; }
 }
 
-.theme-settings .customized-theme .customize-theme-label {
-  margin-left: 8px;
-}
-
-.theme-settings .customized-theme table {
-  margin-left: 28px;
-  margin-top: 12px;
-  position: relative;
-}
-
-.theme-settings .customized-theme table::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-color: var(--accent-color);
-  opacity: 40%;
-}
-
-.profile-page.dark .theme-settings .customized-theme table::before {
-  background-color: var(--accent-color-dark);
-}
-
-.theme-settings .customized-theme table tr > td {
-  padding-block: 4px;
-}
-
-.theme-settings .customized-theme table .value {
-  padding-left: 24px;
-}
-
-.theme-settings .customized-theme table .value > div {
-  width: 100px;
-  height: 24px;
-  border-radius: 4px;
-}
-
-.customized-theme table .font-color {
-  background-color: black;
-}
-
-.customized-theme table .background-color {
-  background-color: var(--primary-color);
-}
-
-.customized-theme table .header-color {
-  background-color: white;
-}
-
-.profile-page main .module {
-  margin-block: 16px;
-}
-
-.profile-page main .module .module-title {
-  color: var(--primary-color);
-}
-
-.profile-page.dark main .module .module-title {
-  color: var(--primary-color-dark);
-}
-
-.profile-page main .feature-coming-soon {
-  width: 100%;
-  height: 200px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.profile-page main .security-settings form {
-  display: flex;
-  flex-direction: column;
-}
-
-.profile-page main .security-settings form > div {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  margin-block: 8px;
-}
-
-.profile-page main .security-settings form label {
-  font-size: 14px;
-}
-
-.profile-page main .security-settings form .update-password-section {
-  grid-template-columns: repeat(3, 1fr);
-  grid-column-start: 2;
-  margin-bottom: 16px;
-  gap: 8px;
-}
-
-.profile-page main .security-settings form .update-password-section > div {
-  grid-column: 1 / 2;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.profile-page main .security-settings form input:not(.save-credentials-button) {
-  padding: 4px 8px;
-  margin-left: 8px;
-  border: none;
-  border-radius: 4px;
-}
-
-.profile-page main .security-settings form .save-credentials-button {
-  background-color: var(--primary-color);
-  padding: 4px 12px;
-  border: none;
-  border-radius: 4px;
-  color: white;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
-  cursor: pointer;
-  align-self: flex-end;
-  transition:
-    transform 250ms ease-in-out,
-    box-shadow 250ms ease-in-out;
-}
-
-.profile-page.dark main .security-settings form .save-credentials-button {
-  background-color: var(--primary-color-dark);
-}
-
-.profile-page main .security-settings form .save-credentials-button:hover {
-  transform: scale(0.98);
-  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
-}
-
-.profile-page main .signin-required {
-  display: flex;
-  width: 100%;
-  height: 600px;
-  justify-content: center;
-  align-items: center;
-}
-
-.profile-page main .signin-required form {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--accent-color);
-  padding: 48px;
-  border-radius: 8px;
-  visibility: hidden;
-  opacity: 0;
-  transform: scale(0);
-  transition:
-    visibility 250ms ease-in-out,
-    opacity 250ms ease-in-out,
-    transform 250ms ease-in-out;
-}
-
-.profile-page.dark main .signin-required form {
-  color: rgb(35, 35, 35);
-}
-
-.profile-page main .signin-required form.visible {
-  visibility: visible;
-  opacity: 1;
-  transform: scale(1);
-}
-
-.profile-page main .signin-required form .invalid-credentials {
-  font-size: 13px;
-  text-align: center;
-  margin-block: 4px;
-  color: rgb(245, 20, 65);
-}
-
-.profile-page main .signin-required form > div {
-  display: grid;
-  margin-block: 8px;
-}
-
-.profile-page main .signin-required form > div label {
-  font-size: 14px;
-}
-
-.profile-page
-  main
-  .signin-required
-  form
-  label
-  > .invalid-credentials-field-indicator {
-  color: rgb(245, 20, 65);
-  margin-left: 4px;
-}
-
-.profile-page main .signin-required form > div input {
-  padding: 4px 8px;
-  border: none;
-  border-radius: 4px;
-  width: 240px;
-}
-
-.profile-page main .signin-required form .sign-in-button {
-  padding: 3px 12px;
-  border: none;
-  border-radius: 4px;
-  background-color: var(--primary-color);
-  color: white;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
-  width: fit-content;
-  margin-top: 8px;
-}
-
-.profile-page.dark main .signin-required form .sign-in-button {
-  background-color: var(--primary-color-dark);
-}
-
-.profile-page main .signin-required form .lock-icon {
-  align-self: center;
-  margin: 8px;
-}
-
-.profile-page main .security-settings .credentials-saved {
-  position: fixed;
-  display: none;
-  bottom: 24px;
-  right: 24px;
-  font-size: 14px;
-  color: rgb(0, 245, 165);
-  background-color: rgba(0, 245, 165, 0.1);
-  border: 1px solid rgb(0, 245, 165);
-  border-radius: 4px;
-  padding: 8px 16px;
-  transform: translateX(200%);
-  transition: transform 500ms ease-in-out;
-}
-
-.profile-page main .security-settings .credentials-saved.visible {
-  display: flex;
-  align-items: center;
-}
-
-.profile-page main .security-settings .credentials-saved.popup {
-  transform: translateY(0);
-}
-
-.profile-page main .security-settings .credentials-saved span {
-  margin-left: 8px;
-}
-
-.profile-page .modern-theme-preview > div {
-  display: flex;
-  align-items: center;
-  padding: 4px 8px;
-}
-
-.profile-page .modern-theme-preview input {
-  margin-right: 8px;
+@media (max-width: 560px) {
+  .profile-page-container { padding-inline: 14px; }
+  .profile-page main .settings { padding: 18px 15px; }
+  .profile-page main .profile-settings tr > td { display: block; width: 100%; }
+  .profile-page main .profile-settings tr > td.property { padding: 10px 0 4px; }
+  .profile-page main .profile-settings tr > td.value { margin-bottom: 9px; }
+  .profile-settings .edit { top: 14px; right: 14px; }
+  .profile-page main .security-settings form > div,
+  .profile-page main .security-settings form .update-password-section { grid-template-columns: 1fr; gap: 7px; }
+  .theme-settings .theme-picker .themes > .theme { width: 50%; }
 }

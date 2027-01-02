@@ -1,8 +1,8 @@
 import apiConfig from "../config";
 
-export default async function updateTaskByIdAPI(id, token, updates) {
+export default async function updateTaskByIdAPI(id, workspace, token, updates) {
   const response = await fetch(
-    `${apiConfig.url}:${apiConfig.port}/api/tasks/update/${id}`,
+    `${apiConfig.url}:${apiConfig.port}/api/tasks/update/${id}/workspace/${workspace}`,
     {
       method: "PATCH",
       headers: {

@@ -31,7 +31,16 @@ export default function ListTaskItem({
       onMouseLeave={() => hoverOverTaskEnd()}
     >
       <div className="left">
-        <div className="priority">
+        <div
+          className={
+            "priority" +
+            (task.priority === 1
+              ? " high-priority"
+              : task.priority === 2
+                ? " medium-priority"
+                : " low-priority")
+          }
+        >
           <IconContext.Provider
             value={{
               style: {
@@ -94,9 +103,31 @@ export default function ListTaskItem({
               {task.state === 1 ? "To do" : task.state === 2 ? "Doing" : "Done"}
             </div>
           </div>
+          <div className="priority-property">
+            <div className="property-name poppins-semibold">Priority</div>
+            <div
+              className={
+                "property-value priority-value poppins-regular" +
+                (task.priority === 1
+                  ? " high-priority"
+                  : task.priority === 2
+                    ? " medium-priority"
+                    : " low-priority")
+              }
+            >
+              {task.priority === 1
+                ? "High"
+                : task.priority === 2
+                  ? "Medium"
+                  : "Low"}
+            </div>
+          </div>
+          <div className="updated">
+            <div className="property-name poppins-semibold">Updated</div>
+            <div className="property-value poppins-regular">{updatedStatus}</div>
+          </div>
         </div>
       </div>
-      <div className="updated poppins-regular">Updated {updatedStatus}</div>
       <div className="open-task">
         <button
           className={

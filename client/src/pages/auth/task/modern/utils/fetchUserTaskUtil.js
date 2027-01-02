@@ -8,6 +8,7 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 
 async function fetchTaskAction(
   taskId,
+  workspace,
   token,
   tries,
   setTries,
@@ -17,7 +18,7 @@ async function fetchTaskAction(
   setTaskFetched,
   setTokenValidated,
 ) {
-  const task = await getTaskByIdAPI(taskId, token);
+  const task = await getTaskByIdAPI(taskId, workspace, token);
   if (task.error === "Invalid access token" && tries < 3) {
     setTokenValidated(false);
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
@@ -34,6 +35,7 @@ export default async function fetchUserTaskUtil(
   session,
   token,
   taskId,
+  workspace,
   tries,
   setTries,
   newAccessToken,
@@ -55,6 +57,7 @@ export default async function fetchUserTaskUtil(
         setTokenValidated(true);
         fetchTaskAction(
           taskId,
+          workspace,
           token,
           tries,
           setTries,
@@ -71,6 +74,7 @@ export default async function fetchUserTaskUtil(
       setTimeout(() => setTokenValidated(false), 500);
       fetchTaskAction(
         taskId,
+        workspace,
         token,
         tries,
         setTries,

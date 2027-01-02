@@ -18,6 +18,7 @@ describe("Projects APIs", async () => {
   it("Get a projects by owner", async () => {
     const projects = await getProjectsByOwnerAPI(
       import.meta.env.VITE_TEST_USER_ID,
+      import.meta.env.VITE_WORKSPACE_SYS_ID,
       accessToken,
     );
     expect(projects).toHaveProperty("result");
@@ -42,19 +43,32 @@ describe("Projects APIs", async () => {
   });
 
   it("Get a project by ID", async () => {
-    const project = await getProjectByIdAPI(projectId, accessToken);
+    const project = await getProjectByIdAPI(
+      projectId,
+      import.meta.env.VITE_WORKSPACE_SYS_ID,
+      accessToken,
+    );
     expect(project).toHaveProperty("result");
     expect(project.result.length).toBe(1);
   });
 
   it("Update a project by ID", async () => {
     const updates = { name: "Integration Test Updated" };
-    const project = await updateProjectByIdAPI(projectId, accessToken, updates);
+    const project = await updateProjectByIdAPI(
+      projectId,
+      import.meta.env.VITE_WORKSPACE_SYS_ID,
+      accessToken,
+      updates,
+    );
     expect(project).toHaveProperty("message", "Project updated successfully");
   });
 
   it("Delete a project by ID", async () => {
-    const project = await deleteProjectByIdAPI(projectId, accessToken);
+    const project = await deleteProjectByIdAPI(
+      projectId,
+      import.meta.env.VITE_WORKSPACE_SYS_ID,
+      accessToken,
+    );
     expect(project).toHaveProperty("message", "Project deleted successfully");
   });
 

@@ -51,6 +51,8 @@ export default function TasksPage({
   const [search, setSearch] = useState("");
   const [filteredList, setFilteredList] = useState([]);
   const [selectedView, setSelectedView] = useState("list");
+  const [taskPage, setTaskPage] = useState(0);
+  const [kanbanPages, setKanbanPages] = useState({ 1: 0, 2: 0, 3: 0 });
   const [filter, setFilter] = useState({ state: "0", priority: "0" });
   const [applyFilters, setApplyFilters] = useState(0);
   const [newAccessToken, setNewAccessToken] = useState({
@@ -109,6 +111,7 @@ export default function TasksPage({
   useEffect(() => {
     // fetchTasks();
     fetchUserTasksUtil(
+      workspaceId,
       tokenValidated,
       user,
       userId,
@@ -129,6 +132,7 @@ export default function TasksPage({
   useEffect(() => {
     if (tasksFetched) {
       fetchUserProjectsUtil(
+        workspaceId,
         tokenValidated,
         user,
         userId,
@@ -179,6 +183,14 @@ export default function TasksPage({
       );
     }
   }, [search, applyFilters, tasks, applySort]);
+
+  useEffect(() => {
+    setTaskPage(0);
+  }, [search, applyFilters, applySort, selectedView]);
+
+  useEffect(() => {
+    setKanbanPages({ 1: 0, 2: 0, 3: 0 });
+  }, [search, applyFilters, applySort, groupBy]);
 
   useEffect(() => {
     if (applySort > 0 || tasks) {
@@ -255,6 +267,7 @@ export default function TasksPage({
         sessionId,
         token,
         deletedTaskId,
+        workspaceId,
         tries,
         setTries,
         setDeletedTaskId,
@@ -280,6 +293,7 @@ export default function TasksPage({
         sessionId,
         token,
         updatedTaskId,
+        workspaceId,
         taskUpdates,
         tries,
         setTries,
@@ -360,6 +374,114 @@ export default function TasksPage({
     globalSearch,
   );
 
+  const taskPageSize = selectedView === "list" ? 7 : 15;
+  const taskSource =
+    search === "" && applyFilters === 0
+      ? applySort === 0
+        ? tasks
+        : sortedList
+      : filteredList;
+  const ownedTasks = taskSource.filter((task) => task.assigned_to === userId);
+  const taskPageCount = Math.max(
+    1,
+    Math.ceil(ownedTasks.length / taskPageSize),
+  );
+  const visibleTasks = ownedTasks.slice(
+    taskPage * taskPageSize,
+    (taskPage + 1) * taskPageSize,
+  );
+
+  useEffect(() => {
+    setTaskPage((currentPage) => Math.min(currentPage, taskPageCount - 1));
+  }, [taskPageCount]);
+
+  const kanbanTaskPageSize = 4;
+  const kanbanTaskGroups = {
+    1: taskSource.filter((task) =>
+      groupBy === "state" ? task.state === 1 : task.priority === 1,
+    ),
+    2: taskSource.filter((task) =>
+      groupBy === "state" ? task.state === 2 : task.priority === 2,
+    ),
+    3: taskSource.filter((task) =>
+      groupBy === "state" ? task.state === 3 : task.priority === 3,
+    ),
+  };
+  const kanbanTaskPageCounts = {
+    1: Math.max(
+      1,
+      Math.ceil(kanbanTaskGroups[1].length / kanbanTaskPageSize),
+    ),
+    2: Math.max(
+      1,
+      Math.ceil(kanbanTaskGroups[2].length / kanbanTaskPageSize),
+    ),
+    3: Math.max(
+      1,
+      Math.ceil(kanbanTaskGroups[3].length / kanbanTaskPageSize),
+    ),
+  };
+  const visibleKanbanTasks = {
+    1: kanbanTaskGroups[1].slice(
+      kanbanPages[1] * kanbanTaskPageSize,
+      (kanbanPages[1] + 1) * kanbanTaskPageSize,
+    ),
+    2: kanbanTaskGroups[2].slice(
+      kanbanPages[2] * kanbanTaskPageSize,
+      (kanbanPages[2] + 1) * kanbanTaskPageSize,
+    ),
+    3: kanbanTaskGroups[3].slice(
+      kanbanPages[3] * kanbanTaskPageSize,
+      (kanbanPages[3] + 1) * kanbanTaskPageSize,
+    ),
+  };
+
+  useEffect(() => {
+    setKanbanPages((currentPages) => ({
+      1: Math.min(currentPages[1], kanbanTaskPageCounts[1] - 1),
+      2: Math.min(currentPages[2], kanbanTaskPageCounts[2] - 1),
+      3: Math.min(currentPages[3], kanbanTaskPageCounts[3] - 1),
+    }));
+  }, [
+    kanbanTaskPageCounts[1],
+    kanbanTaskPageCounts[2],
+    kanbanTaskPageCounts[3],
+  ]);
+
+  const renderPagination = (
+    page,
+    pageCount,
+    changePage,
+    label = "tasks",
+    className = "",
+  ) => (
+    <div className={`tasks-pagination poppins-regular ${className}`}>
+      <span className="pagination-status">
+        Page {page + 1} of {pageCount}
+      </span>
+      <div className="pagination-controls">
+        <button
+          type="button"
+          className="pagination-button"
+          disabled={page === 0}
+          onClick={() => changePage(page - 1)}
+          aria-label={`Show previous ${label}`}
+        >
+          Previous
+        </button>
+        <button
+          type="button"
+          className="pagination-button"
+          disabled={page >= pageCount - 1}
+          onClick={() => changePage(page + 1)}
+          aria-label={`Show next ${label}`}
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
+
   const closeGlobalSearch = () => {
     setGlobalSearchClosed(true);
     setGlobalSearchInputFocus(false);
@@ -418,6 +540,7 @@ export default function TasksPage({
               projectsMatchingSearch={projectsMatchingSearch}
               tasksMatchingSearch={tasksMatchingSearch}
               closeGlobalSearch={closeGlobalSearch}
+              theme={theme}
             />
           </div>
         ) : (
@@ -458,112 +581,57 @@ export default function TasksPage({
                         <div className="column-header poppins-bold">
                           {column.display}
                           <span className="tasks-count poppins-semibold">
-                            {column.state === 1
-                              ? toDoTasks
-                              : column.state === 2
-                                ? doingTasks
-                                : doneTasks}
+                            {kanbanTaskGroups[column.state].length}
                           </span>
                         </div>
                       ) : groupBy === "priority" && column.priority ? (
                         <div className="column-header poppins-bold">
                           {column.display}
                           <span className="tasks-count poppins-semibold">
-                            {column.priority === 1
-                              ? highTasks
-                              : column.priority === 2
-                                ? mediumTasks
-                                : lowTasks}
+                            {kanbanTaskGroups[column.priority].length}
                           </span>
                         </div>
                       ) : (
                         ""
                       )}
-                      {search === "" && applyFilters === 0
-                        ? applySort === 0
-                          ? tasks.map((task) => {
-                              const updated = new Date(task.updated_on);
-                              const updatedStatus = updatedMessageUtil(updated);
-                              if (
-                                (groupBy === "state" &&
-                                  task.state === column.state) ||
-                                (groupBy === "priority" &&
-                                  task.priority === column.priority)
-                              ) {
-                                return (
-                                  <KanbanCardTask
-                                    key={task.task_id}
-                                    task={task}
-                                    openTaskClass={openTaskClass}
-                                    openTask={openTask}
-                                    hoverOverTask={hoverOverTask}
-                                    hoverOverTaskEnd={hoverOverTaskEnd}
-                                    updatedStatus={updatedStatus}
-                                    startTask={startTask}
-                                    completeTask={completeTask}
-                                    resetTask={resetTask}
-                                    deleteTask={deleteTask}
-                                    userId={userId}
-                                    theme={theme}
-                                  />
-                                );
-                              }
-                            })
-                          : sortedList.map((task) => {
-                              if (
-                                (groupBy === "state" &&
-                                  task.state === column.state) ||
-                                (groupBy === "priority" &&
-                                  task.priority === column.priority)
-                              ) {
-                                const updated = new Date(task.updated_on);
-                                const updatedStatus =
-                                  updatedMessageUtil(updated);
-                                return (
-                                  <KanbanCardTask
-                                    task={task}
-                                    openTaskClass={openTaskClass}
-                                    openTask={openTask}
-                                    hoverOverTask={hoverOverTask}
-                                    hoverOverTaskEnd={hoverOverTaskEnd}
-                                    updatedStatus={updatedStatus}
-                                    startTask={startTask}
-                                    completeTask={completeTask}
-                                    resetTask={resetTask}
-                                    deleteTask={deleteTask}
-                                    userId={userId}
-                                    theme={theme}
-                                  />
-                                );
-                              }
-                            })
-                        : filteredList.map((task) => {
-                            if (
-                              (groupBy === "state" &&
-                                task.state === column.state) ||
-                              (groupBy === "priority" &&
-                                task.priority === column.priority)
-                            ) {
-                              const updated = new Date(task.updated_on);
-                              const updatedStatus = updatedMessageUtil(updated);
-                              return (
-                                <KanbanCardTask
-                                  task={task}
-                                  openTaskClass={openTaskClass}
-                                  openTask={openTask}
-                                  hoverOverTask={hoverOverTask}
-                                  hoverOverTaskEnd={hoverOverTaskEnd}
-                                  updatedStatus={updatedStatus}
-                                  startTask={startTask}
-                                  completeTask={completeTask}
-                                  resetTask={resetTask}
-                                  deleteTask={deleteTask}
-                                  userId={userId}
-                                  theme={theme}
-                                />
-                              );
-                            }
-                          })}
+                      {visibleKanbanTasks[column.state || column.priority].map(
+                        (task) => (
+                          <KanbanCardTask
+                            key={task.task_id}
+                            task={task}
+                            projects={projects}
+                            projectsFetched={projectsFetched}
+                            openTaskClass={openTaskClass}
+                            openTask={openTask}
+                            hoverOverTask={hoverOverTask}
+                            hoverOverTaskEnd={hoverOverTaskEnd}
+                            updatedStatus={updatedMessageUtil(
+                              new Date(task.updated_on),
+                            )}
+                            startTask={startTask}
+                            completeTask={completeTask}
+                            resetTask={resetTask}
+                            deleteTask={deleteTask}
+                            userId={userId}
+                            theme={theme}
+                          />
+                        ),
+                      )}
+                      {tasksFetched
+                        ? renderPagination(
+                            kanbanPages[column.state || column.priority],
+                            kanbanTaskPageCounts[
+                              column.state || column.priority
+                            ],
+                            (page) =>
+                              setKanbanPages((currentPages) => ({
+                                ...currentPages,
+                                [column.state || column.priority]: page,
+                              })),
+                            "tasks",
+                            "kanban-pagination",
+                          )
+                        : null}
                     </div>
                   );
                 }
@@ -571,7 +639,7 @@ export default function TasksPage({
             </div>
           ) : search === "" && applyFilters === 0 ? (
             applySort === 0 ? (
-              tasks.map((task) => {
+              visibleTasks.map((task) => {
                 if (task.assigned_to === userId) {
                   let updated = new Date(task.updated_on);
                   const updatedStatus = updatedMessageUtil(updated);
@@ -598,6 +666,8 @@ export default function TasksPage({
                       <GridTaskItem
                         key={task.task_id}
                         task={task}
+                        projects={projects}
+                        projectsFetched={projectsFetched}
                         openTaskClass={openTaskClass}
                         openTask={openTask}
                         hoverOverTask={hoverOverTask}
@@ -615,7 +685,7 @@ export default function TasksPage({
                 }
               })
             ) : (
-              sortedList.map((task) => {
+              visibleTasks.map((task) => {
                 if (task.assigned_to === userId) {
                   let updated = new Date(task.updated_on);
                   const updatedStatus = updatedMessageUtil(updated);
@@ -642,6 +712,8 @@ export default function TasksPage({
                       <GridTaskItem
                         key={task.task_id}
                         task={task}
+                        projects={projects}
+                        projectsFetched={projectsFetched}
                         openTaskClass={openTaskClass}
                         openTask={openTask}
                         hoverOverTask={hoverOverTask}
@@ -660,7 +732,7 @@ export default function TasksPage({
               })
             )
           ) : (
-            filteredList.map((task) => {
+            visibleTasks.map((task) => {
               if (task.assigned_to === userId) {
                 let updated = new Date(task.updated_on);
                 const updatedStatus = updatedMessageUtil(updated);
@@ -687,6 +759,8 @@ export default function TasksPage({
                     <GridTaskItem
                       key={task.task_id}
                       task={task}
+                      projects={projects}
+                      projectsFetched={projectsFetched}
                       openTaskClass={openTaskClass}
                       openTask={openTask}
                       hoverOverTask={hoverOverTask}
@@ -704,6 +778,9 @@ export default function TasksPage({
               }
             })
           )}
+          {selectedView !== "kanban" && tasksFetched
+            ? renderPagination(taskPage, taskPageCount, setTaskPage)
+            : null}
           {loadingNewTask ? (
             <div className="loading-new-task poppins-regular">
               Creating a new task ...
@@ -714,8 +791,8 @@ export default function TasksPage({
         </ul>
         {myTasks === 0 ? (
           <div className="no-tasks">
-            <h3 className="no-tasks-message poppins-semibold">
-              You have no tasks
+            <h3 className="no-tasks-message poppins-regular">
+              You have no tasks in this workspace
             </h3>
           </div>
         ) : (
@@ -731,6 +808,7 @@ export default function TasksPage({
             user={user}
             userId={userId}
             theme={theme}
+            workspace={workspaceId}
           />
         ) : (
           ""

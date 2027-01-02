@@ -10,7 +10,15 @@ import fetchUserProjectsUtil from "../../projects/modern/utils/fetchUserProjects
 import getNewAccessTokenUtil from "./utils/getNewAccessTokenUtil";
 import createNewTaskUtil from "./utils/createNewTaskUtil";
 import deleteTaskUtil from "./utils/deleteTaskUtil";
+import useModernTheme from "../../utils/useModernTheme";
 import { MdOutlineRadioButtonChecked } from "react-icons/md";
+import {
+  FiChevronLeft,
+  FiChevronRight,
+  FiFilter,
+  FiPlus,
+  FiTrash2,
+} from "react-icons/fi";
 
 import "./Tasks.css";
 import { RiAlarmWarningFill } from "react-icons/ri";
@@ -42,6 +50,8 @@ const taskPriorities = {
   },
 };
 
+const TASKS_PER_PAGE = 15;
+
 export default function TasksPageModern({
   user,
   userId,
@@ -49,6 +59,7 @@ export default function TasksPageModern({
   setPreviewModernUI,
   setCheckingNewUserDone,
 }) {
+  const isDark = useModernTheme(userId);
   const navigate = useNavigate();
   const [tries, setTries] = useState(0);
   const [tokenValidated, setTokenValidated] = useState(false);
@@ -92,6 +103,7 @@ export default function TasksPageModern({
   const [sortingApplied, setSortingApplied] = useState(0);
   const [sortedList, setSortedList] = useState([]);
   const [filteredAndSortedList, setFilteredAndSortedList] = useState([]);
+  const [page, setPage] = useState(0);
 
   const { token, sessionId, workspaceId } = JSON.parse(
     sessionStorage.getItem("authUser"),
@@ -108,9 +120,19 @@ export default function TasksPageModern({
   const allDisplayedTasksSelected =
     displayedTasks.length > 0 &&
     displayedTasks.every((task) => selectedTaskIds.includes(task.task_id));
+  const pageCount = Math.max(
+    1,
+    Math.ceil(displayedTasks.length / TASKS_PER_PAGE),
+  );
+  const currentPage = Math.min(page, pageCount - 1);
+  const visibleTasks = displayedTasks.slice(
+    currentPage * TASKS_PER_PAGE,
+    (currentPage + 1) * TASKS_PER_PAGE,
+  );
 
   useEffect(() => {
     fetchUserTasksUtil(
+      workspaceId,
       user,
       userId,
       token,
@@ -131,6 +153,7 @@ export default function TasksPageModern({
   // fetchUserProjectsUtil the Projects page already relies on.
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       user,
       userId,
       token,
@@ -168,6 +191,7 @@ export default function TasksPageModern({
     if (deleteTask.delete) {
       deleteTaskUtil(
         deleteTask.taskId,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -352,6 +376,7 @@ export default function TasksPageModern({
   };
 
   const applyFilters = () => {
+    setPage(0);
     setFiltersApplied(filtersApplied + 1);
     setTimeout(() => {
       setFiltersCleared(0);
@@ -360,6 +385,7 @@ export default function TasksPageModern({
   };
 
   const clearFilters = () => {
+    setPage(0);
     setFiltersApplied(0);
     setFilters({});
     setFilteredTasksList([]);
@@ -468,21 +494,24 @@ export default function TasksPageModern({
   };
 
   const applySort = () => {
+    setPage(0);
     setSortingApplied(sortingApplied + 1);
     closeSortingPopup();
   };
 
   const clearSort = () => {
+    setPage(0);
     setSortingApplied(0);
     setSortBy({ type: 1 });
     setSortedList([]);
   };
 
   return (
-    <div className="tasks-page-modern">
+    <div className={`tasks-page-modern${isDark ? " dark" : ""}`}>
       <div className="page-container">
         <SideMenu
           user={user}
+          darkMode={isDark}
           setPreviewModernUI={setPreviewModernUI}
           useLocalRecentWork={true}
           setAuthentication={setAuthentication}
@@ -496,7 +525,15 @@ export default function TasksPageModern({
               : ""
           }
         >
-          <h2 className="page-title poppins-bold">My Tasks</h2>
+          <header className="tasks-heading">
+            <div>
+              <p className="tasks-eyebrow poppins-medium">Workspace overview</p>
+              <h1 className="poppins-semibold">Tasks</h1>
+            </div>
+            <p className="tasks-heading-note poppins-regular">
+              Keep track of what needs to get done.
+            </p>
+          </header>
           <div className="tasks-actions">
             <div className="tasks-actions-left">
               <button
@@ -506,6 +543,7 @@ export default function TasksPageModern({
                 }
                 onClick={() => openFiltersPopup()}
               >
+                <FiFilter aria-hidden="true" />
                 Filter
               </button>
               <button
@@ -515,6 +553,7 @@ export default function TasksPageModern({
                 }
                 onClick={() => openSortingPopup()}
               >
+                <FaArrowDown aria-hidden="true" />
                 Sort
               </button>
             </div>
@@ -527,12 +566,14 @@ export default function TasksPageModern({
                 onClick={() => deleteSelectedTasks()}
                 disabled={!hasSelectedTasks}
               >
+                <FiTrash2 aria-hidden="true" />
                 Delete
               </button>
               <button
                 className="create-new-task poppins-medium"
                 onClick={() => openNewTaskForm()}
               >
+                <FiPlus aria-hidden="true" />
                 Create new
               </button>
             </div>
@@ -542,14 +583,24 @@ export default function TasksPageModern({
               className={
                 "filters-popup" + (filtersPopupVisible ? " visible" : "")
               }
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="tasks-filter-title"
             >
               <button
                 className="close-popup poppins-semibold"
                 onClick={() => closeFiltersPopup()}
+                aria-label="Close task filters"
               >
-                Close
+                ×
               </button>
-              <div>
+              <div className="popup-heading">
+                <h2 id="tasks-filter-title" className="poppins-semibold">
+                  Filter tasks
+                </h2>
+                <p>Choose a state or project scope to narrow your list.</p>
+              </div>
+              <div className="filter-options">
                 <div className="state-section poppins-regular">
                   <label
                     htmlFor="task-state-label"
@@ -705,14 +756,24 @@ export default function TasksPageModern({
               className={
                 "sorting-popup" + (sortingPopupVisible ? " visible" : "")
               }
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="tasks-sort-title"
             >
               <button
                 className="close-popup poppins-semibold"
                 onClick={() => closeSortingPopup()}
+                aria-label="Close task sorting"
               >
-                Close
+                ×
               </button>
-              <div>
+              <div className="popup-heading">
+                <h2 id="tasks-sort-title" className="poppins-semibold">
+                  Sort tasks
+                </h2>
+                <p>Choose how tasks should be ordered.</p>
+              </div>
+              <div className="sorting-options">
                 <div className="poppins-regular">
                   <label
                     htmlFor="sort-by-label"
@@ -822,7 +883,9 @@ export default function TasksPageModern({
           )}
           <section className="tasks-section">
             {userTasksFetched ? (
-              <table className="tasks poppins-regular">
+              <div className="tasks-table-card">
+                <div className="tasks-table-scroll">
+                  <table className="tasks poppins-regular">
                 <thead>
                   <tr>
                     <th className="poppins-semibold select-column">
@@ -975,9 +1038,15 @@ export default function TasksPageModern({
                   </tr>
                 </thead>
                 <tbody>
-                  {displayedTasks.map((task) => {
+                  {visibleTasks.map((task) => {
                     return (
                       <tr
+                        className={
+                          selectedTaskIds.includes(task.task_id)
+                            ? "task-row-selected"
+                            : ""
+                        }
+                        aria-selected={selectedTaskIds.includes(task.task_id)}
                         key={task.task_id}
                         onClick={() =>
                           navigate(
@@ -1058,9 +1127,47 @@ export default function TasksPageModern({
                     );
                   })}
                 </tbody>
-              </table>
+                  </table>
+                </div>
+                <div className="tasks-pagination poppins-regular">
+                  <span>
+                    {displayedTasks.length > 0
+                      ? `Showing ${currentPage * TASKS_PER_PAGE + 1}–${Math.min(
+                          (currentPage + 1) * TASKS_PER_PAGE,
+                          displayedTasks.length,
+                        )} of ${displayedTasks.length} ${
+                          displayedTasks.length === 1 ? "task" : "tasks"
+                        }`
+                      : "0 tasks"}
+                    {hasSelectedTasks
+                      ? ` · ${selectedTaskIds.length} selected`
+                      : ""}
+                  </span>
+                  <div className="pagination-controls">
+                    <button
+                      type="button"
+                      aria-label="Previous tasks page"
+                      disabled={currentPage === 0}
+                      onClick={() => setPage(currentPage - 1)}
+                    >
+                      <FiChevronLeft aria-hidden="true" />
+                    </button>
+                    <span>
+                      {currentPage + 1} / {pageCount}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Next tasks page"
+                      disabled={currentPage >= pageCount - 1}
+                      onClick={() => setPage(currentPage + 1)}
+                    >
+                      <FiChevronRight aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
             ) : (
-              ""
+              <div className="tasks-loading poppins-regular">Loading tasks…</div>
             )}
           </section>
         </main>

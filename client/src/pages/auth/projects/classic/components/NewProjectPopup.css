@@ -1,132 +1,181 @@
 .new-project-popup {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
+  inset: 0;
+  z-index: 1000;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgba(45, 45, 45, 0.25);
+  padding: 20px;
+  box-sizing: border-box;
+  background: rgba(25, 42, 54, 0.32);
+  backdrop-filter: blur(3px);
 }
 
 .new-project-popup.dark {
-  background-color: rgba(45, 45, 45, 0.5);
+  background: rgba(10, 16, 20, 0.62);
 }
 
 .new-project-popup .new-project {
+  width: min(100%, 680px);
+  max-height: calc(100vh - 40px);
+  box-sizing: border-box;
+  overflow-y: auto;
   visibility: hidden;
   opacity: 0;
-  transform: scale(0);
-  background-color: white;
-  padding: 64px;
-  border-radius: 8px;
+  transform: translateY(8px) scale(0.98);
+  padding: 28px;
+  color: #193447;
+  background: linear-gradient(145deg, #ffffff, #f4f8fb);
+  border: 1px solid rgba(0, 119, 182, 0.16);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(22, 59, 80, 0.24);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   position: relative;
-  transition:
-    opacity 250ms ease-in-out,
-    visibility 250ms ease-in-out,
-    transform 250ms ease-in-out;
+  transition: opacity 220ms ease, visibility 220ms ease, transform 220ms ease;
 }
 
 .new-project-popup.dark .new-project {
-  background-color: rgb(35, 35, 35);
   color: rgb(225, 225, 225);
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(145deg, #303b43, #252d33);
+  border-color: rgba(144, 224, 239, 0.16);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
 }
 
-.new-project-popup .open {
+.new-project-popup .new-project.open {
   visibility: visible;
   opacity: 1;
-  transform: scale(1);
+  transform: translateY(0) scale(1);
+}
+
+.new-project-popup .new-project > .title {
+  margin: 0 36px 6px 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(0, 119, 182, 0.12);
+  font-size: 20px;
+}
+
+.new-project-popup.dark .new-project > .title {
+  border-color: rgba(144, 224, 239, 0.14);
 }
 
 .new-project-popup .new-project > div {
+  min-width: 0;
   display: grid;
+  gap: 6px;
 }
 
-.new-project-popup .new-project > div > input {
-  padding: 8px;
-  border: 1px solid black;
-  border-radius: 4px;
+.new-project-popup .new-project label {
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.new-project-popup .new-project > div > textarea {
-  padding: 8px;
-  border: 1px solid black;
-  border-radius: 4px;
+.new-project-popup .new-project input,
+.new-project-popup .new-project textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  color: #193447;
+  background: #fff;
+  border: 1px solid rgba(0, 119, 182, 0.2);
+  border-radius: 10px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.new-project-popup.dark .new-project > div > input,
-.new-project-popup.dark .new-project > div > textarea {
-  background-color: rgb(40, 40, 40);
-  border: 1px solid rgb(225, 225, 225);
+.new-project-popup.dark .new-project input,
+.new-project-popup.dark .new-project textarea {
   color: rgb(225, 225, 225);
+  background: #222a30;
+  border-color: rgba(144, 224, 239, 0.2);
 }
 
-.new-project-popup.dark
-  .new-project
-  > div
-  > input[type="date"]::-webkit-calendar-picker-indicator {
+.new-project-popup .new-project input:focus,
+.new-project-popup .new-project textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.12);
+}
+
+.new-project-popup .new-project textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.new-project-popup.dark .new-project input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(1);
 }
 
 .new-project-popup .new-project > .create-project {
-  margin: 8px auto;
-  background-color: var(--primary-color);
-  padding: 4px 24px;
+  align-self: flex-end;
+  margin-top: 4px;
+  padding: 10px 22px;
   color: white;
-  border: none;
-  border-radius: 4px;
+  background: var(--primary-color);
+  border: 0;
+  border-radius: 10px;
+  font-size: 13px;
   cursor: pointer;
-  transition: background-color 250ms ease-in-out;
+  transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .new-project-popup.dark .new-project > .create-project {
-  background-color: var(--primary-color-dark);
+  background: var(--primary-color-dark);
 }
 
 .new-project-popup .new-project > .create-project:hover {
-  background-color: var(--primary-color-hover);
+  background: var(--primary-color-hover);
+  transform: translateY(-1px);
 }
 
 .new-project-popup.dark .new-project > .create-project:hover {
-  background-color: var(--primary-color-dark-hover);
+  background: var(--primary-color-dark-hover);
 }
 
 .new-project-popup .new-project > .create-project.error {
-  background-color: rgb(245, 0, 45);
+  background: rgb(210, 35, 55);
 }
 
 .new-project-popup .new-project > .close-popup {
-  width: fit-content;
-  border: none;
-  background: none;
-  font-size: 24px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 20px;
+  right: 20px;
+  color: #c72d45;
+  background: rgba(199, 45, 69, 0.08);
+  border: 0;
+  border-radius: 10px;
+  font-size: 22px;
   cursor: pointer;
 }
 
-.new-project-popup .new-project > .title {
-  text-align: center;
-}
-
 .new-project-popup .new-project .wrong-deadline-message {
+  color: rgb(210, 35, 55);
+  font-size: 11px;
   visibility: hidden;
   opacity: 0;
-  transform: scale(0);
-  color: rgb(245, 0, 45);
-  font-style: italic;
-  font-size: 12px;
-  transition: all 50ms ease-in-out;
+  transition: opacity 120ms ease;
 }
 
 .new-project-popup .new-project .wrong-deadline-message.visible {
   visibility: visible;
   opacity: 1;
-  transform: scale(1);
+}
+
+@media (max-width: 600px) {
+  .new-project-popup {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .new-project-popup .new-project {
+    max-height: calc(100vh - 24px);
+    padding: 22px 18px;
+    border-radius: 15px;
+  }
 }

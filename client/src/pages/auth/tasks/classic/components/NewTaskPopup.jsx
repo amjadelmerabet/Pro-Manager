@@ -23,6 +23,7 @@ export default function NewTaskPopup({
   userId,
   parentProjectId,
   theme,
+  workspace
 }) {
   const [newTaskClass, setNewTaskClass] = useState("");
   const [projects, setProjects] = useState([]);
@@ -41,7 +42,7 @@ export default function NewTaskPopup({
 
   useEffect(() => {
     const getUserProjects = async () => {
-      const projects = await getProjectsByOwnerAPI(userId, token);
+      const projects = await getProjectsByOwnerAPI(userId, workspace, token);
       if (projects.error === "Invalid access token") {
         setNewAccessToken(newAccessToken + 1);
       }

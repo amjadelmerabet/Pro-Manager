@@ -101,11 +101,25 @@ export default function AuthHeader({
   }, [newAccessToken]);
 
   const location = useLocation();
+  const pathSegments = location.pathname.split("/").filter(Boolean);
+  const classicRouteIndex = pathSegments.indexOf("classic");
+  const routeSection =
+    classicRouteIndex >= 0 ? pathSegments[classicRouteIndex + 3] : "";
+  const activeSection =
+    routeSection === "project"
+      ? "projects"
+      : routeSection === "task"
+        ? "tasks"
+        : routeSection === "workspace"
+          ? "workspaces"
+          : routeSection;
 
   const switchUI = () => {
     setPreviewModernUI(true);
     if (location.pathname.includes("profile")) {
       navigate(`/auth/${user}/modern/dashboard`);
+    } else if (location.pathname.includes("insights")) {
+      navigate(`/auth/${user}/modern/workspace/${workspaceId}/dashboard`);
     } else {
       let navigateUrl = location.pathname.replace("classic", "modern");
       navigate(navigateUrl);
@@ -119,30 +133,68 @@ export default function AuthHeader({
         <Link to="/">Pro Manager</Link>
       </h1>
       <ul className="auth-menu">
-        <li className="auth-menu-item poppins-medium active">
-          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/dashboard`}>
+        <li
+          className={
+            "auth-menu-item poppins-medium" +
+            (activeSection === "dashboard" ? " active" : "")
+          }
+        >
+          <Link
+            to={`/auth/${user}/classic/workspace/${workspaceId}/dashboard`}
+            aria-current={activeSection === "dashboard" ? "page" : undefined}
+          >
             Dashboard
           </Link>
         </li>
-        <li className="auth-menu-item poppins-medium">
+        <li
+          className={
+            "auth-menu-item poppins-medium" +
+            (activeSection === "workspaces" ? " active" : "")
+          }
+        >
           <Link
             to={`/auth/${user}/classic/workspace/${workspaceId}/workspaces`}
+            aria-current={activeSection === "workspaces" ? "page" : undefined}
           >
             Workspaces
           </Link>
         </li>
-        <li className="auth-menu-item poppins-medium">
-          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/projects`}>
+        <li
+          className={
+            "auth-menu-item poppins-medium" +
+            (activeSection === "projects" ? " active" : "")
+          }
+        >
+          <Link
+            to={`/auth/${user}/classic/workspace/${workspaceId}/projects`}
+            aria-current={activeSection === "projects" ? "page" : undefined}
+          >
             Projects
           </Link>
         </li>
-        <li className="auth-menu-item poppins-medium">
-          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/tasks`}>
+        <li
+          className={
+            "auth-menu-item poppins-medium" +
+            (activeSection === "tasks" ? " active" : "")
+          }
+        >
+          <Link
+            to={`/auth/${user}/classic/workspace/${workspaceId}/tasks`}
+            aria-current={activeSection === "tasks" ? "page" : undefined}
+          >
             Tasks
           </Link>
         </li>
-        <li className="auth-menu-item poppins-medium feature-disabled">
-          <Link to={`/auth/${user}/classic/workspace/${workspaceId}/insights`}>
+        <li
+          className={
+            "auth-menu-item poppins-medium" +
+            (activeSection === "insights" ? " active" : "")
+          }
+        >
+          <Link
+            to={`/auth/${user}/classic/workspace/${workspaceId}/insights`}
+            aria-current={activeSection === "insights" ? "page" : undefined}
+          >
             Insights
           </Link>
         </li>

@@ -16,7 +16,11 @@ describe("Tasks APIs", async () => {
   const session = auth?.sessionId;
 
   it("Get a tasks by assigned to", async () => {
-    const tasks = await getTasksByAssignedToAPI(auth.userId, accessToken);
+    const tasks = await getTasksByAssignedToAPI(
+      auth.userId,
+      import.meta.env.VITE_WORKSPACE_SYS_ID,
+      accessToken,
+    );
     expect(tasks).toHaveProperty("result");
     expect(tasks.result.length).toBeDefined();
   });
@@ -40,19 +44,32 @@ describe("Tasks APIs", async () => {
   });
 
   it("Get a task by ID", async () => {
-    const task = await getTaskByIdAPI(taskId, accessToken);
+    const task = await getTaskByIdAPI(
+      taskId,
+      import.meta.env.VITE_WORKSPACE_SYS_ID,
+      accessToken,
+    );
     expect(task).toHaveProperty("result");
     expect(task.result.length).toBe(1);
   });
 
   it("Update a task by ID", async () => {
     const updates = { name: "Integration Test Updated" };
-    const task = await updateTaskByIdAPI(taskId, accessToken, updates);
+    const task = await updateTaskByIdAPI(
+      taskId,
+      import.meta.env.VITE_WORKSPACE_SYS_ID,
+      accessToken,
+      updates,
+    );
     expect(task).toHaveProperty("message", "Task updated successfully");
   });
 
   it("Delete a task by ID", async () => {
-    const task = await deleteTaskByIdAPI(taskId, accessToken);
+    const task = await deleteTaskByIdAPI(
+      taskId,
+      import.meta.env.VITE_WORKSPACE_SYS_ID,
+      accessToken,
+    );
     expect(task).toHaveProperty("message", "Task deleted successfully");
   });
 

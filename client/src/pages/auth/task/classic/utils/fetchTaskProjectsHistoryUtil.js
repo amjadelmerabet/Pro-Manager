@@ -11,8 +11,8 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 
 async function fetchTaskProjectsHistoryAction(
   projects,
+  workspace,
   userId,
-  session,
   token,
   tries,
   setTries,
@@ -20,15 +20,17 @@ async function fetchTaskProjectsHistoryAction(
   setNewAccessToken,
   setProjectsHistory,
 ) {
-  const userProjects = await getProjectsByOwnerAPI(userId, token);
+  const userProjects = await getProjectsByOwnerAPI(userId, workspace, token);
   if (userProjects.error === "Invalid access token" && tries < 3) {
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
   } else {
     let projectsHistory = {};
     projects.forEach((project) => {
-      projectsHistory[project] = userProjects.result.filter(
-        (userProject) => userProject.project_id === project,
-      )[0].name;
+      if (project.length === 36) {
+        projectsHistory[project] = userProjects.result.filter(
+          (userProject) => userProject.project_id === project,
+        )[0].name;
+      }
     });
     setProjectsHistory(projectsHistory);
   }
@@ -36,6 +38,7 @@ async function fetchTaskProjectsHistoryAction(
 
 export default async function fetchTaskProjectsHistoryUtil(
   projects,
+  workspace,
   user,
   userId,
   session,
@@ -59,8 +62,8 @@ export default async function fetchTaskProjectsHistoryUtil(
       if (validAccessToken.message === "Valid access token") {
         fetchTaskProjectsHistoryAction(
           projects,
+          workspace,
           userId,
-          session,
           token,
           tries,
           setTries,
@@ -80,8 +83,8 @@ export default async function fetchTaskProjectsHistoryUtil(
     }, 500);
     fetchTaskProjectsHistoryAction(
       projects,
+      workspace,
       userId,
-      session,
       token,
       tries,
       setTries,

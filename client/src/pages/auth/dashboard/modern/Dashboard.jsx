@@ -15,6 +15,12 @@ import updateProjectUtil from "./utils/updateProjectUtil";
 
 // Icons
 import { MdOutlineRadioButtonChecked } from "react-icons/md";
+import {
+  FiActivity,
+  FiCheckSquare,
+  FiChevronRight,
+  FiLayers,
+} from "react-icons/fi";
 
 import "./Dashboard.css";
 import deleteProjectUtil from "./utils/deleteProjectUtil";
@@ -116,6 +122,9 @@ export default function DashboardPageModern({
     ready: false,
   });
   const [recentWork, setRecentWork] = useState([]);
+  const [theme, setTheme] = useState(
+    () => sessionStorage.getItem(`userTheme-${userId}`) || "light",
+  );
   const [deleteProject, setDeleteProject] = useState({
     projectId: "",
     delete: false,
@@ -149,7 +158,20 @@ export default function DashboardPageModern({
   const { token, sessionId, workspaceId } = JSON.parse(sessionStorage.getItem("authUser"));
 
   useEffect(() => {
+    const loadTheme = async () => {
+      const savedTheme = await cookieStore.get(`userTheme-${userId}`);
+      if (savedTheme?.value === "light" || savedTheme?.value === "dark") {
+        setTheme(savedTheme.value);
+        sessionStorage.setItem(`userTheme-${userId}`, savedTheme.value);
+      }
+    };
+
+    loadTheme();
+  }, [userId]);
+
+  useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       user,
       userId,
       token,
@@ -178,6 +200,7 @@ export default function DashboardPageModern({
       closeProjectPopup();
       setTimeout(() => {
         fetchUserProjectsUtil(
+          workspaceId,
           user,
           userId,
           token,
@@ -202,6 +225,7 @@ export default function DashboardPageModern({
       closeTaskPopup();
       setTimeout(() => {
         fetchUserTasksUtil(
+          workspaceId,
           user,
           userId,
           token,
@@ -232,6 +256,7 @@ export default function DashboardPageModern({
         setPopupProject(project[0]);
       }
       fetchUserTasksUtil(
+        workspaceId,
         user,
         userId,
         token,
@@ -332,6 +357,7 @@ export default function DashboardPageModern({
     if (updateProject.update) {
       updateProjectUtil(
         updateProject.projectId,
+        workspaceId,
         { ...projectUpdates, updated_by: userId },
         user,
         token,
@@ -354,6 +380,7 @@ export default function DashboardPageModern({
     if (deleteProject.delete) {
       deleteProjectUtil(
         deleteProject.projectId,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -399,6 +426,7 @@ export default function DashboardPageModern({
         sessionId,
         token,
         updateTask.taskId,
+        workspaceId,
         tries,
         setTries,
         tokenValidated,
@@ -444,6 +472,7 @@ export default function DashboardPageModern({
     if (deleteTask.delete) {
       deleteTaskUtil(
         deleteTask.taskId,
+        workspaceId,
         token,
         user,
         sessionId,
@@ -630,11 +659,31 @@ export default function DashboardPageModern({
     setDeleteTask({ taskId: popupTask.task_id, delete: true });
   };
 
+  const recentActivityItems = [
+    ...userProjects.map((project) => ({
+      id: project.project_id,
+      name: project.name,
+      type: "Project",
+      updatedOn: project.updated_on,
+      open: () => openProjectPopup(project.project_id),
+    })),
+    ...userTasks.map((task) => ({
+      id: task.task_id,
+      name: task.name,
+      type: "Task",
+      updatedOn: task.updated_on,
+      open: () => openTaskPopup(task.task_id),
+    })),
+  ]
+    .sort((first, second) => new Date(second.updatedOn) - new Date(first.updatedOn))
+    .slice(0, 12);
+
   return (
-    <div className="dashboard-page-modern">
+    <div className={`dashboard-page-modern${theme === "dark" ? " dark" : ""}`}>
       <div className="page-container">
         <SideMenu
           user={user}
+          darkMode={theme === "dark"}
           setPreviewModernUI={setPreviewModernUI}
           recentWork={recentWork}
           useLocalRecentWork={false}
@@ -653,7 +702,17 @@ export default function DashboardPageModern({
               : "")
           }
         >
-          <h2 className="page-title poppins-bold">My Dashboard</h2>
+          <header className="dashboard-heading">
+            <div className="dashboard-heading-copy">
+              <p className="dashboard-eyebrow poppins-medium">
+                Workspace overview
+              </p>
+              <h1 className="poppins-semibold">Dashboard</h1>
+            </div>
+            <p className="dashboard-heading-note poppins-regular">
+              Your projects and tasks, all in one place.
+            </p>
+          </header>
           <div>
             <section>
               <div className="top-section">
@@ -698,26 +757,69 @@ export default function DashboardPageModern({
                   />
                 )}
               </div>
+            </section>
+            <section>
               <div className="quick-actions">
                 <button
                   className="new-task poppins-medium"
                   onClick={() => openNewTaskForm()}
                 >
+                  <FiCheckSquare aria-hidden="true" />
                   New task
                 </button>
                 <button
                   className="new-project poppins-medium"
                   onClick={() => openNewProjectForm()}
                 >
+                  <FiLayers aria-hidden="true" />
                   New project
                 </button>
               </div>
-            </section>
-            <section>
               <div className="recent-activities">
-                <h3 className="section-title poppins-medium">
-                  Recent Activities
-                </h3>
+                <div className="recent-activities-heading">
+                  <div>
+                    <p className="activity-eyebrow poppins-medium">
+                      Workspace feed
+                    </p>
+                    <h3 className="section-title poppins-semibold">
+                      Recent activity
+                    </h3>
+                  </div>
+                  <span className="activity-count">{recentActivityItems.length}</span>
+                </div>
+                {recentActivityItems.length > 0 ? (
+                  <div className="activity-list">
+                    {recentActivityItems.map((item) => (
+                      <button
+                        className="activity-item"
+                        key={`${item.type}-${item.id}`}
+                        onClick={item.open}
+                        type="button"
+                      >
+                        <span className={`activity-icon ${item.type.toLowerCase()}`}>
+                          {item.type === "Project" ? (
+                            <FiLayers aria-hidden="true" />
+                          ) : (
+                            <FiCheckSquare aria-hidden="true" />
+                          )}
+                        </span>
+                        <span className="activity-copy">
+                          <strong>{item.name}</strong>
+                        </span>
+                        <span className="activity-updated">
+                          {updatedMessageUtil(new Date(item.updatedOn))}
+                        </span>
+                        <FiChevronRight className="activity-arrow" aria-hidden="true" />
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="activity-empty">
+                    <FiActivity aria-hidden="true" />
+                    <p>No recent updates yet.</p>
+                    <span>Projects and tasks you update will show up here.</span>
+                  </div>
+                )}
               </div>
             </section>
             {showProjectPopup ? (

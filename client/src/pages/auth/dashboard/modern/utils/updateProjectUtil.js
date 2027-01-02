@@ -11,6 +11,7 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 
 async function updateProjectAction(
   projectId,
+  workspace,
   updates,
   token,
   tries,
@@ -22,7 +23,7 @@ async function updateProjectAction(
   updateProject,
   setUpdateProject,
 ) {
-  const updatedProject = await updateProjectByIdAPI(projectId, token, updates);
+  const updatedProject = await updateProjectByIdAPI(projectId, workspace, token, updates);
   if (updatedProject.error === "Invalid access token") {
     setUpdateProject({ ...updateProject, update: false })
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
@@ -34,6 +35,7 @@ async function updateProjectAction(
 
 export default async function updateProjectUtil(
   projectId,
+  workspace,
   updates,
   user,
   token,
@@ -63,6 +65,7 @@ export default async function updateProjectUtil(
       } else {
         updateProjectAction(
           projectId,
+          workspace,
           updates,
           token,
           tries,
@@ -84,6 +87,7 @@ export default async function updateProjectUtil(
     }, 500);
     updateProjectAction(
       projectId,
+      workspace,
       updates,
       token,
       tries,

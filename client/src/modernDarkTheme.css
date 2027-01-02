@@ -1,0 +1,1404 @@
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark {
+  color-scheme: dark;
+  color: #e5eaf2;
+  background: #11151c;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark .page-container,
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main {
+  color: #e5eaf2;
+  background: #11151c;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(h1, h2, h3, h4, .page-title, .popup-heading, .panel-title, .section-title, .project-name, .task-name) {
+  color: #edf1f7;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(
+  .heading-note,
+  .projects-heading-note,
+  .tasks-heading-note,
+  .eyebrow,
+  .projects-eyebrow,
+  .tasks-eyebrow,
+  .page-title,
+  .card-description,
+  .meta-label,
+  .section-note,
+  .panel-note,
+  .updated-at,
+  .activity-time,
+  .workspace-description,
+  .project-description,
+  .task-description,
+  .empty-note,
+  .pagination-summary
+) {
+  color: #a1adbd;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(
+  .projects-table-card,
+  .tasks-table-card,
+  .projects-section,
+  .tasks-section,
+  .workspace-item-card,
+  .workspace-card,
+  .stats-widget,
+  .stats-group,
+  .workspace-empty,
+  .workspace-modal,
+  .workspace-details-card,
+  .workspace-stats-card,
+  .project-card-header,
+  .task-card-header,
+  .workspace-card-header,
+  .project-details-card,
+  .task-details-card,
+  .detail-panel,
+  .project-task,
+  .project-task-card,
+  .comment-composer,
+  .timeline-item,
+  .updates,
+  .settings-card,
+  .workspace-loading,
+  .project-loading,
+  .task-loading,
+  .insights-loading,
+  .filters-popup,
+  .sorting-popup,
+  .new-project-form,
+  .new-task-form
+) {
+  border-color: #303a49;
+  color: #e5eaf2;
+  background-color: #1a202a;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.workspace-item-card, .project-task-card, .project-task) {
+  background-color: #202834;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.workspace-item-card, .project-task-card, .project-task):hover {
+  border-color: #475366;
+  background-color: #27313f;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  border-color: #394454;
+  color: #e5eaf2;
+  background-color: #141a22;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(input, textarea, select):focus {
+  border-color: #958ef0;
+  box-shadow: 0 0 0 3px rgba(149, 142, 240, 0.16);
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(table, .projects-table, .tasks-table) {
+  color: #d7deea;
+  background-color: #1a202a;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main table th {
+  border-color: #303a49;
+  color: #a8b3c3;
+  background-color: #222a36;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main table td {
+  border-color: #2b3442;
+  color: #c7cfdb;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main table tbody tr:hover {
+  background-color: #242d3a;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.pagination-controls button, .secondary-button, .activate-button, .back-link, .action-btn) {
+  border-color: #394454;
+  color: #d3dbe7;
+  background-color: #252e3b;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.empty-state, .projects-empty, .workspace-empty, .workspace-loading-wrapper, .project-loading-main, .task-loading-main) {
+  color: #a8b3c3;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.meta-value, .workspace-description-section p, .comment-content, .activity-state, .task-row-label, .workspace-info) {
+  color: #c7cfdb;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.to-do, .not-started, .high) {
+  color: #e8a1ab;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.doing, .in-progress, .medium) {
+  color: #e8c47e;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.done, .completed, .low) {
+  color: #84d2b1;
+}
+
+.settings-page-modern.dark .settings-heading h1,
+.settings-page-modern.dark .settings-card-heading h2,
+.settings-page-modern.dark .theme-option-copy strong {
+  color: #edf1f7;
+}
+
+.settings-page-modern.dark .settings-card,
+.settings-page-modern.dark .theme-option {
+  border-color: #303a49;
+  color: #e5eaf2;
+  background: #1a202a;
+}
+
+.settings-page-modern.dark .theme-option.selected {
+  border-color: #6259a8;
+  background: #25243c;
+}
+
+.settings-page-modern.dark .theme-option-copy > span,
+.settings-page-modern.dark .card-description,
+.settings-page-modern.dark .settings-note {
+  color: #a1adbd;
+}
+
+.settings-page-modern.dark .coming-soon {
+  border-color: #49436e;
+  color: #c5c0ff;
+  background: #302c50;
+}
+
+.projects-page-modern.dark main .projects-section > .projects tbody tr,
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr,
+.tasks-page-modern.dark main .tasks-section > .tasks tbody tr,
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody tr {
+  color: #c7cfdb;
+  background: #1a202a;
+}
+
+.projects-page-modern.dark main .projects-section > .projects tbody tr:nth-child(even),
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr:nth-child(even),
+.tasks-page-modern.dark main .tasks-section > .tasks tbody tr:nth-child(even),
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody tr:nth-child(even) {
+  background: #202834;
+}
+
+.projects-page-modern.dark main .projects-section > .projects tbody tr:hover,
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr:hover,
+.tasks-page-modern.dark main .tasks-section > .tasks tbody tr:hover,
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody tr:hover,
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody tr:hover td {
+  background: #293342;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody tr.task-row-selected td {
+  background: #302c50;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-selected td {
+  background: #302c50;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td :is(.not-started, .in-progress, .completed),
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td :is(.to-do, .doing, .done),
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.priority {
+  color: #d7deea;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td :is(.not-started, .to-do),
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td :is(.to-do, .high) {
+  color: #e58c9a;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td :is(.in-progress, .doing),
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td :is(.doing, .medium) {
+  color: #dfb66f;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td :is(.completed, .done),
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.done {
+  color: #78c6a6;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks thead th {
+  border-bottom-color: #343c4a;
+  color: #a4adbd;
+  background: #29313e;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks thead th.sorted-by {
+  color: #b2adf3;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td {
+  border-bottom-color: #303744;
+  color: #d0d5df;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.task-name > div {
+  color: #e2e6ee;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.task-name > div > span:first-child {
+  color: #a6a0eb;
+  background: #302c50;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.state > span.to-do {
+  color: #e39aa7;
+  background: #482b34;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.state > span.doing {
+  color: #d6b779;
+  background: #443927;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.state > span.done {
+  color: #8bc9ab;
+  background: #263d35;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.priority.high {
+  color: #e58c9a;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.priority.medium {
+  color: #dfb66f;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.priority.low {
+  color: #8fcee6;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td.description,
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td:nth-child(8),
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks tbody td:nth-child(10) {
+  color: #b7bfcd;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks .project-badge.has-project {
+  border-color: #36586a;
+  color: #8fcee6;
+  background: #203b4a;
+}
+
+.tasks-page-modern.dark main .tasks-table-scroll > .tasks .project-badge.standalone {
+  border-color: #394454;
+  color: #a8b3c3;
+  background: #252e3b;
+}
+
+.workspaces-page-modern.dark .workspace-status.active,
+.workspace-page-modern.dark .workspace-status.active {
+  border-color: #355b4e;
+  color: #84d2b1;
+  background: #203e35;
+}
+
+.workspace-page-modern.dark .workspace-status:not(.active) {
+  border-color: #394454;
+  color: #aeb6c5;
+  background: #343a46;
+}
+
+.workspace-page-modern.dark .workspace-card-header,
+.workspace-page-modern.dark .workspace-description-section {
+  border-color: #303a49;
+}
+
+.workspaces-page-modern.dark .workspace-icon,
+.workspace-page-modern.dark .workspace-icon,
+.workspace-page-modern.dark .stats-group-icon,
+.workspace-page-modern.dark .panel-icon {
+  color: #b6afff;
+  background: #302c50;
+}
+
+.workspaces-page-modern.dark .workspace-item-card:hover .workspace-card-top {
+  background-color: #27313f;
+}
+
+.workspace-page-modern.dark .stats-widget {
+  border-color: #303a49;
+  color: #e5eaf2;
+  background: #252e3b;
+}
+
+.workspace-page-modern.dark .stats-group-header p,
+.workspace-page-modern.dark .stats-widget span {
+  color: #a8b3c3;
+}
+
+.workspace-page-modern.dark .stats-group-header strong,
+.workspace-page-modern.dark .stats-widget strong {
+  color: #edf1f7;
+}
+
+.workspaces-page-modern.dark .workspace-card-meta strong {
+  color: #e5eaf2;
+}
+
+.workspace-page-modern.dark .workspace-topbar .activate-button {
+  border-color: #287755;
+  color: #e5f7ed;
+  background: #185c40;
+}
+
+.workspace-page-modern.dark .workspace-topbar .activate-button:hover {
+  border-color: #318b63;
+  color: #fff;
+  background: #216f4d;
+}
+
+.workspace-page-modern.dark .workspace-topbar .activate-button svg {
+  color: inherit;
+}
+
+.project-page-modern.dark .project-tasks-panel .tasks tbody tr,
+.project-page-modern.dark .timeline-item,
+.task-page-modern.dark .timeline-item {
+  border-color: #303a49;
+  color: #c7cfdb;
+  background: #1a202a;
+}
+
+.project-page-modern.dark .project-tasks-panel .tasks tbody tr:hover td,
+.project-page-modern.dark .timeline-item:hover,
+.task-page-modern.dark .timeline-item:hover {
+  background: #242d3a;
+}
+
+.project-page-modern.dark .timeline-item.comment,
+.task-page-modern.dark .timeline-item.comment {
+  background: #202834;
+}
+
+.project-page-modern.dark .progress-track {
+  background: #303a49;
+}
+
+.task-page-modern.dark .update .new-value {
+  border-color: #394454;
+  color: #dce3ed;
+  background: #202834;
+}
+
+.task-page-modern.dark .update .old-value {
+  color: #a1adbd;
+  background: #303a49;
+}
+
+.project-page-modern.dark .project-state.not-started,
+.project-page-modern.dark .state-button.not-started,
+.task-page-modern.dark .task-state.to-do,
+.task-page-modern.dark .priority-button.high,
+.project-page-modern.dark .task-state-pill.to-do,
+.project-page-modern.dark .task-priority-pill.high {
+  border-color: #68414a;
+  color: #e8a1ab;
+  background: #492832;
+}
+
+.project-page-modern.dark .project-state.in-progress,
+.project-page-modern.dark .state-button.in-progress,
+.task-page-modern.dark .task-state.doing,
+.task-page-modern.dark .priority-button.medium,
+.project-page-modern.dark .task-state-pill.doing,
+.project-page-modern.dark .task-priority-pill.medium {
+  border-color: #655334;
+  color: #e8c47e;
+  background: #493b24;
+}
+
+.project-page-modern.dark .project-state.completed,
+.project-page-modern.dark .state-button.completed,
+.task-page-modern.dark .task-state.done,
+.task-page-modern.dark .priority-button.low,
+.project-page-modern.dark .task-state-pill.done,
+.project-page-modern.dark .task-priority-pill.low {
+  border-color: #355b4e;
+  color: #84d2b1;
+  background: #203e35;
+}
+
+.project-page-modern.dark .task-row-icon.to-do,
+.project-page-modern.dark .task-row-icon.not-started,
+.task-page-modern.dark .task-state.to-do {
+  color: #e58c9a;
+}
+
+.project-page-modern.dark .task-row-icon.doing,
+.project-page-modern.dark .task-row-icon.in-progress {
+  color: #dfb66f;
+}
+
+.project-page-modern.dark .task-row-icon.done,
+.project-page-modern.dark .task-row-icon.completed {
+  color: #78c6a6;
+}
+
+.projects-page-modern.dark main .projects-actions button,
+.tasks-page-modern.dark main .tasks-actions button {
+  border-color: #394454;
+  color: #d3dbe7;
+  background: #252e3b;
+}
+
+.projects-page-modern.dark main .projects-actions .create-new-project,
+.tasks-page-modern.dark main .tasks-actions .create-new-task {
+  border-color: #6259db;
+  color: #fff;
+  background: linear-gradient(135deg, #766de9, #5c53d6);
+}
+
+.projects-page-modern.dark main .projects-actions .delete-projects,
+.tasks-page-modern.dark main .tasks-actions .delete-tasks,
+.project-page-modern.dark main .action-btn.delete,
+.task-page-modern.dark main .action-btn.delete {
+  border-color: #68414a;
+  color: #e8a1ab;
+  background: #492832;
+}
+
+.projects-page-modern.dark main .projects-actions .active-filters,
+.projects-page-modern.dark main .projects-actions .active-sort,
+.tasks-page-modern.dark main .tasks-actions .active-filters,
+.tasks-page-modern.dark main .tasks-actions .active-sort {
+  border-color: #49436e;
+  color: #c5c0ff;
+  background: #302c50;
+}
+
+.tasks-page-modern.dark main .tasks-actions .filter-tasks,
+.tasks-page-modern.dark main .tasks-actions .sort-tasks {
+  border-color: #3b4452;
+  color: #c0c7d3;
+  background: #282f3b;
+}
+
+.tasks-page-modern.dark main .tasks-actions .filter-tasks:hover:not(:disabled),
+.tasks-page-modern.dark main .tasks-actions .sort-tasks:hover:not(:disabled) {
+  border-color: #4a5363;
+  color: #d4d7e4;
+  background: #343c4a;
+}
+
+.tasks-page-modern.dark main .tasks-actions .filter-tasks.active-filters,
+.tasks-page-modern.dark main .tasks-actions .sort-tasks.active-sort {
+  border-color: #4a4773;
+  color: #c2bdf5;
+  background: #333149;
+}
+
+.tasks-page-modern.dark main .tasks-actions .filter-tasks.active-filters:hover:not(:disabled),
+.tasks-page-modern.dark main .tasks-actions .sort-tasks.active-sort:hover:not(:disabled) {
+  border-color: #5a5688;
+  color: #d0ccfa;
+  background: #3c3957;
+}
+
+.tasks-page-modern.dark main .filters-popup .close-popup,
+.tasks-page-modern.dark main .sorting-popup .close-popup,
+.tasks-page-modern.dark main .new-task-form .close-form {
+  border-color: #49333a;
+  color: #d98796;
+  background: #352a2e;
+}
+
+.tasks-page-modern.dark main .filters-popup .close-popup:hover,
+.tasks-page-modern.dark main .sorting-popup .close-popup:hover,
+.tasks-page-modern.dark main .new-task-form .close-form:hover {
+  border-color: #a94a5c;
+  color: #fff;
+  background: #a94a5c;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.project-page-modern.dark main :is(.action-btn.complete, .save, .post-comment),
+.task-page-modern.dark main :is(.action-btn.complete, .save, .post-comment) {
+  border-color: #6259db;
+  color: #fff;
+  background: linear-gradient(135deg, #766de9, #5c53d6);
+}
+
+.project-page-modern.dark main :is(.back-link, .action-btn:not(.complete):not(.delete)),
+.task-page-modern.dark main :is(.back-link, .action-btn:not(.complete):not(.delete)) {
+  border-color: #394454;
+  color: #d3dbe7;
+  background: #252e3b;
+}
+
+.projects-page-modern.dark main .filters-popup .project-states > div,
+.tasks-page-modern.dark main .filters-popup .task-states > div,
+.tasks-page-modern.dark main .filters-popup .task-scope > div,
+.projects-page-modern.dark main .sorting-popup .sort-form > div:last-child > div > div,
+.tasks-page-modern.dark main .sorting-popup .sorting-options > div:last-child > div > div {
+  border-color: #394454;
+  color: #c7cfdb;
+  background: #202834;
+}
+
+.projects-page-modern.dark main .filters-popup .project-states > div:has(input:checked),
+.tasks-page-modern.dark main .filters-popup .task-states > div:has(input:checked),
+.tasks-page-modern.dark main .filters-popup .task-scope > div:has(input:checked) {
+  border-color: #6259a8;
+  color: #d0ccff;
+  background: #302c50;
+}
+
+.projects-page-modern.dark main .projects-pagination .pagination-controls button,
+.tasks-page-modern.dark main .tasks-pagination .pagination-controls button {
+  border-color: #394454;
+  color: #d3dbe7;
+  background: #252e3b;
+}
+
+.projects-page-modern.dark main .projects-pagination .pagination-controls button:disabled,
+.tasks-page-modern.dark main .tasks-pagination .pagination-controls button:disabled {
+  color: #738093;
+  background: #1c242f;
+}
+
+.projects-page-modern.dark main .filters-popup :is(input, select, textarea),
+.projects-page-modern.dark main .sorting-popup :is(input, select, textarea),
+.projects-page-modern.dark main .new-project-form :is(input:not([type="radio"]), select, textarea),
+.tasks-page-modern.dark main .filters-popup :is(input, select, textarea),
+.tasks-page-modern.dark main .sorting-popup :is(input, select, textarea),
+.tasks-page-modern.dark main .new-task-form .new-task-fields :is(input:not([type="radio"]), select, textarea) {
+  border-color: #394454;
+  color: #e5eaf2;
+  background-color: #141a22;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.meta-item, .project-meta, .task-meta, .panel-header, .composer-actions, .project-actions, .tasks-actions, .projects-actions) {
+  border-color: #303a49;
+  color: #c7cfdb;
+  background-color: #202834;
+}
+
+.tasks-page-modern.dark main .tasks-actions,
+.tasks-page-modern.dark main .tasks-section {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.tasks-page-modern.dark main .tasks-table-card {
+  border-color: #303a49;
+  background: #1a202a;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+.projects-page-modern.dark main .projects-actions,
+.projects-page-modern.dark main .projects-section {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.projects-page-modern.dark main .projects-table-card {
+  border-color: #303a49;
+  background: #1a202a;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.stats-widget, .stats-group, .workspace-card-meta, .workspace-card-top, .workspace-stats-heading, .project-meta, .task-meta, .meta-item, .panel-header, .project-task-meta, .timeline-item, .updates, .update) {
+  border-color: #303a49;
+  color: #c7cfdb;
+  background-color: #202834;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.panel-count, .workspace-card-meta, .projects-pagination, .tasks-pagination) {
+  color: #a8b3c3;
+}
+
+.projects-page-modern.dark main .projects-pagination {
+  border-top-color: #303a49;
+}
+
+.tasks-page-modern.dark main .tasks-pagination {
+  border-top-color: #303a49;
+  color: #a8b3c3;
+  background: #1a202a;
+}
+
+.tasks-page-modern.dark main .tasks-pagination .pagination-controls {
+  color: #c0c8d5;
+}
+
+.tasks-page-modern.dark main .tasks-pagination .pagination-controls button:hover:not(:disabled) {
+  border-color: #4a5363;
+  color: #d4d7e4;
+  background: #343c4a;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.comment-input, .inline-select, .sort-by, .chart-select) {
+  border-color: #394454;
+  color: #e5eaf2;
+  background-color: #141a22;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.state-button, .priority-button, .task-state-pill, .project-state, .task-state, .task-priority-pill, .project-state-pill).not-started,
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.state-button, .priority-button, .task-state-pill, .project-state, .task-state, .task-priority-pill, .project-state-pill).to-do,
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.priority-button, .task-priority-pill).high {
+  border-color: #68414a;
+  color: #e8a1ab;
+  background-color: #492832;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.state-button, .priority-button, .task-state-pill, .project-state, .task-state, .task-priority-pill, .project-state-pill).in-progress,
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.state-button, .priority-button, .task-state-pill, .project-state, .task-state, .task-priority-pill, .project-state-pill).doing,
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.priority-button, .task-priority-pill).medium {
+  border-color: #655334;
+  color: #e8c47e;
+  background-color: #493b24;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.state-button, .priority-button, .task-state-pill, .project-state, .task-state, .task-priority-pill, .project-state-pill).completed,
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.state-button, .priority-button, .task-state-pill, .project-state, .task-state, .task-priority-pill, .project-state-pill).done,
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.priority-button, .task-priority-pill).low {
+  border-color: #355b4e;
+  color: #84d2b1;
+  background-color: #203e35;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.task-state-pill.to-do, .task-state.to-do, .project-state.not-started, .state-button.not-started) {
+  border-color: #68414a;
+  color: #e8a1ab;
+  background-color: #492832;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.task-state-pill.doing, .task-state.doing, .project-state.in-progress, .state-button.in-progress) {
+  border-color: #655334;
+  color: #e8c47e;
+  background-color: #493b24;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.task-state-pill.done, .task-state.done, .project-state.completed, .state-button.completed) {
+  border-color: #355b4e;
+  color: #84d2b1;
+  background-color: #203e35;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.task-priority-pill.high, .priority-button.high) {
+  border-color: #68414a;
+  color: #e8a1ab;
+  background-color: #492832;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.task-priority-pill.medium, .priority-button.medium) {
+  border-color: #655334;
+  color: #e8c47e;
+  background-color: #493b24;
+}
+
+:is(
+  .projects-page-modern,
+  .tasks-page-modern,
+  .workspaces-page-modern,
+  .workspace-page-modern,
+  .project-page-modern,
+  .task-page-modern,
+  .settings-page-modern
+).dark main :is(.task-priority-pill.low, .priority-button.low) {
+  border-color: #36586a;
+  color: #8fcee6;
+  background-color: #203b4a;
+}
+
+.tasks-page-modern.dark main .new-task-form .task-priority-section > .task-priority-label {
+  color: #aeb8c7;
+}
+
+.tasks-page-modern.dark main .new-task-form .task-priorities {
+  width: 100%;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tasks-page-modern.dark main .new-task-form .task-priorities > div {
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-start;
+  border-color: #394454;
+  color: #c1cada;
+  background: #222a36;
+}
+
+.tasks-page-modern.dark main .new-task-form .task-priorities > div > label {
+  color: inherit;
+  white-space: nowrap;
+}
+
+.tasks-page-modern.dark main .new-task-form .task-priorities > div:has(input:checked) {
+  border-color: #615a9d;
+  color: #d0ccff;
+  background: #302c50;
+}
+
+.tasks-page-modern.dark main .new-task-form .task-priorities input {
+  flex: 0 0 auto;
+}
+
+.project-page-modern.dark .project-card-header,
+.project-page-modern.dark .project-content,
+.project-page-modern.dark .project-tasks-panel .panel-header {
+  border-color: #303a49;
+}
+
+.project-page-modern.dark .updated-at {
+  border-color: #303a49;
+  color: #a8b3c3;
+  background: #202834;
+}
+
+.project-page-modern.dark .updated-at svg {
+  color: #8d99aa;
+}
+
+.project-page-modern.dark .meta-value.overdue {
+  color: #e58c9a;
+}
+
+.project-page-modern.dark .content-text {
+  color: #c7cfdb;
+}
+
+.project-page-modern.dark .content-text.empty {
+  color: #a1adbd;
+}
+
+.project-page-modern.dark .edit-trigger,
+.project-page-modern.dark .cancel-btn {
+  border-color: #394454;
+  color: #d3dbe7;
+  background: #252e3b;
+}
+
+.project-page-modern.dark .edit-trigger:hover,
+.project-page-modern.dark .cancel-btn:hover,
+.project-page-modern.dark .back-link:hover,
+.project-page-modern.dark .action-btn:not(.complete):not(.delete):hover {
+  border-color: #4a5363;
+  color: #e1e6ef;
+  background: #343c4a;
+}
+
+.project-page-modern.dark .action-btn.delete:hover {
+  border-color: #87505a;
+  color: #f0b2bb;
+  background: #57313b;
+}
+
+.project-page-modern.dark .project-tasks-panel .tasks {
+  background: #1a202a;
+}
+
+.project-page-modern.dark .project-tasks-panel .tasks thead th {
+  border-bottom-color: #343c4a;
+  color: #a4adbd;
+  background: #29313e;
+}
+
+.project-page-modern.dark .project-tasks-panel .tasks tbody td {
+  border-bottom-color: #303744;
+  color: #d0d5df;
+}
+
+.project-page-modern.dark .project-tasks-panel .task-name-cell > div {
+  color: #e2e6ee;
+}
+
+.project-page-modern.dark .project-tasks-panel .task-row-icon.to-do {
+  background: #482b34;
+}
+
+.project-page-modern.dark .project-tasks-panel .task-row-icon.doing {
+  background: #443927;
+}
+
+.project-page-modern.dark .project-tasks-panel .task-row-icon.done {
+  background: #263d35;
+}
+
+.project-page-modern.dark .project-tasks-panel .date-cell {
+  color: #a8b3c3;
+}
+
+.project-page-modern.dark .tasks-progress-label {
+  color: #a8b3c3;
+}
+
+.project-page-modern.dark .panel-empty {
+  border-color: #394454;
+  color: #a8b3c3;
+  background: #202834;
+}
+
+.project-page-modern.dark .panel-empty strong {
+  color: #e5eaf2;
+}
+
+.project-page-modern.dark .panel-empty-icon {
+  color: #b6afff;
+  background: #302c50;
+}
+
+.project-page-modern.dark .activity-header,
+.project-page-modern.dark .activity-time,
+.project-page-modern.dark .update .field,
+.project-page-modern.dark .update .change-sep {
+  color: #a8b3c3;
+}
+
+.project-page-modern.dark .activity-user,
+.project-page-modern.dark .update .changes,
+.project-page-modern.dark .comment-content {
+  color: #d3dbe7;
+}
+
+.project-page-modern.dark .update .new-value {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #dce3ed;
+  background: transparent;
+}
+
+.project-page-modern.dark .update .old-value {
+  padding: 0;
+  border-radius: 0;
+  color: #a1adbd;
+  background: transparent;
+}
+
+.project-page-modern.dark .timeline-item.activity .updates,
+.project-page-modern.dark .timeline-item.activity .update {
+  border-color: transparent;
+  background: transparent;
+}
+
+.project-page-modern.dark main .activity-panel .timeline-item.activity :is(
+  .timeline-body,
+  .updates,
+  .update,
+  .changes,
+  .field,
+  .new-value,
+  .old-value
+) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.project-page-modern.dark .timeline-marker {
+  border-color: #394454;
+  color: #b6afff;
+  background: #252e3b;
+}
+
+.project-page-modern.dark main .project-actions {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.project-page-modern.dark main .composer-actions {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.project-page-modern.dark .panel-icon {
+  color: #a6a0df;
+  background: #29283f;
+}
+
+.project-page-modern.dark .panel-count {
+  color: #c2bdf5;
+  background: #302c50;
+}
+
+.task-page-modern.dark .task-card-header,
+.task-page-modern.dark .task-content,
+.task-page-modern.dark .activity-panel .panel-header {
+  border-color: #303a49;
+}
+
+.task-page-modern.dark .updated-at {
+  border-color: #303a49;
+  color: #a8b3c3;
+  background: #202834;
+}
+
+.task-page-modern.dark .updated-at svg {
+  color: #8d99aa;
+}
+
+.task-page-modern.dark .content-text {
+  color: #c7cfdb;
+}
+
+.task-page-modern.dark .content-text.empty {
+  color: #a1adbd;
+}
+
+.task-page-modern.dark .parent-project {
+  color: #9bc9f0;
+  background: #203b4a;
+}
+
+.task-page-modern.dark .parent-project:hover {
+  color: #c0e0f5;
+  background: #29485a;
+}
+
+.task-page-modern.dark .standalone-badge {
+  color: #a8b3c3;
+  background: #252e3b;
+}
+
+.task-page-modern.dark .edit-trigger,
+.task-page-modern.dark .cancel-btn {
+  border-color: #394454;
+  color: #d3dbe7;
+  background: #252e3b;
+}
+
+.task-page-modern.dark .edit-trigger:hover,
+.task-page-modern.dark .cancel-btn:hover,
+.task-page-modern.dark .back-link:hover,
+.task-page-modern.dark .action-btn:not(.complete):not(.delete):hover {
+  border-color: #4a5363;
+  color: #e1e6ef;
+  background: #343c4a;
+}
+
+.task-page-modern.dark .action-btn.delete:hover {
+  border-color: #87505a;
+  color: #f0b2bb;
+  background: #57313b;
+}
+
+.task-page-modern.dark main .task-actions {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.task-page-modern.dark main .composer-actions {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.task-page-modern.dark .panel-icon {
+  color: #a6a0df;
+  background: #29283f;
+}
+
+.task-page-modern.dark .panel-count {
+  color: #c2bdf5;
+  background: #302c50;
+}
+
+.task-page-modern.dark .activity-header,
+.task-page-modern.dark .activity-time,
+.task-page-modern.dark .update .field,
+.task-page-modern.dark .update .change-sep {
+  color: #a8b3c3;
+}
+
+.task-page-modern.dark .activity-user,
+.task-page-modern.dark .update .changes,
+.task-page-modern.dark .comment-content {
+  color: #d3dbe7;
+}
+
+.task-page-modern.dark .update .new-value {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #dce3ed;
+  background: transparent;
+}
+
+.task-page-modern.dark .update .old-value {
+  padding: 0;
+  border-radius: 0;
+  color: #a1adbd;
+  background: transparent;
+}
+
+.task-page-modern.dark .timeline-item.activity .updates,
+.task-page-modern.dark .timeline-item.activity .update {
+  border-color: transparent;
+  background: transparent;
+}
+
+.task-page-modern.dark main .activity-panel .timeline-item.activity :is(
+  .timeline-body,
+  .updates,
+  .update,
+  .changes,
+  .field,
+  .new-value,
+  .old-value
+) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.task-page-modern.dark .timeline-marker {
+  border-color: #394454;
+  color: #b6afff;
+  background: #252e3b;
+}
+
+.task-page-modern.dark .timeline-item.comment .timeline-marker {
+  border-color: #49436e;
+  color: #c5c0ff;
+  background: #302c50;
+}
+
+.task-page-modern.dark .panel-empty {
+  border-color: #394454;
+  color: #a8b3c3;
+  background: #202834;
+}
+
+.task-page-modern.dark .panel-empty strong {
+  color: #e5eaf2;
+}
+
+.task-page-modern.dark .panel-empty-icon {
+  color: #b6afff;
+  background: #302c50;
+}
+
+.project-page-modern.dark main .project-meta,
+.task-page-modern.dark main .task-meta {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.project-page-modern.dark main .project-meta .meta-item,
+.task-page-modern.dark main .task-meta .meta-item {
+  border-color: #303a49;
+  background: transparent;
+  box-shadow: none;
+}

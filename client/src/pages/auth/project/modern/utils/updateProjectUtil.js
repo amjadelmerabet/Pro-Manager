@@ -7,6 +7,7 @@ export default async function updateProjectUtil(
   sessionId,
   token,
   projectId,
+  workspace,
   updates,
   tries,
   setTries,
@@ -34,7 +35,12 @@ export default async function updateProjectUtil(
       }
       setTokenValidated(true);
     }
-    const response = await updateProjectByIdAPI(projectId, token, updates);
+    const response = await updateProjectByIdAPI(
+      projectId,
+      workspace,
+      token,
+      updates,
+    );
     if (response.error === "Invalid access token" && tries < 3) {
       setTokenValidated(false);
       setTries(tries + 1);

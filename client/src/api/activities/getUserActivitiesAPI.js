@@ -1,8 +1,13 @@
 import apiConfig from "../config";
 
-export default async function getUserActivitiesAPI(record, id, token) {
+export default async function getUserActivitiesAPI(
+  record,
+  id,
+  workspace,
+  token,
+) {
   const response = await fetch(
-    `${apiConfig.url}:${apiConfig.port}/api/activities/${record === "task" ? "task" : "project"}/${id}`,
+    `${apiConfig.url}:${apiConfig.port}/api/activities/${record === "task" ? "task" : "project"}/${id}/workspace/${workspace}`,
     {
       method: "GET",
       headers: {

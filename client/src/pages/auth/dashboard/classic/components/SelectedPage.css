@@ -1,28 +1,80 @@
 .dashboard-container .selected .selected-page-header {
   display: flex;
   align-items: center;
-  margin-block: 8px;
+  gap: 12px;
+  margin-block: 4px 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(0, 119, 182, 0.12);
+}
+
+.dashboard-container main.dark .selected .selected-page-header {
+  border-color: rgba(144, 224, 239, 0.14);
+}
+
+.dashboard-container .selected .selected-page-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  color: var(--primary-color);
+  background: rgba(0, 119, 182, 0.1);
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.dashboard-container main.dark .selected .selected-page-icon {
+  color: #90e0ef;
+  background: rgba(144, 224, 239, 0.12);
 }
 
 .dashboard-container .selected .selected-page-title {
-  font-size: 20px;
-  margin-left: 16px;
+  min-width: 0;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-container .selected .selected-page-details {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
 }
 
 .dashboard-container .selected .selected-page-details tr > td {
-  padding-block: 8px;
+  padding-block: 7px;
+  vertical-align: top;
+}
+
+.dashboard-container .selected .selected-page-details tr > td.property {
+  width: 38%;
+  color: #6d7f8a;
+}
+
+.dashboard-container main.dark .selected .selected-page-details tr > td.property {
+  color: #a9b9c2;
+}
+
+.dashboard-container .selected .selected-page-details tr > td:nth-child(2) {
+  padding-left: 12px;
+  overflow-wrap: anywhere;
 }
 
 .dashboard-container .selected .selected-page-details tr > .short-description,
 .dashboard-container .selected .selected-page-details tr > .description {
-  padding-block: 0 8px;
+  padding-block: 2px 10px;
+  line-height: 1.55;
 }
 
-.dashboard-container .selected .selected-page-details tr > td:nth-child(2) {
-  padding-left: 48px;
+.dashboard-container .selected .selected-page-details tr > td[colspan="2"].property {
+  padding-top: 14px;
+  color: #193447;
+}
+
+.dashboard-container main.dark .selected .selected-page-details tr > td[colspan="2"].property {
+  color: rgb(225, 225, 225);
 }
 
 .dashboard-container .selected .selected-page-details tr > .overdue {
   color: rgb(180, 0, 15);
-  font-weight: 500;
+  font-weight: 600;
 }

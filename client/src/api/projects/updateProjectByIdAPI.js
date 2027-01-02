@@ -1,8 +1,13 @@
 import apiConfig from "../config";
 
-export default async function updateProjectByIdAPI(id, token, updates) {
+export default async function updateProjectByIdAPI(
+  id,
+  workspace,
+  token,
+  updates,
+) {
   const response = await fetch(
-    `${apiConfig.url}:${apiConfig.port}/api/projects/update/${id}`,
+    `${apiConfig.url}:${apiConfig.port}/api/projects/update/${id}/workspace/${workspace}`,
     {
       method: "PATCH",
       headers: {

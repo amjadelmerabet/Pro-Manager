@@ -178,6 +178,7 @@ export default function Project({
         sessionId,
         token,
         project,
+        workspaceId,
         tries,
         setTries,
         newAccessToken,
@@ -194,6 +195,7 @@ export default function Project({
     if (loadTasks || projectFetched || tasksLinkedToProject > 0) {
       fetchProjectTasksUtil(
         project,
+        workspaceId,
         sessionId,
         token,
         setTasks,
@@ -224,6 +226,7 @@ export default function Project({
       fetchUserCommentsUtil(
         "project",
         project,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -239,6 +242,7 @@ export default function Project({
       fetchUserActivitiesUtil(
         "project",
         project,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -293,6 +297,8 @@ export default function Project({
         newTaskToCreate,
         setNewTaskToCreate,
         setFetchUserTasksWithNoProject,
+        setFetchUserActivities,
+        setPostComment,
         setFetchProjectWorkspace
       );
     }
@@ -307,6 +313,7 @@ export default function Project({
         sessionId,
         token,
         project,
+        workspaceId,
         projectUpdates,
         tries,
         setTries,
@@ -329,6 +336,7 @@ export default function Project({
         sessionId,
         token,
         project,
+        workspaceId,
         tries,
         setTries,
         newAccessToken,
@@ -349,6 +357,7 @@ export default function Project({
       fetchUserCommentsUtil(
         "project",
         project,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -364,6 +373,7 @@ export default function Project({
       fetchUserActivitiesUtil(
         "project",
         project,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -403,6 +413,7 @@ export default function Project({
   useEffect(() => {
     if (fetchUserTasksWithNoProject) {
       fetchUserTasksWithNoProjectUtil(
+        workspaceId,
         user,
         userId,
         token,
@@ -422,6 +433,7 @@ export default function Project({
   useEffect(() => {
     if (linkTasksToProject) {
       linkTasksToProjectUtil(
+        workspaceId,
         tasksToLink,
         projectObject.project_id,
         user,
@@ -480,6 +492,7 @@ export default function Project({
       fetchUserCommentsUtil(
         "project",
         project,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -575,6 +588,7 @@ export default function Project({
       ...newTask,
       project: projectId,
       assigned_to: userId,
+      workspace: workspaceId,
       created_by: userId,
       updated_by: userId,
     });
@@ -639,6 +653,7 @@ export default function Project({
           setAuthentication={setAuthentication}
           setPreviewModernUI={setPreviewModernUI}
           setCheckingNewUserDone={setCheckingNewUserDone}
+          theme={theme}
         />
       </div>
       <div className="container">
@@ -959,7 +974,7 @@ export default function Project({
                           <Link
                             to={
                               view
-                                ? `/auth/${user}/classic/workspace/${workspaceId}/task/${task.task_id}?project=${project}?view=${view}`
+                                ? `/auth/${user}/classic/workspace/${workspaceId}/task/${task.task_id}?project=${project}&view=${view}`
                                 : `/auth/${user}/classic/workspace/${workspaceId}/task/${task.task_id}?project=${project}`
                             }
                             className="open-button"
@@ -968,7 +983,16 @@ export default function Project({
                           </Link>
                         </div>
                         <div className="left">
-                          <div className="task-icon">
+                          <div
+                            className={
+                              "priority" +
+                              (task.priority === 1
+                                ? " high-priority"
+                                : task.priority === 2
+                                  ? " medium-priority"
+                                  : " low-priority")
+                            }
+                          >
                             <IconContext.Provider
                               value={{
                                 style: {
@@ -976,14 +1000,14 @@ export default function Project({
                                     task.priority === 1
                                       ? theme === "light" || theme === ""
                                         ? "rgb(245, 0, 45)"
-                                        : "rgb(225, 0, 35)"
+                                        : "rgb(255, 20, 65)"
                                       : task.priority === 2
                                         ? theme === "light" || theme === ""
                                           ? "rgb(245, 120, 0)"
-                                          : "rgb(235, 100, 0)"
+                                        : "rgb(255, 145, 20)"
                                         : theme === "light" || theme === ""
                                           ? "rgb(0, 120, 245)"
-                                          : "rgb(0, 100, 235)",
+                                          : "rgb(0, 145, 255)",
                                 },
                               }}
                             >
@@ -996,27 +1020,29 @@ export default function Project({
                               )}
                             </IconContext.Provider>
                           </div>
-                          {task.name}
+                          <div className="task-name poppins-regular">
+                            {task.name}
+                          </div>
                         </div>
                         <div className="right">
-                          <div className="task-properties">
-                            <div className="task-assignee">
-                              <div className="label poppins-semibold">
+                          <div className="properties">
+                            <div className="assignee">
+                              <div className="property-name poppins-semibold">
                                 Assigned to
                               </div>
-                              <div className="value">
+                              <div className="property-value poppins-regular">
                                 {task.assigned_to === userId
                                   ? "You"
                                   : task.assigned_to}
                               </div>
                             </div>
-                            <div className="task-state">
-                              <div className="label poppins-semibold">
+                            <div className="status">
+                              <div className="property-name poppins-semibold">
                                 State
                               </div>
                               <div
                                 className={
-                                  "value" +
+                                  "property-value poppins-regular" +
                                   (task.state === 1
                                     ? " to-do-state"
                                     : task.state === 2
@@ -1026,7 +1052,7 @@ export default function Project({
                               >
                                 <span
                                   className={
-                                    "state-value" +
+                                    "state" +
                                     (task.state === 1
                                       ? " to-do"
                                       : task.state === 2
@@ -1041,9 +1067,16 @@ export default function Project({
                                     : "Done"}
                               </div>
                             </div>
+                            <div className="updated">
+                              <div className="property-name poppins-semibold">
+                                Updated
+                              </div>
+                              <div className="property-value poppins-regular">
+                                {updatedStatus}
+                              </div>
+                            </div>
                           </div>
                         </div>
-                        <div className="updated">Updated {updatedStatus}</div>
                       </div>
                     );
                   })
@@ -1235,6 +1268,7 @@ export default function Project({
           userId={userId}
           parentProjectId={projectObject.project_id}
           theme={theme}
+          workspace={workspaceId}
         />
       ) : (
         ""

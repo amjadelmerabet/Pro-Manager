@@ -1,32 +1,134 @@
 .dashboard-container .quick-actions {
-  margin: 24px 48px;
+  width: min(calc(100% - 40px), 900px);
+  margin: 16px auto;
+  padding: 18px 20px 20px;
+  color: #193447;
+  background: linear-gradient(145deg, #ffffff, #f4f8fb);
+  border: 1px solid rgba(0, 119, 182, 0.14);
+  border-radius: 16px;
 }
 
-.dashboard-container .quick-actions.dark .title {
+.dashboard-container .quick-actions.dark {
   color: rgb(225, 225, 225);
+  background: linear-gradient(145deg, #303b43, #252d33);
+  border-color: rgba(144, 224, 239, 0.14);
+}
+
+.dashboard-container .quick-actions-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+}
+
+.dashboard-container .quick-actions .title {
+  margin: 0;
+  font-size: 15px;
+}
+
+.dashboard-container .quick-actions .subtitle {
+  color: #6d7f8a;
+  font-size: 11px;
+}
+
+.dashboard-container .quick-actions.dark .subtitle {
+  color: #a9b9c2;
 }
 
 .dashboard-container .quick-actions .actions {
   list-style: none;
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.dashboard-container .quick-actions .action {
+  min-width: 0;
+}
+
+.dashboard-container .quick-actions .action > button {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
   align-items: center;
-  background-color: var(--secondary-color);
-  padding: 8px 20px;
-  margin-block: 4px;
-  border-radius: 8px;
+  gap: 10px;
+  padding: 10px 12px;
+  color: inherit;
+  text-align: left;
+  background: rgba(0, 119, 182, 0.045);
+  border: 1px solid rgba(0, 119, 182, 0.1);
+  border-radius: 11px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.dashboard-container .quick-actions.dark .actions {
-  background-color: var(--secondary-color-dark);
+.dashboard-container .quick-actions.dark .action > button {
+  background: rgba(144, 224, 239, 0.045);
+  border-color: rgba(144, 224, 239, 0.1);
 }
 
-.dashboard-container .quick-actions .actions > .action {
-  margin-inline: 8px;
+.dashboard-container .quick-actions .action > button:not(:disabled):hover {
+  background: rgba(0, 119, 182, 0.09);
+  border-color: rgba(0, 119, 182, 0.32);
+  transform: translateY(-1px);
+}
+
+.dashboard-container .quick-actions.dark .action > button:not(:disabled):hover {
+  background: rgba(144, 224, 239, 0.1);
+  border-color: rgba(144, 224, 239, 0.3);
+}
+
+.dashboard-container .quick-actions .action-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  color: var(--primary-color);
+  background: rgba(0, 119, 182, 0.1);
+  border-radius: 9px;
   font-size: 13px;
 }
 
-.dashboard-container .quick-actions .actions > .action > button {
-  background: transparent;
-  border: none;
-  cursor: pointer;
+.dashboard-container .quick-actions.dark .action-icon {
+  color: #90e0ef;
+  background: rgba(144, 224, 239, 0.12);
+}
+
+.dashboard-container .quick-actions .action-arrow,
+.dashboard-container .quick-actions .action-badge {
+  margin-left: auto;
+  color: var(--primary-color);
+  font-size: 12px;
+}
+
+.dashboard-container .quick-actions.dark .action-arrow {
+  color: #90e0ef;
+}
+
+.dashboard-container .quick-actions .feature-disabled > button {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.dashboard-container .quick-actions .action-badge {
+  padding: 3px 7px;
+  color: #6d7f8a;
+  background: rgba(109, 127, 138, 0.1);
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+@media (max-width: 620px) {
+  .dashboard-container .quick-actions {
+    width: calc(100% - 32px);
+    padding: 16px;
+  }
+  .dashboard-container .quick-actions .actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

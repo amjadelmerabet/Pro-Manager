@@ -1,8 +1,8 @@
 import apiConfig from "../config";
 
-export default async function getUserCommentsAPI(record, id, token) {
+export default async function getUserCommentsAPI(record, id, workspace, token) {
   const response = await fetch(
-    `${apiConfig.url}:${apiConfig.port}/api/comments/${record}/${id}`,
+    `${apiConfig.url}:${apiConfig.port}/api/comments/${record}/${id}/workspace/${workspace}`,
     {
       method: "GET",
       headers: {

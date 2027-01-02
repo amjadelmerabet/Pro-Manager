@@ -11,23 +11,27 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 
 async function fetchLinkedProjectAction(
   projectId,
+  workspace,
   token,
   setProject,
   tries,
   setTries,
   newAccessToken,
   setNewAccessToken,
+  setProjectFetched,
 ) {
-  const response = await getProjectByIdAPI(projectId, token);
+  const response = await getProjectByIdAPI(projectId, workspace, token);
   if (response.error === "Invalid access token") {
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
   } else {
-    setProject(response.result[0]);
+    setProject(response.result?.[0] || null);
+    setProjectFetched?.(true);
   }
 }
 
 export default async function fetchLinkedProjectUtil(
   projectId,
+  workspace,
   session,
   token,
   user,
@@ -38,6 +42,7 @@ export default async function fetchLinkedProjectUtil(
   newAccessToken,
   setNewAccessToken,
   setProject,
+  setProjectFetched,
 ) {
   try {
     if (projectId) {
@@ -52,12 +57,14 @@ export default async function fetchLinkedProjectUtil(
           if (validAccessToken.message === "Valid access token") {
             fetchLinkedProjectAction(
               projectId,
+              workspace,
               token,
               setProject,
               tries,
               setTries,
               newAccessToken,
               setNewAccessToken,
+              setProjectFetched,
             );
           } else {
             tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
@@ -71,12 +78,14 @@ export default async function fetchLinkedProjectUtil(
         }, 500);
         fetchLinkedProjectAction(
           projectId,
+          workspace,
           token,
           setProject,
           tries,
           setTries,
           newAccessToken,
           setNewAccessToken,
+          setProjectFetched,
         );
       }
     }

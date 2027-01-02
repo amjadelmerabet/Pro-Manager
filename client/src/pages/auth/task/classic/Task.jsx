@@ -34,7 +34,7 @@ import fetchUserActivitiesUtil from "../../utils/fetchUserActivitiesUtil";
 
 // Styles
 import "./Task.css";
-import fetchTaskProjectsHistoryUtil from "./utils/fetchTaskProjectsHistory";
+import fetchTaskProjectsHistoryUtil from "./utils/fetchTaskProjectsHistoryUtil";
 import postNewCommentUtil from "../utils/postNewCommentUtil";
 import fetchUserCommentsUtil from "../../utils/fetchUserCommentsUtil";
 import fetchTaskWorkspaceUtil from "./utils/fetchTaskWorkspaceUtil";
@@ -113,6 +113,7 @@ export default function Task({
   const [loadTask, setLoadTask] = useState(0);
   const [updatedSuccessfully, setUpdatedSuccessfully] = useState(false);
   const [project, setProject] = useState({});
+  const [projectFetched, setProjectFetched] = useState(false);
   const [taskFetched, setTasksFetched] = useState(false);
   const [loadProject, setLoadProject] = useState(false);
   const [editingDescription, setEditingDescription] = useState(false);
@@ -165,6 +166,7 @@ export default function Task({
 
   useEffect(() => {
     fetchUserProjectsUtil(
+      workspaceId,
       tokenValidated,
       setTokenValidated,
       user,
@@ -188,6 +190,7 @@ export default function Task({
         sessionId,
         token,
         task,
+        workspaceId,
         tries,
         setTries,
         newAccessToken,
@@ -200,34 +203,28 @@ export default function Task({
   }, [taskUpdated, loadTask]);
 
   useEffect(() => {
-    if (projectId) {
-      fetchLinkedProjectUtil(
-        projectId,
-        sessionId,
-        token,
-        user,
-        tokenValidated,
-        setTokenValidated,
-        tries,
-        setTries,
-        newAccessToken,
-        setNewAccessToken,
-        setProject,
-      );
-    } else if (Object.keys(taskObject).indexOf("project") !== -1) {
-      fetchLinkedProjectUtil(
-        taskObject.project,
-        sessionId,
-        token,
-        user,
-        tokenValidated,
-        setTokenValidated,
-        tries,
-        setTries,
-        newAccessToken,
-        setNewAccessToken,
-        setProject,
-      );
+    if (taskFetched) {
+      if (taskObject.project && taskObject.project !== "none") {
+        setProjectFetched(false);
+        fetchLinkedProjectUtil(
+          taskObject.project,
+          workspaceId,
+          sessionId,
+          token,
+          user,
+          tokenValidated,
+          setTokenValidated,
+          tries,
+          setTries,
+          newAccessToken,
+          setNewAccessToken,
+          setProject,
+          setProjectFetched,
+        );
+      } else {
+        setProject(null);
+        setProjectFetched(true);
+      }
     }
     if (taskFetched) {
       fetchTaskWorkspaceUtil(
@@ -247,6 +244,7 @@ export default function Task({
       fetchUserCommentsUtil(
         "task",
         task,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -262,6 +260,7 @@ export default function Task({
       fetchUserActivitiesUtil(
         "task",
         task,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -306,6 +305,7 @@ export default function Task({
         sessionId,
         token,
         task,
+        workspaceId,
         taskUpdates,
         tries,
         setTries,
@@ -327,6 +327,7 @@ export default function Task({
       fetchUserCommentsUtil(
         "task",
         task,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -342,6 +343,7 @@ export default function Task({
       fetchUserActivitiesUtil(
         "task",
         task,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -384,6 +386,7 @@ export default function Task({
     ) {
       fetchTaskProjectsHistoryUtil(
         projects,
+        workspaceId,
         user,
         userId,
         sessionId,
@@ -410,6 +413,7 @@ export default function Task({
         sessionId,
         token,
         task,
+        workspaceId,
         tries,
         setTries,
         newAccessToken,
@@ -458,6 +462,7 @@ export default function Task({
       fetchUserCommentsUtil(
         "task",
         task,
+        workspaceId,
         user,
         sessionId,
         token,
@@ -635,6 +640,7 @@ export default function Task({
           setAuthentication={setAuthentication}
           setPreviewModernUI={setPreviewModernUI}
           setCheckingNewUserDone={setCheckingNewUserDone}
+          theme={theme}
         />
       </div>
       <div className="container">
@@ -798,10 +804,12 @@ export default function Task({
               <div className="task-info">
                 <div className="left">
                   <div className="assigned-to poppins-regular">
-                    Assigned to
-                    {taskObject.assigned_to === userId
-                      ? " you"
-                      : taskObject.assigned_to}
+                    <span className="assigned-to-label">Assigned to</span>
+                    <span className="assigned-to-value">
+                      {taskObject.assigned_to === userId
+                        ? "you"
+                        : taskObject.assigned_to}
+                    </span>
                   </div>
                   <div className="priority poppins-regular">
                     <span className="priority-label">Priority</span>
@@ -873,7 +881,7 @@ export default function Task({
                   <div className="project poppins-regular">
                     <span className="project-label">Project</span>
                     {!editingProject ? (
-                      taskObject.project ? (
+                      project?.name ? (
                         <div className="project-value">
                           <IconContext.Provider
                             value={{
@@ -896,11 +904,13 @@ export default function Task({
                             }
                             className="project-link"
                           >
-                            {project.name ? project.name : "Loading ..."}
+                            {project.name}
                           </Link>
                         </div>
                       ) : (
-                        <div className="project-value">No project</div>
+                        <div className="project-value">
+                          {projectFetched ? "No project" : "Loading ..."}
+                        </div>
                       )
                     ) : (
                       <div className="editing-project">

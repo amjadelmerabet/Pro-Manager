@@ -12,8 +12,13 @@ function tryAgain(tries, setTries, newAccessToken, setNewAccessToken) {
 function updateReportsStats(tasks, reportsStats, setReportsStats) {
   let toDoTasks = 0,
     doingTasks = 0,
-    doneTasks = 0;
+    doneTasks = 0,
+    inboxTasks = 0;
   tasks.forEach((task) => {
+    if (task.project == null || task.project === "") {
+      inboxTasks++;
+    }
+
     switch (task.state) {
       case 1:
         toDoTasks++;
@@ -35,11 +40,13 @@ function updateReportsStats(tasks, reportsStats, setReportsStats) {
       toDo: toDoTasks,
       doing: doingTasks,
       done: doneTasks,
+      inbox: inboxTasks,
     },
   });
 }
 
 async function fetchUserTasksAction(
+  workspace,
   userId,
   token,
   tries,
@@ -51,7 +58,7 @@ async function fetchUserTasksAction(
   setUserTasksFetched,
   setUserTasks,
 ) {
-  const userTasks = await getTasksByAssignedToAPI(userId, token);
+  const userTasks = await getTasksByAssignedToAPI(userId, workspace, token);
   if (userTasks.error === "Invalid access token" && tries < 3) {
     tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
   } else {
@@ -62,6 +69,7 @@ async function fetchUserTasksAction(
 }
 
 export default async function fetchUserTasksUtil(
+  workspace,
   user,
   userId,
   token,
@@ -89,6 +97,7 @@ export default async function fetchUserTasksUtil(
         tryAgain(tries, setTries, newAccessToken, setNewAccessToken);
       } else {
         fetchUserTasksAction(
+          workspace,
           userId,
           token,
           tries,
@@ -109,6 +118,7 @@ export default async function fetchUserTasksUtil(
       setTokenValidated(false);
     }, 500);
     fetchUserTasksAction(
+      workspace,
       userId,
       token,
       tries,
