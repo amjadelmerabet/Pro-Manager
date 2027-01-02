@@ -27,6 +27,7 @@ import fetchUserActivitiesUtil from "../../utils/fetchUserActivitiesUtil";
 import postNewCommentUtil from "../utils/postNewCommentUtil";
 import fetchUserCommentsUtil from "../../utils/fetchUserCommentsUtil";
 import fetchProjectWorkspaceUtil from "./utils/fetchProjectWorkspaceUtil";
+import useModernTheme from "../../utils/useModernTheme";
 
 const states = {
   1: ["Not started", "not-started"],
@@ -86,6 +87,7 @@ export default function ProjectPageModern({
   setPreviewModernUI,
   setCheckingNewUserDone,
 }) {
+  const isDark = useModernTheme(userId);
   const { projectId } = useParams();
   const navigate = useNavigate();
   const [project, setProject] = useState({});
@@ -474,10 +476,11 @@ export default function ProjectPageModern({
 
   if (!Object.keys(project).length)
     return (
-      <div className="project-page-modern">
+      <div className={`project-page-modern${isDark ? " dark" : ""}`}>
         <div className="page-container">
           <SideMenu
             user={user}
+            darkMode={isDark}
             setPreviewModernUI={setPreviewModernUI}
             useLocalRecentWork={true}
             setAuthentication={setAuthentication}
@@ -495,10 +498,11 @@ export default function ProjectPageModern({
     );
 
   return (
-    <div className="project-page-modern">
+    <div className={`project-page-modern${isDark ? " dark" : ""}`}>
       <div className="page-container">
         <SideMenu
           user={user}
+          darkMode={isDark}
           setPreviewModernUI={setPreviewModernUI}
           useLocalRecentWork={true}
           setAuthentication={setAuthentication}

@@ -734,6 +734,94 @@
   text-overflow: ellipsis;
 }
 
+.projects-page-modern.dark main .projects-table-card {
+  border-color: #343c4a;
+  background: #202630;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects {
+  background: #202630;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects thead th {
+  border-bottom-color: #343c4a;
+  color: #a4adbd;
+  background: #29313e;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects thead th.sorted-by {
+  color: #b2adf3;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr {
+  background: #202630;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr:hover {
+  background: #29313e;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-overdue {
+  background: #30262d;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-overdue > td {
+  background: #30262d;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-overdue:hover {
+  background: #3a2b33;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-overdue:hover > td {
+  background: #3a2b33;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-overdue td {
+  border-bottom-color: #49333d;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody tr.project-row-overdue > td > span.not-started {
+  background: #482b34;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td {
+  border-bottom-color: #303744;
+  color: #d0d5df;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td:nth-child(2) > div {
+  color: #e2e6ee;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td:nth-child(2) > div > span:first-child {
+  color: #a6a0eb;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td > span.not-started {
+  color: #e39aa7;
+  background: #482b34;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td > span.in-progress {
+  color: #d6b779;
+  background: #443927;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td > span.completed {
+  color: #8bc9ab;
+  background: #263d35;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td.overdue {
+  color: #e7a0ad;
+}
+
+.projects-page-modern.dark main .projects-table-card .projects-table-scroll > .projects tbody td.description {
+  color: #b7bfcd;
+}
+
 .projects-page-modern main .projects-pagination {
   min-height: 44px;
   flex: 0 0 auto;
@@ -900,7 +988,8 @@
 .projects-page-modern main .popup-heading p {
   margin: 0;
   color: #8790a1;
-  font-size: 11px;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
 }
 
 .projects-page-modern main .filters-popup .state-section {
@@ -1113,6 +1202,51 @@
   background: #6259db;
   box-shadow: 0 5px 12px rgba(92, 83, 214, 0.2);
   font-size: 12px;
+}
+
+.projects-page-modern.dark main .projects-actions .filter-projects,
+.projects-page-modern.dark main .projects-actions .sort-projects {
+  border-color: #3b4452;
+  color: #c0c7d3;
+  background: #282f3b;
+}
+
+.projects-page-modern.dark main .projects-actions .filter-projects:hover:not(:disabled),
+.projects-page-modern.dark main .projects-actions .sort-projects:hover:not(:disabled) {
+  border-color: #4a5363;
+  color: #d4d7e4;
+  background: #343c4a;
+}
+
+.projects-page-modern.dark main .projects-actions .filter-projects.active-filters,
+.projects-page-modern.dark main .projects-actions .sort-projects.active-sort {
+  border-color: #4a4773;
+  color: #c2bdf5;
+  background: #333149;
+}
+
+.projects-page-modern.dark main .projects-actions .filter-projects.active-filters:hover:not(:disabled),
+.projects-page-modern.dark main .projects-actions .sort-projects.active-sort:hover:not(:disabled) {
+  border-color: #5a5688;
+  color: #d0ccfa;
+  background: #3c3957;
+}
+
+.projects-page-modern.dark main .filters-popup .close-popup,
+.projects-page-modern.dark main .sorting-popup .close-popup,
+.projects-page-modern.dark main .new-project-form .close-form {
+  border-color: #49333a;
+  color: #d98796;
+  background: #352a2e;
+}
+
+.projects-page-modern.dark main .filters-popup .close-popup:hover,
+.projects-page-modern.dark main .sorting-popup .close-popup:hover,
+.projects-page-modern.dark main .new-project-form .close-form:hover {
+  border-color: #a94a5c;
+  color: #fff;
+  background: #a94a5c;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
 @media (max-width: 760px) {

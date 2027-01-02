@@ -28,6 +28,7 @@ import ClassicWorkspacesRoute from "./auth/classic/WorkspacesRoute";
 import SingleWorkspaceRoute from "./auth/classic/SingleWorkspaceRoute"
 import ModernWorkspacesRoute from "./auth/modern/WorkspacesRoute";
 import ModernSingleWorkspaceRoute from "./auth/modern/SingleWorkspaceRoute";
+import ModernSettingsRoute from "./auth/modern/SettingsRoute";
 
 export {
   HomeRoute,
@@ -57,4 +58,5 @@ export {
   SingleWorkspaceRoute,
   ModernWorkspacesRoute,
   ModernSingleWorkspaceRoute,
+  ModernSettingsRoute,
 };

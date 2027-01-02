@@ -4,6 +4,9 @@
 }
 
 .insights-page-modern {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   min-height: 100vh;
   min-height: 100dvh;
   background: #f7f8fc;
@@ -12,21 +15,31 @@
 
 .insights-page-modern .page-container {
   display: flex;
+  height: 100vh;
+  height: 100dvh;
   min-height: 100vh;
   min-height: 100dvh;
+  overflow: hidden;
   background: #f7f8fc;
 }
 
 .insights-page-modern main {
   flex: 0 0 auto;
+  height: 100vh;
+  height: 100dvh;
   width: calc(100% - clamp(220px, 15%, 280px));
   min-width: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 0;
   margin-left: clamp(220px, 15%, 280px);
   padding: 20px 24px 36px;
   overflow-y: auto;
   background: #f7f8fc;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.insights-page-modern main::-webkit-scrollbar {
+  display: none;
 }
 
 .insights-page-modern .insights-shell {
@@ -287,6 +300,7 @@
 }
 
 .insights-page-modern .chart-control > span {
+  color: #596378;
   line-height: 1.1;
   letter-spacing: 0.02em;
 }
@@ -355,6 +369,10 @@
 .insights-page-modern.dark .kpi-label,
 .insights-page-modern.dark .insights-loading {
   color: #94a3b8;
+}
+
+.insights-page-modern.dark .chart-control > span {
+  color: #c1cada;
 }
 
 .insights-page-modern.dark .kpi-card,

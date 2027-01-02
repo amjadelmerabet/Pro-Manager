@@ -33,10 +33,12 @@ import {
   SingleWorkspaceRoute,
   ModernWorkspacesRoute,
   ModernSingleWorkspaceRoute,
+  ModernSettingsRoute,
 } from "./routes";
 
 // Styles
 import "./App.css";
+import "./modernDarkTheme.css";
 import checkNewUserUtil from "./utils/checkNewUserUtil";
 import getNewAccessTokenUtil from "./utils/getNewAccessTokenUtil";
 
@@ -242,6 +244,19 @@ function App() {
                       path="insights"
                       element={
                         <ModernInsightsRoute
+                          isAuthenticated={userAuthenticated}
+                          setAuthentication={setUserAuthenticated}
+                          setPreviewModernUI={setPreviewModernUI}
+                          newUser={newUser}
+                          checkingNewUserDone={checkingNewUserDone}
+                          setCheckingNewUserDone={setCheckingNewUserDone}
+                        />
+                      }
+                    />
+                    <Route
+                      path="settings"
+                      element={
+                        <ModernSettingsRoute
                           isAuthenticated={userAuthenticated}
                           setAuthentication={setUserAuthenticated}
                           setPreviewModernUI={setPreviewModernUI}

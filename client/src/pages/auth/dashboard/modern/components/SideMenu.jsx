@@ -24,6 +24,7 @@ import "./SideMenu.css";
 
 export default function SideMenu({
   user,
+  darkMode = false,
   setPreviewModernUI,
   recentWork,
   useLocalRecentWork,
@@ -65,7 +66,11 @@ export default function SideMenu({
           to: `${workspacePath}/workspaces`,
           icon: FiLayers,
         },
-        { label: "Settings", icon: FiSettings },
+        {
+          label: "Settings",
+          to: `${workspacePath}/settings`,
+          icon: FiSettings,
+        },
       ],
     },
     {
@@ -230,7 +235,7 @@ export default function SideMenu({
   }, [newAccessToken]);
 
   return (
-    <aside className="side-menu poppins-regular">
+    <aside className={`side-menu poppins-regular${darkMode ? " dark" : ""}`}>
       <div className="side-menu-brand">
         <div className="brand-mark">
           <FiGrid />
@@ -268,7 +273,10 @@ export default function SideMenu({
                 const content = (
                   <>
                     <Icon aria-hidden="true" />
-                    <span>{label}</span>
+                    <span className="menu-item-label">{label}</span>
+                    {!to && (
+                      <span className="coming-soon-label">Coming soon</span>
+                    )}
                   </>
                 );
                 return (

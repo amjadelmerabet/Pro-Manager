@@ -122,6 +122,9 @@ export default function DashboardPageModern({
     ready: false,
   });
   const [recentWork, setRecentWork] = useState([]);
+  const [theme, setTheme] = useState(
+    () => sessionStorage.getItem(`userTheme-${userId}`) || "light",
+  );
   const [deleteProject, setDeleteProject] = useState({
     projectId: "",
     delete: false,
@@ -153,6 +156,18 @@ export default function DashboardPageModern({
   const [taskDeleted, setTaskDeleted] = useState(false);
 
   const { token, sessionId, workspaceId } = JSON.parse(sessionStorage.getItem("authUser"));
+
+  useEffect(() => {
+    const loadTheme = async () => {
+      const savedTheme = await cookieStore.get(`userTheme-${userId}`);
+      if (savedTheme?.value === "light" || savedTheme?.value === "dark") {
+        setTheme(savedTheme.value);
+        sessionStorage.setItem(`userTheme-${userId}`, savedTheme.value);
+      }
+    };
+
+    loadTheme();
+  }, [userId]);
 
   useEffect(() => {
     fetchUserProjectsUtil(
@@ -664,10 +679,11 @@ export default function DashboardPageModern({
     .slice(0, 12);
 
   return (
-    <div className="dashboard-page-modern">
+    <div className={`dashboard-page-modern${theme === "dark" ? " dark" : ""}`}>
       <div className="page-container">
         <SideMenu
           user={user}
+          darkMode={theme === "dark"}
           setPreviewModernUI={setPreviewModernUI}
           recentWork={recentWork}
           useLocalRecentWork={false}
@@ -789,9 +805,9 @@ export default function DashboardPageModern({
                         </span>
                         <span className="activity-copy">
                           <strong>{item.name}</strong>
-                          <span>
-                            {item.type} · {updatedMessageUtil(new Date(item.updatedOn))}
-                          </span>
+                        </span>
+                        <span className="activity-updated">
+                          {updatedMessageUtil(new Date(item.updatedOn))}
                         </span>
                         <FiChevronRight className="activity-arrow" aria-hidden="true" />
                       </button>

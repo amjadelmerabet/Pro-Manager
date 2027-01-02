@@ -6,6 +6,7 @@ import fetchUserProjectsUtil from "./utils/fetchUserProjectsUtil";
 import getNewAccessTokenUtil from "./utils/getNewAccessTokenUtil";
 import createNewProjectUtil from "./utils/createNewProjectUtil";
 import deleteProjectUtil from "./utils/deleteProjectUtil";
+import useModernTheme from "../../utils/useModernTheme";
 import { MdOutlineRadioButtonChecked } from "react-icons/md";
 import { FaArrowDown, FaArrowUp } from "react-icons/fa";
 import {
@@ -60,6 +61,7 @@ export default function ProjectsPageModern({
   setPreviewModernUI,
   setCheckingNewUserDone,
 }) {
+  const isDark = useModernTheme(userId);
   const navigate = useNavigate();
   const [tries, setTries] = useState(0);
   const [tokenValidated, setTokenValidated] = useState(false);
@@ -434,10 +436,11 @@ export default function ProjectsPageModern({
   };
 
   return (
-    <div className="projects-page-modern">
+    <div className={`projects-page-modern${isDark ? " dark" : ""}`}>
       <div className="page-container">
         <SideMenu
           user={user}
+          darkMode={isDark}
           setPreviewModernUI={setPreviewModernUI}
           useLocalRecentWork={true}
           setAuthentication={setAuthentication}

@@ -8,6 +8,7 @@ import createWorkspaceUtil from "../classic/utils/createWorkspaceUtil";
 import activateWorkspaceUtil from "../classic/utils/activateWorkspaceUtil";
 import getNewAccessTokenUtil from "../classic/utils/getNewAccessTokenUtil";
 import updatedMessageUtil from "../../../../utils/updatedMessageUtil";
+import useModernTheme from "../../utils/useModernTheme";
 import "./Workspaces.css";
 
 export default function WorkspacesPage({
@@ -17,6 +18,7 @@ export default function WorkspacesPage({
   setPreviewModernUI,
   setCheckingNewUserDone,
 }) {
+  const isDark = useModernTheme(userId);
   const navigate = useNavigate();
   const [tokenValidated, setTokenValidated] = useState(false);
   const [tries, setTries] = useState(0);
@@ -159,10 +161,11 @@ export default function WorkspacesPage({
   };
 
   return (
-    <div className="workspaces-page-modern">
+    <div className={`workspaces-page-modern${isDark ? " dark" : ""}`}>
       <div className="page-container">
         <SideMenu
           user={user}
+          darkMode={isDark}
           setPreviewModernUI={setPreviewModernUI}
           useLocalRecentWork={true}
           setAuthentication={setAuthentication}
